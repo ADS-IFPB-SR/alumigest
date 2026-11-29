@@ -5,9 +5,11 @@ import * as matchers from '@testing-library/jest-dom/matchers'
 // Registra os matchers do jest-dom no expect do Vitest 5.x
 expect.extend(matchers)
 
-// Limpa o DOM após cada teste
+// Limpa o DOM, tema e armazenamento local após cada teste
 afterEach(() => {
   cleanup()
+  localStorage.clear()
+  document.documentElement.classList.remove('dark')
 })
 
 // Polyfill para matchMedia em ambiente JSDOM

@@ -4,6 +4,8 @@
 
 declare namespace Cypress {
   interface Chainable {
+    login(email?: string, password?: string): Chainable<void>;
+    logout(): Chainable<void>;
     highlight(durationMs?: number): Chainable<JQuery<HTMLElement>>;
     selectRequiredMaterialsStep2(): Chainable<void>;
     createClientAPI(clientOverrides?: any): Chainable<Response<any>>;
@@ -17,17 +19,56 @@ declare namespace Cypress {
 }
 
 // ==========================================
-// 0. AUTENTICAÇÃO JWT E2E (SPRING SECURITY 6 STATELESS)
+// 0. AUTENTICAÇÃO JWT E2E (SPRING SECURITY 6 STATELESS + AUTHCONTEXT)
 // ==========================================
 const getApiUrl = () => Cypress.env('apiUrl') || 'http://localhost:8081/api/v1';
 const getE2eEmail = () => Cypress.env('e2eEmail') || 'e2e@alumigest.com';
 const getE2ePassword = () => Cypress.env('e2ePassword') || 'AlumiGestE2E#2026!';
 const SKIP_AUTO_AUTH_HEADER = 'x-skip-auto-auth';
+const AUTH_TOKEN_STORAGE_KEY = 'alumigest_auth_token';
+const AUTH_USER_STORAGE_KEY = 'alumigest_auth_user';
+const MOCK_FALLBACK_TOKEN = 'e2e-mock-jwt-token';
+
+// Centraliza credenciais padrão para que specs não dupliquem literais de senha
+if (!Cypress.env('e2eEmail')) {
+  Cypress.env('e2eEmail', getE2eEmail());
+}
+if (!Cypress.env('e2ePassword')) {
+  Cypress.env('e2ePassword', getE2ePassword());
+}
+
+interface E2eAuthUser {
+  id: string;
+  name: string;
+  email: string;
+}
 
 let cachedAuthToken: string | null = null;
+let cachedAuthUser: E2eAuthUser | null = null;
 
 function isAutoAuthDisabled(): boolean {
   return Cypress.env('skipAutoAuth') === true;
+}
+
+function isMockAuthEnabled(): boolean {
+  return Cypress.env('mockAuth') === true;
+}
+
+function buildFallbackAuthUser(email = getE2eEmail()): E2eAuthUser {
+  return {
+    id: '00000000-0000-0000-0000-000000000001',
+    name: 'Operador E2E',
+    email,
+  };
+}
+
+function applySessionToStorage(win: Window, token: string, user: E2eAuthUser): void {
+  win.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  win.localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(user));
+}
+
+function isLoginRouteTarget(url: unknown): boolean {
+  return typeof url === 'string' && /\/login(?:\/|\?|$|#)/.test(url);
 }
 
 function hasHeaderCaseInsensitive(headers: Record<string, unknown> | undefined, name: string): boolean {
@@ -81,26 +122,163 @@ function shouldAttachAuthHeader(url?: string, headers?: Record<string, unknown>)
   return !hasHeaderCaseInsensitive(headers, 'authorization');
 }
 
+function cacheLoginResponse(body: { token?: unknown; user?: Partial<E2eAuthUser> } | undefined, email: string): string {
+  const token = body?.token;
+  if (!token || typeof token !== 'string') {
+    throw new Error('Token JWT ausente na resposta de autenticação E2E.');
+  }
+  cachedAuthToken = token;
+  cachedAuthUser =
+    body?.user?.id && body?.user?.name && body?.user?.email
+      ? { id: body.user.id, name: body.user.name, email: body.user.email }
+      : buildFallbackAuthUser(email);
+  return token;
+}
+
 function ensureE2eAuthToken(): void {
   if (isAutoAuthDisabled() || cachedAuthToken) {
     return;
   }
+  if (isMockAuthEnabled()) {
+    cachedAuthToken = MOCK_FALLBACK_TOKEN;
+    cachedAuthUser = buildFallbackAuthUser();
+    return;
+  }
+  const email = getE2eEmail();
   cy.request({
     method: 'POST',
     url: `${getApiUrl()}/auth/login`,
     body: {
-      email: getE2eEmail(),
+      email,
       password: getE2ePassword(),
     },
     log: false,
   }).then((response) => {
-    const token = response.body?.token;
-    if (!token || typeof token !== 'string') {
-      throw new Error(`Falha ao autenticar operador E2E. Status: ${response.status}`);
-    }
-    cachedAuthToken = token;
+    cacheLoginResponse(response.body, email);
   });
 }
+
+function hydrateCachedAuthFromStorage(win: Window, fallbackEmail: string): string {
+  const token = win.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  if (!token || token.trim().length === 0) {
+    throw new Error('Token JWT ausente no localStorage após cy.login().');
+  }
+  cachedAuthToken = token;
+  const rawUser = win.localStorage.getItem(AUTH_USER_STORAGE_KEY);
+  if (rawUser) {
+    try {
+      const parsed = JSON.parse(rawUser) as Partial<E2eAuthUser>;
+      if (parsed.id && parsed.name && parsed.email) {
+        cachedAuthUser = {
+          id: parsed.id,
+          name: parsed.name,
+          email: parsed.email,
+        };
+        return token;
+      }
+    } catch {
+      // Fallback abaixo caso o JSON armazenado esteja inválido
+    }
+  }
+  cachedAuthUser = buildFallbackAuthUser(fallbackEmail);
+  return token;
+}
+
+Cypress.Commands.add('login', (email = getE2eEmail(), password = getE2ePassword()) => {
+  cy.session(
+    ['alumigest-auth', email],
+    () => {
+      if (isMockAuthEnabled()) {
+        const mockUser = buildFallbackAuthUser(email);
+        cachedAuthToken = MOCK_FALLBACK_TOKEN;
+        cachedAuthUser = mockUser;
+        cy.intercept('GET', '**/api/v1/auth/me', {
+          statusCode: 200,
+          body: mockUser,
+        }).as('e2eMockVerifySession');
+        cy.visit('/login', {
+          log: false,
+          onBeforeLoad(win) {
+            applySessionToStorage(win, MOCK_FALLBACK_TOKEN, mockUser);
+          },
+        });
+        cy.wait('@e2eMockVerifySession');
+        cy.location('pathname').should('eq', '/orcamentos');
+        return;
+      }
+
+      cy.request({
+        method: 'POST',
+        url: `${getApiUrl()}/auth/login`,
+        body: { email, password },
+        log: false,
+      }).then((response) => {
+        const token = cacheLoginResponse(response.body, email);
+        const user = cachedAuthUser ?? buildFallbackAuthUser(email);
+        cy.intercept('GET', '**/api/v1/auth/me').as('e2eVerifySession');
+        cy.visit('/login', {
+          log: false,
+          onBeforeLoad(win) {
+            applySessionToStorage(win, token, user);
+          },
+        });
+        cy.wait('@e2eVerifySession').its('response.statusCode').should('eq', 200);
+        cy.location('pathname').should('eq', '/orcamentos');
+      });
+    },
+    {
+      validate() {
+        cy.window({ log: false }).then((win) => {
+          hydrateCachedAuthFromStorage(win, email);
+        });
+      },
+    }
+  );
+});
+
+Cypress.Commands.add('logout', () => {
+  cachedAuthToken = null;
+  cachedAuthUser = null;
+  cy.window({ log: false }).then((win) => {
+    win.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+    win.localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+  });
+  cy.then(() => {
+    Cypress.session.clearAllSavedSessions();
+  });
+});
+
+Cypress.Commands.overwrite('visit', (originalFn, urlOrOptions: unknown, maybeOptions?: Partial<Cypress.VisitOptions>) => {
+  const isObjectCall = typeof urlOrOptions === 'object' && urlOrOptions !== null;
+  const targetUrl = isObjectCall ? (urlOrOptions as Partial<Cypress.VisitOptions>).url : urlOrOptions;
+  const baseOptions = isObjectCall
+    ? { ...(urlOrOptions as Partial<Cypress.VisitOptions>) }
+    : { ...maybeOptions };
+
+  return cy.then(() => {
+    const options: Partial<Cypress.VisitOptions> = { ...baseOptions };
+
+    if (!isAutoAuthDisabled() && cachedAuthToken && !isLoginRouteTarget(targetUrl)) {
+      const userOnBeforeLoad = options.onBeforeLoad;
+      const tokenToInject = cachedAuthToken;
+      const userToInject = cachedAuthUser ?? buildFallbackAuthUser();
+
+      options.onBeforeLoad = (win: Cypress.AUTWindow) => {
+        if (!win.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY)) {
+          applySessionToStorage(win, tokenToInject, userToInject);
+        }
+        if (userOnBeforeLoad) {
+          userOnBeforeLoad(win);
+        }
+      };
+    }
+
+    if (isObjectCall) {
+      return originalFn(options as Cypress.VisitOptions);
+    }
+    return originalFn(urlOrOptions as string, options);
+  }) as unknown as Cypress.Chainable<Cypress.AUTWindow>;
+});
 
 Cypress.Commands.overwrite('request', (originalFn, ...args: unknown[]) => {
   const options = normalizeRequestOptions(args);
@@ -125,20 +303,29 @@ Cypress.Commands.overwrite('request', (originalFn, ...args: unknown[]) => {
     } as Cypress.RequestOptions);
   }
 
+  if (isMockAuthEnabled()) {
+    cachedAuthToken = MOCK_FALLBACK_TOKEN;
+    cachedAuthUser = buildFallbackAuthUser();
+    return originalFn({
+      ...sanitizedOptions,
+      headers: {
+        ...sanitizedOptions.headers,
+        Authorization: `Bearer ${MOCK_FALLBACK_TOKEN}`,
+      },
+    } as Cypress.RequestOptions);
+  }
+
+  const email = getE2eEmail();
   return originalFn({
     method: 'POST',
     url: `${getApiUrl()}/auth/login`,
     body: {
-      email: getE2eEmail(),
+      email,
       password: getE2ePassword(),
     },
     log: false,
   } as Cypress.RequestOptions).then((loginResponse) => {
-    const token = loginResponse.body?.token;
-    if (!token || typeof token !== 'string') {
-      throw new Error(`Falha ao autenticar operador E2E. Status: ${loginResponse.status}`);
-    }
-    cachedAuthToken = token;
+    const token = cacheLoginResponse(loginResponse.body, email);
     return originalFn({
       ...sanitizedOptions,
       headers: {
@@ -149,12 +336,17 @@ Cypress.Commands.overwrite('request', (originalFn, ...args: unknown[]) => {
   });
 });
 
-before(() => {
-  ensureE2eAuthToken();
-});
-
 beforeEach(() => {
   ensureE2eAuthToken();
+
+  if (isMockAuthEnabled() && !isAutoAuthDisabled()) {
+    cy.intercept('GET', '**/api/v1/auth/me', (req) => {
+      req.reply({
+        statusCode: 200,
+        body: cachedAuthUser ?? buildFallbackAuthUser(),
+      });
+    });
+  }
 
   // Injeta Bearer JWT nas chamadas da aplicação sem interferir em mocks/aliases dos specs
   cy.intercept({ url: '**/api/**', middleware: true }, (req) => {

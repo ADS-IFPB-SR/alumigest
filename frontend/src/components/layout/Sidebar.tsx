@@ -1,4 +1,5 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useOptionalAuth } from '@/features/auth/hooks/useAuth';
 
 const navItems = [
   { path: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
@@ -21,8 +22,21 @@ interface SidebarProps {
   readonly onToggleCollapse?: () => void;
 }
 
-export function Sidebar({ isOpen, onClose, isCollapsed = false, onToggleCollapse }: SidebarProps) {
+export function Sidebar({
+  isOpen,
+  onClose,
+  isCollapsed = false,
+  onToggleCollapse,
+}: Readonly<SidebarProps>) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const auth = useOptionalAuth();
+
+  const handleLogout = () => {
+    auth?.logout();
+    onClose();
+    navigate('/login', { replace: true });
+  };
 
   const isItemActive = (itemPath: string, isNavLinkActive: boolean) => {
     if (itemPath === '/') {
@@ -123,18 +137,22 @@ export function Sidebar({ isOpen, onClose, isCollapsed = false, onToggleCollapse
         <div className="mt-auto flex flex-col gap-xs border-t border-outline-variant pt-sm">
           <button 
             type="button" 
+            aria-label="Suporte"
             title={isCollapsed ? 'Suporte' : undefined}
             className={`flex items-center ${isCollapsed ? 'justify-center px-1' : 'gap-sm px-sm'} py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-md transition-colors text-xs cursor-pointer`}
           >
-            <span className="material-symbols-outlined text-[18px] shrink-0">support</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px] shrink-0">support</span>
             {!isCollapsed && <span className="font-body">Suporte</span>}
           </button>
           <button 
             type="button" 
+            data-testid="btn-logout"
+            aria-label="Sair"
+            onClick={handleLogout}
             title={isCollapsed ? 'Sair' : undefined}
             className={`flex items-center ${isCollapsed ? 'justify-center px-1' : 'gap-sm px-sm'} py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-md transition-colors text-xs cursor-pointer`}
           >
-            <span className="material-symbols-outlined text-[18px] shrink-0">logout</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px] shrink-0">logout</span>
             {!isCollapsed && <span className="font-body">Sair</span>}
           </button>
         </div>

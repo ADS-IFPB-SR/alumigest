@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { renderWithProviders } from '@/test/test-utils';
+import { getStoredToken, getStoredUser } from '@/features/auth/services/authStorage';
 
 describe('Sidebar Component - [US-16.2]', () => {
   it('deve renderizar o atalho Ordens de Serviço apontando para /ordens-servico', () => {
@@ -148,5 +150,53 @@ describe('Sidebar Component - [US-46.1]', () => {
     const link = screen.getByRole('link', { name: /venda avulsa/i });
     expect(link.className).toContain('bg-primary');
     expect(link.className).toContain('text-on-primary');
+  });
+});
+
+describe('Sidebar Component - [US-48.3] Logout Real', () => {
+  it('deve limpar credenciais, cache do QueryClient e redirecionar para /login ao clicar em Sair', () => {
+    const onClose = vi.fn();
+    const { queryClient } = renderWithProviders(
+      <Routes>
+        <Route path="/orcamentos" element={<Sidebar isOpen={true} onClose={onClose} />} />
+        <Route path="/login" element={<div data-testid="login-redirect-target">Tela de Login</div>} />
+      </Routes>,
+      { route: '/orcamentos', authenticated: true }
+    );
+
+    queryClient.setQueryData(['budgets'], [{ id: 'b-1' }]);
+    const clearSpy = vi.spyOn(queryClient, 'clear');
+
+    expect(getStoredToken()).toBe('test-jwt-token');
+    expect(getStoredUser()?.name).toBe('Operador AlumiGest');
+
+    fireEvent.click(screen.getByTestId('btn-logout'));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(clearSpy).toHaveBeenCalledTimes(1);
+    expect(getStoredToken()).toBeNull();
+    expect(getStoredUser()).toBeNull();
+    expect(screen.getByTestId('login-redirect-target')).toBeInTheDocument();
+  });
+
+  it('deve suportar clique em Sair fora do AuthProvider e manter aria-label quando recolhida', () => {
+    const onClose = vi.fn();
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Routes>
+          <Route path="/orcamentos" element={<Sidebar isOpen={true} onClose={onClose} isCollapsed={true} />} />
+          <Route path="/login" element={<div data-testid="login-fallback-target">Login</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const logoutBtn = screen.getByRole('button', { name: 'Sair' });
+    expect(screen.getByRole('button', { name: 'Suporte' })).toBeInTheDocument();
+    expect(logoutBtn).toHaveAttribute('title', 'Sair');
+
+    fireEvent.click(logoutBtn);
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('login-fallback-target')).toBeInTheDocument();
   });
 });

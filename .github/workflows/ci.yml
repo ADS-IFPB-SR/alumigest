@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0  # Full clone necessário para análise SonarQube
 
@@ -43,19 +43,14 @@ jobs:
           cd backend
           chmod +x ./mvnw
 
-      - name: Run Checkstyle
+      - name: Checkstyle, Build and Test Backend
         run: |
           cd backend
-          ./mvnw checkstyle:check
-
-      - name: Build and Test Backend
-        run: |
-          cd backend
-          ./mvnw clean verify
+          ./mvnw clean checkstyle:check verify
 
       - name: Upload Backend Test & Coverage Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: artifacts-backend
           path: |
@@ -65,10 +60,12 @@ jobs:
 
       # Salva o JAR executável para reuso imediato nos testes E2E
       - name: Upload Backend Executable JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-jar
-          path: backend/target/alumigest-*.jar
+          path: |
+            backend/target/alumigest-*.jar
+            !backend/target/*.original
           retention-days: 1
 
       # ---- SonarQube Analysis ----
@@ -82,8 +79,8 @@ jobs:
           ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.projectKey=alumigest-backend \
             -Dsonar.projectName="AlumiGest Backend" \
-            -Dsonar.host.url=$SONAR_HOST_URL \
-            -Dsonar.token=$SONAR_TOKEN \
+            -Dsonar.host.url="$SONAR_HOST_URL" \
+            -Dsonar.token="$SONAR_TOKEN" \
             -Dsonar.java.coveragePlugin=jacoco \
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
             -Dsonar.coverage.exclusions="**/dto/**,**/domain/**,**/config/**,**/exception/**,**/br/edu/ifpb/alumigest/AlumiGestApplication.java" \
@@ -98,12 +95,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
           cache: 'npm'
@@ -113,6 +110,28 @@ jobs:
         run: |
           cd frontend
           npm ci
+
+      - name: Verify E2E Matrix Coverage
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+
+          with open('.github/workflows/ci.yml', 'r', encoding='utf-8') as f:
+              workflow_content = f.read()
+
+          matrix_modules = set(
+              re.findall(r'^\s*-?\s*module:\s*([a-zA-Z0-9_-]+)\s*$', workflow_content, re.M)
+          )
+          e2e_dirs = sorted(
+              entry for entry in os.listdir('frontend/cypress/e2e')
+              if os.path.isdir(os.path.join('frontend/cypress/e2e', entry))
+          )
+          missing = [entry for entry in e2e_dirs if entry not in matrix_modules]
+          if missing:
+              print(f"::error::Diretórios E2E ausentes na matriz do ci.yml: {missing}")
+              sys.exit(1)
+          print(f"Matriz E2E cobre todos os módulos Cypress: {e2e_dirs}")
+          EOF
 
       - name: Run linter (Oxlint)
         run: |
@@ -126,7 +145,7 @@ jobs:
 
       - name: Upload Frontend Test & Coverage Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: artifacts-frontend
           path: |
@@ -139,10 +158,17 @@ jobs:
           cd frontend
           npm run build
 
+      - name: Upload Frontend Production Build
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 1
+
       # ---- SonarQube Analysis ----
       - name: SonarQube Analysis (Frontend)
         if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group'
-        uses: sonarsource/sonarqube-scan-action@v4
+        uses: sonarsource/sonarqube-scan-action@v8
         with:
           projectBaseDir: frontend/
           args: >
@@ -152,7 +178,7 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
 
   # ==========================================
-  # E2E TESTS (CYPRESS EM 5 JOBS PARALELOS)
+  # E2E TESTS (CYPRESS EM 6 JOBS PARALELOS)
   # ==========================================
   e2e-tests:
     name: "E2E: ${{ matrix.module_name }}"
@@ -180,6 +206,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - module: auth
+            module_name: Autenticação JWT
+            spec_pattern: "cypress/e2e/auth/**/*.cy.ts"
           - module: budgets
             module_name: Orçamentos
             spec_pattern: "cypress/e2e/budgets/**/*.cy.ts"
@@ -198,7 +227,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -207,7 +236,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Download Backend JAR
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: backend-jar
 
@@ -223,6 +252,9 @@ jobs:
             --spring.datasource.url="jdbc:postgresql://localhost:$POSTGRES_PORT/alumigest_e2e" \
             --spring.datasource.username=postgres \
             --spring.datasource.password=postgres \
+            --spring.jpa.show-sql=false \
+            --logging.level.org.hibernate.SQL=WARN \
+            --logging.level.org.hibernate.orm.jdbc.bind=WARN \
             --server.port=8081 > backend.log 2>&1 &
 
       - name: Wait for Backend to be Healthy
@@ -251,7 +283,7 @@ jobs:
           PGPASSWORD=postgres psql -h localhost -p "$POSTGRES_PORT" -U postgres -d alumigest_e2e -v ON_ERROR_STOP=1 -f database/seeds/e2e_ci_seeds.sql
 
       - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
           cache: 'npm'
@@ -262,10 +294,16 @@ jobs:
           cd frontend
           npm ci
 
-      - name: Start Frontend (Vite)
+      - name: Download Frontend Production Build
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
+      - name: Start Frontend (Vite Preview)
         run: |
           cd frontend
-          nohup npm run dev -- --host 127.0.0.1 --port 5173 > ../vite.log 2>&1 &
+          nohup npm run preview -- --host 127.0.0.1 --port 5173 > ../vite.log 2>&1 &
 
       - name: Wait for Frontend to be Healthy
         run: |
@@ -283,7 +321,7 @@ jobs:
           exit 1
 
       - name: Run Cypress E2E — ${{ matrix.module_name }}
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           working-directory: frontend
           install: false
@@ -294,9 +332,23 @@ jobs:
           CYPRESS_VIDEO: true
           CYPRESS_SCREENSHOT_ON_RUN_FAILURE: true
 
+      - name: Record E2E Module Status
+        if: always()
+        run: |
+          mkdir -p e2e-status
+          echo "${{ matrix.module }}:${{ job.status }}" > "e2e-status/${{ matrix.module }}.txt"
+
+      - name: Upload E2E Module Status
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-status-${{ matrix.module }}
+          path: e2e-status/${{ matrix.module }}.txt
+          retention-days: 1
+
       - name: Upload E2E artifacts on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-evidence-${{ matrix.module }}
           path: |
@@ -332,24 +384,56 @@ jobs:
       issues: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Download Backend Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: artifacts-backend
           path: artifacts-backend
 
       - name: Download Frontend Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: artifacts-frontend
           path: artifacts-frontend
 
+      - name: Download E2E Status Artifacts
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: e2e-status-*
+          path: e2e-status
+          merge-multiple: true
+
+      - name: Resolve E2E Module Summary
+        if: always()
+        run: |
+          E2E_MODULES=""
+          if [ -d e2e-status ]; then
+            for mod in auth budgets catalog orders customers part-sales; do
+              if [ -f "e2e-status/${mod}.txt" ]; then
+                LINE=$(tr -d '\r\n' < "e2e-status/${mod}.txt")
+                E2E_MODULES="${E2E_MODULES:+${E2E_MODULES},}${LINE}"
+              fi
+            done
+            for file in e2e-status/*.txt; do
+              [ -f "$file" ] || continue
+              LINE=$(tr -d '\r\n' < "$file")
+              KEY="${LINE%%:*}"
+              case ",${E2E_MODULES}," in
+                *",${KEY}:"*) ;;
+                *) E2E_MODULES="${E2E_MODULES:+${E2E_MODULES},}${LINE}" ;;
+              esac
+            done
+          fi
+          echo "E2E_MODULES=${E2E_MODULES}" >> "$GITHUB_ENV"
+          echo "E2E_RUN_URL=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$GITHUB_ENV"
+
       - name: Generate and Post PR Comment
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           BACKEND_STATUS: ${{ needs.backend-ci.result }}
           FRONTEND_STATUS: ${{ needs.frontend-ci.result }}
