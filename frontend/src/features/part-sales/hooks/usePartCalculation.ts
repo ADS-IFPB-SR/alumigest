@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { partSaleApi } from '../services/partSaleApi';
 import type { CalculatePartItemPayload, CalculatePartItemResult } from '../types/partSaleTypes';
 
@@ -8,6 +9,30 @@ interface UsePartCalculationProps {
   enabled?: boolean;
 }
 
+function isValidCalculationPayload(
+  payload?: CalculatePartItemPayload | null
+): payload is CalculatePartItemPayload {
+  if (!payload?.category || !payload.quantity || payload.quantity <= 0) {
+    return false;
+  }
+  if (payload.unitPrice == null || payload.unitPrice <= 0) {
+    return false;
+  }
+  if (payload.category === 'PROFILE') {
+    return Boolean(payload.heightMm && payload.heightMm > 0);
+  }
+  if (payload.category === 'GLASS' || payload.category === 'FILM') {
+    return Boolean(
+      payload.heightMm && payload.heightMm > 0 && payload.widthMm && payload.widthMm > 0
+    );
+  }
+  return true;
+}
+
+/**
+ * Executa o pré-cálculo reativo de itens avulsos com debounce e cancelamento via `AbortController`,
+ * descartando respostas atrasadas de payloads anteriores.
+ */
 export function usePartCalculation({
   payload,
   debounceMs = 250,
@@ -18,62 +43,45 @@ export function usePartCalculation({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!enabled || !payload) {
-      setResult(null);
-      setError(null);
+    setResult(null);
+    setError(null);
+
+    if (!enabled || !isValidCalculationPayload(payload)) {
+      setIsLoading(false);
       return;
     }
 
-    // 1. Validação genérica de quantidade e preço
-    if (
-      !payload.category ||
-      !payload.quantity ||
-      payload.quantity <= 0 ||
-      payload.unitPrice == null ||
-      payload.unitPrice <= 0
-    ) {
-      setResult(null);
-      setError(null);
-      return;
-    }
-
-    // 2. Validações dimensionais contextuais por categoria de insumo
-    if (payload.category === 'PROFILE') {
-      if (!payload.heightMm || payload.heightMm <= 0) {
-        setResult(null);
-        setError(null);
-        return;
-      }
-    } else if (payload.category === 'GLASS' || payload.category === 'FILM') {
-      if (!payload.heightMm || payload.heightMm <= 0 || !payload.widthMm || payload.widthMm <= 0) {
-        setResult(null);
-        setError(null);
-        return;
-      }
-    }
+    const controller = new AbortController();
+    let active = true;
 
     const timer = setTimeout(async () => {
       setIsLoading(true);
-      setError(null);
       try {
-        const data = await partSaleApi.calculateItem(payload);
-        setResult(data);
-        console.log('Resultado do cálculo do item:', data);
+        const data = await partSaleApi.calculateItem(payload, {
+          signal: controller.signal,
+        });
+        if (active) {
+          setResult(data);
+        }
       } catch (err) {
+        if (!active || controller.signal.aborted || axios.isCancel(err)) {
+          return;
+        }
         setResult(null);
         setError('Não foi possível calcular o item.');
-        console.error('Erro ao calcular o item:', err);
       } finally {
-        setIsLoading(false);
+        if (active) {
+          setIsLoading(false);
+        }
       }
     }, debounceMs);
 
-    return () => clearTimeout(timer);
-  }, [
-    payload,
-    debounceMs,
-    enabled,
-  ]);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [payload, debounceMs, enabled]);
 
   return {
     calculation: result,
