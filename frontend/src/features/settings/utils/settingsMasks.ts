@@ -18,11 +18,21 @@ export function formatCnpjInput(value: string): string {
   return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
 }
 
+function normalizePhoneDigits(value: string): string {
+  const digits = stripDigits(value);
+  const trimmed = value.trim();
+  if ((digits.length === 12 || digits.length === 13) && digits.startsWith('55') && !trimmed.startsWith('(55)')) {
+    return digits.slice(2);
+  }
+  return digits.slice(0, 11);
+}
+
 /**
  * Formata telefone/WhatsApp brasileiro: (00) 0000-0000 ou (00) 00000-0000.
+ * Remove DDI 55 ao colar números completos com 12 ou 13 dígitos.
  */
 export function formatPhoneInput(value: string): string {
-  const digits = stripDigits(value).slice(0, 11);
+  const digits = normalizePhoneDigits(value);
   if (digits.length === 0) return '';
   if (digits.length <= 2) return `(${digits}`;
   if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;

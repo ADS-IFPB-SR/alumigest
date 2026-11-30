@@ -2,8 +2,8 @@ import { api } from '@/lib/api';
 import type { CompanySettings, CompanySettingsRequest } from '../types/settingsTypes';
 
 export const settingsApi = {
-  getCompanySettings: async (): Promise<CompanySettings> => {
-    const { data } = await api.get<CompanySettings>('/settings/company');
+  getCompanySettings: async (signal?: AbortSignal): Promise<CompanySettings> => {
+    const { data } = await api.get<CompanySettings>('/settings/company', { signal });
     return data;
   },
 

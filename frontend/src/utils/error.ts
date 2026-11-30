@@ -1,10 +1,27 @@
 import { AxiosError } from 'axios';
 
+export interface ApiValidationError {
+  field?: string;
+  message?: string;
+}
+
 export interface ApiErrorResponse {
   message?: string;
   error?: string;
   errors?: Record<string, string>;
+  validationErrors?: ApiValidationError[];
   status?: number;
+}
+
+interface AxiosLikeError {
+  response?: {
+    status?: number;
+    data?: ApiErrorResponse;
+  };
+}
+
+function isAxiosLikeError(error: unknown): error is AxiosLikeError {
+  return Boolean(error && typeof error === 'object' && 'response' in error);
 }
 
 function getStatusFallbackMessage(status?: number): string | undefined {
@@ -13,7 +30,25 @@ function getStatusFallbackMessage(status?: number): string | undefined {
   return undefined;
 }
 
+function extractValidationMessages(validationErrors?: ApiValidationError[]): string | undefined {
+  if (!Array.isArray(validationErrors) || validationErrors.length === 0) {
+    return undefined;
+  }
+  const uniqueMessages = Array.from(
+    new Set(
+      validationErrors
+        .map((item) => item.message?.trim())
+        .filter((msg): msg is string => Boolean(msg))
+    )
+  );
+  return uniqueMessages.length > 0 ? uniqueMessages.join('; ') : undefined;
+}
+
 function extractErrorMessageFromData(data: ApiErrorResponse): string | undefined {
+  const validationSummary = extractValidationMessages(data.validationErrors);
+  if (validationSummary) {
+    return validationSummary;
+  }
   if (data.errors && Object.keys(data.errors).length > 0) {
     const firstField = Object.keys(data.errors)[0];
     return data.errors[firstField];
@@ -21,8 +56,8 @@ function extractErrorMessageFromData(data: ApiErrorResponse): string | undefined
   return data.message || data.error;
 }
 
-function handleAxiosError(error: AxiosError, defaultMessage: string): string {
-  const data = error.response?.data as ApiErrorResponse | undefined;
+function handleAxiosError(error: AxiosLikeError, defaultMessage: string): string {
+  const data = error.response?.data;
   if (!data) {
     return getStatusFallbackMessage(error.response?.status) ?? defaultMessage;
   }
@@ -30,12 +65,12 @@ function handleAxiosError(error: AxiosError, defaultMessage: string): string {
 }
 
 export function parseApiError(error: unknown, defaultMessage = 'Ocorreu um erro na requisição'): string {
-  if (error instanceof AxiosError) {
-    return handleAxiosError(error, defaultMessage);
+  if (error instanceof AxiosError || isAxiosLikeError(error)) {
+    return handleAxiosError(error as AxiosLikeError, defaultMessage);
   }
 
   if (error instanceof Error) {
-    return error.message;
+    return error.message || defaultMessage;
   }
 
   return defaultMessage;

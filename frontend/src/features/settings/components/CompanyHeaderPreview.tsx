@@ -4,7 +4,7 @@ import type { CompanySettingsFormValues } from '../schemas/companySettingsSchema
 
 interface CompanyHeaderPreviewProps {
   readonly values: CompanySettingsFormValues;
-  readonly updatedAt?: string;
+  readonly updatedAt?: string | null;
 }
 
 function resolveBackendLogoUrl(): string {
@@ -15,7 +15,7 @@ function resolveBackendLogoUrl(): string {
 
 const COMPANY_LOGO_URL = resolveBackendLogoUrl();
 
-function formatUpdatedAt(isoDate?: string): string | null {
+function formatUpdatedAt(isoDate?: string | null): string | null {
   if (!isoDate) return null;
   const parsed = new Date(isoDate);
   if (Number.isNaN(parsed.getTime())) return null;
@@ -62,7 +62,7 @@ export function CompanyHeaderPreview({
             Aplicado em propostas, O.S., fichas de produção e comprovantes emitidos a partir daqui.
           </p>
         </div>
-        <span className="rounded-full bg-secondary-container px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+        <span className="rounded-full bg-secondary-container px-2.5 py-0.5 text-[11px] font-semibold text-on-secondary-container">
           Tempo real
         </span>
       </div>
@@ -101,7 +101,7 @@ export function CompanyHeaderPreview({
               </p>
               <p
                 data-testid="preview-tax-ids"
-                className="font-data-mono text-[11px] text-slate-700"
+                className="font-data-mono text-[11px] text-slate-700 break-words"
               >
                 CNPJ: {cnpj}
                 {stateRegistration ? ` | IE: ${stateRegistration}` : ''}
@@ -109,23 +109,25 @@ export function CompanyHeaderPreview({
             </div>
           </div>
 
-          <div className="text-left sm:text-right text-[11px] text-slate-700 space-y-0.5 shrink-0">
+          <div className="text-left sm:text-right text-[11px] text-slate-700 space-y-0.5 min-w-0 max-w-full sm:max-w-[220px]">
             <p data-testid="preview-phone" className="font-data-mono font-semibold text-slate-900">
               {phone}
             </p>
             {email && (
-              <p data-testid="preview-email" className="text-slate-600">
+              <p data-testid="preview-email" className="text-slate-600 break-words">
                 {email}
               </p>
             )}
-            <p className="text-[10px] uppercase tracking-wider text-slate-400 pt-1">
+            <p className="text-[10px] uppercase tracking-wider text-slate-600 pt-1">
               Documento Institucional
             </p>
           </div>
         </div>
 
         <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-          <span data-testid="preview-address">{addressLine}</span>
+          <span data-testid="preview-address" className="break-words max-w-full">
+            {addressLine}
+          </span>
         </div>
       </div>
 

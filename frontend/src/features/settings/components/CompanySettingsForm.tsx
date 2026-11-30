@@ -11,6 +11,7 @@ import {
   formatCnpjInput,
   formatPhoneInput,
   formatZipCodeInput,
+  stripDigits,
 } from '../utils/settingsMasks';
 import type { CompanySettings, CompanySettingsRequest } from '../types/settingsTypes';
 import { CompanyHeaderPreview } from './CompanyHeaderPreview';
@@ -19,6 +20,33 @@ interface CompanySettingsFormProps {
   readonly initialData: CompanySettings;
   readonly isSaving: boolean;
   readonly onSubmit: (payload: CompanySettingsRequest) => void;
+}
+
+function applyMaskWithCursor(
+  input: HTMLInputElement,
+  formatter: (value: string) => string
+): string {
+  const rawValue = input.value;
+  const selectionStart = input.selectionStart ?? rawValue.length;
+  const digitsBeforeCursor = stripDigits(rawValue.slice(0, selectionStart)).length;
+  const formatted = formatter(rawValue);
+
+  let nextCursor = 0;
+  let countedDigits = 0;
+  while (nextCursor < formatted.length && countedDigits < digitsBeforeCursor) {
+    if (/\d/.test(formatted[nextCursor])) {
+      countedDigits += 1;
+    }
+    nextCursor += 1;
+  }
+
+  requestAnimationFrame(() => {
+    if (document.activeElement === input) {
+      input.setSelectionRange(nextCursor, nextCursor);
+    }
+  });
+
+  return formatted;
 }
 
 function toFormValues(data: CompanySettings): CompanySettingsFormValues {
@@ -59,6 +87,7 @@ export function CompanySettingsForm({
   const watchedValues = watch();
 
   const handleFormSubmit = (values: CompanySettingsFormValues) => {
+    if (isSaving) return;
     onSubmit({
       companyName: values.companyName.trim(),
       tradeName: values.tradeName.trim(),
@@ -93,7 +122,8 @@ export function CompanySettingsForm({
             <Input
               id="settings-company-name"
               data-cy="settings-company-name"
-              label="Razão Social *"
+              label="Razão Social"
+              required
               placeholder="Ex: Alumiportas LTDA"
               aria-invalid={Boolean(errors.companyName)}
               error={errors.companyName?.message}
@@ -105,7 +135,8 @@ export function CompanySettingsForm({
             <Input
               id="settings-trade-name"
               data-cy="settings-trade-name"
-              label="Nome Fantasia *"
+              label="Nome Fantasia"
+              required
               placeholder="Ex: Alumiportas Esquadrias e Vidros"
               aria-invalid={Boolean(errors.tradeName)}
               error={errors.tradeName?.message}
@@ -117,13 +148,14 @@ export function CompanySettingsForm({
             <Input
               id="settings-cnpj"
               data-cy="settings-cnpj"
-              label="CNPJ *"
+              label="CNPJ"
+              required
               placeholder="00.000.000/0000-00"
               aria-invalid={Boolean(errors.cnpj)}
               error={errors.cnpj?.message}
               {...register('cnpj', {
                 onChange: (e) => {
-                  setValue('cnpj', formatCnpjInput(e.target.value), {
+                  setValue('cnpj', applyMaskWithCursor(e.target, formatCnpjInput), {
                     shouldDirty: true,
                     shouldValidate: Boolean(errors.cnpj),
                   });
@@ -148,13 +180,14 @@ export function CompanySettingsForm({
             <Input
               id="settings-phone"
               data-cy="settings-phone"
-              label="Telefone / WhatsApp *"
+              label="Telefone / WhatsApp"
+              required
               placeholder="(83) 99999-9999"
               aria-invalid={Boolean(errors.phone)}
               error={errors.phone?.message}
               {...register('phone', {
                 onChange: (e) => {
-                  setValue('phone', formatPhoneInput(e.target.value), {
+                  setValue('phone', applyMaskWithCursor(e.target, formatPhoneInput), {
                     shouldDirty: true,
                     shouldValidate: Boolean(errors.phone),
                   });
@@ -186,7 +219,7 @@ export function CompanySettingsForm({
               error={errors.zipCode?.message}
               {...register('zipCode', {
                 onChange: (e) => {
-                  setValue('zipCode', formatZipCodeInput(e.target.value), {
+                  setValue('zipCode', applyMaskWithCursor(e.target, formatZipCodeInput), {
                     shouldDirty: true,
                     shouldValidate: Boolean(errors.zipCode),
                   });
@@ -199,7 +232,8 @@ export function CompanySettingsForm({
             <Input
               id="settings-city-state"
               data-cy="settings-city-state"
-              label="Cidade / UF *"
+              label="Cidade / UF"
+              required
               placeholder="Ex: Sousa - PB"
               aria-invalid={Boolean(errors.cityState)}
               error={errors.cityState?.message}
@@ -211,7 +245,8 @@ export function CompanySettingsForm({
             <Input
               id="settings-address"
               data-cy="settings-address"
-              label="Endereço Completo *"
+              label="Endereço Completo"
+              required
               placeholder="Ex: Rua Principal, 100 - Centro"
               aria-invalid={Boolean(errors.address)}
               error={errors.address?.message}

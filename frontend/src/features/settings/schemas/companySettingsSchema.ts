@@ -1,18 +1,20 @@
 import { z } from 'zod';
 import { isValidCnpj, stripDigits } from '../utils/settingsMasks';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailSchema = z.email('E-mail inválido');
 
 export const companySettingsSchema = z.object({
   companyName: z
     .string()
     .trim()
     .min(1, 'A razão social é obrigatória')
+    .min(2, 'A razão social deve ter pelo menos 2 caracteres')
     .max(150, 'A razão social deve ter no máximo 150 caracteres'),
   tradeName: z
     .string()
     .trim()
     .min(1, 'O nome fantasia é obrigatório')
+    .min(2, 'O nome fantasia deve ter pelo menos 2 caracteres')
     .max(150, 'O nome fantasia deve ter no máximo 150 caracteres'),
   cnpj: z
     .string()
@@ -37,10 +39,7 @@ export const companySettingsSchema = z.object({
     .string()
     .trim()
     .max(150, 'O e-mail deve ter no máximo 150 caracteres')
-    .refine(
-      (val) => val === '' || EMAIL_REGEX.test(val),
-        'E-mail inválido'
-      )
+    .refine((val) => val === '' || emailSchema.safeParse(val).success, 'E-mail inválido')
     .optional()
     .or(z.literal('')),
   zipCode: z
@@ -56,11 +55,13 @@ export const companySettingsSchema = z.object({
     .string()
     .trim()
     .min(1, 'O endereço é obrigatório')
+    .min(3, 'O endereço deve ter pelo menos 3 caracteres')
     .max(255, 'O endereço deve ter no máximo 255 caracteres'),
   cityState: z
     .string()
     .trim()
     .min(1, 'A cidade/UF é obrigatória')
+    .min(3, 'A cidade/UF deve ter pelo menos 3 caracteres')
     .max(100, 'A cidade/UF deve ter no máximo 100 caracteres'),
 });
 

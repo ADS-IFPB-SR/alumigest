@@ -9,7 +9,7 @@ export interface CompanySettings {
   zipCode?: string | null;
   address: string;
   cityState: string;
-  updatedAt?: string;
+  updatedAt?: string | null;
 }
 
 export interface CompanySettingsRequest {
