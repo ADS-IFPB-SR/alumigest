@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
+    import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { DashboardLayout } from './components/layout/DashboardLayout';
@@ -17,6 +17,7 @@ import { ProductBuilderPage } from './pages/ProductBuilderPage';
 import { OrderListPage } from './pages/OrderListPage';
 import { OrderDetailPage } from './pages/OrderDetailPage';
 import { ProductionKanbanPage } from './pages/ProductionKanbanPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -121,17 +122,7 @@ export function AppRoutes() {
             />
           }
         />
-        <Route
-          path="configuracoes"
-          element={
-            <PlaceholderPage
-              title="Configurações do Sistema"
-              icon="settings"
-              description="Parâmetros gerais do AlumiGest, dados da empresa, permissões de usuários e preferências."
-            />
-          }
-        />
-
+        <Route path="configuracoes" element={<SettingsPage />} />
         <Route
           path="*"
           element={
