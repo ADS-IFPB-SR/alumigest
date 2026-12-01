@@ -3,12 +3,17 @@ package br.edu.ifpb.alumigest.auth.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.test.util.ReflectionTestUtils;
 
-@DisplayName("User [US-48.1] - Entidade da conta do operador")
+@DisplayName("User [US-48.1 / US-49.1] - Entidade da conta do operador")
 class UserTest {
 
   @Test
@@ -64,5 +69,37 @@ class UserTest {
     assertThat(a)
         .isEqualTo(b)
         .hasSameHashCodeAs(b);
+  }
+
+  @Test
+  @DisplayName(
+      "[Partição de Equivalência] Deve atualizar hash com trim e registrar updatedAt em UTC")
+  void shouldUpdatePasswordHashWithTrimAndUtcTimestamp() {
+    User user = new User("Operador", "admin@alumigest.com", "$2a$10$oldHashValue");
+    OffsetDateTime beforeUpdate = OffsetDateTime.now(ZoneOffset.UTC);
+
+    user.updatePasswordHash("  $2a$10$newHashValue  ");
+
+    OffsetDateTime afterUpdate = OffsetDateTime.now(ZoneOffset.UTC);
+    assertThat(user.getPasswordHash()).isEqualTo("$2a$10$newHashValue");
+    assertThat(user.getUpdatedAt())
+        .isNotNull()
+        .isAfterOrEqualTo(beforeUpdate)
+        .isBeforeOrEqualTo(afterUpdate);
+    assertThat(user.getUpdatedAt().getOffset()).isEqualTo(ZoneOffset.UTC);
+  }
+
+  @ParameterizedTest
+  @NullAndEmptySource
+  @ValueSource(strings = {"   ", "\t\n"})
+  @DisplayName(
+      "[Partição de Equivalência] Deve rejeitar hash nulo/vazio e preservar o hash anterior")
+  void shouldRejectBlankPasswordHashAndKeepPreviousHash(String invalidHash) {
+    User user = new User("Operador", "admin@alumigest.com", "$2a$10$originalHash");
+
+    assertThatThrownBy(() -> user.updatePasswordHash(invalidHash))
+        .isInstanceOf(IllegalArgumentException.class);
+
+    assertThat(user.getPasswordHash()).isEqualTo("$2a$10$originalHash");
   }
 }
