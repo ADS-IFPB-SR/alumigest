@@ -30,8 +30,10 @@ class OrderPdfPageEventTest {
 
     private static final float RODAPE_Y = 54f - 25f;
     private static final float CABECALHO_REPETIDO_Y = PageSize.A4.getHeight() - 25f;
-    private static final Pattern TEXT_BLOCK_PATTERN = Pattern.compile(
-            "1 0 0 1 ([\\d.-]+) ([\\d.-]+) Tm[\\s\\S]*?\\(([^)]*)\\)Tj");
+    private static final Pattern TM_PATTERN =
+            Pattern.compile("1 0 0 1 ([0-9.-]+) ([0-9.-]+) Tm");
+    private static final Pattern TJ_PATTERN =
+            Pattern.compile("\\(([^)]*)\\)Tj");
 
     private record TextSegment(float x, float y, String text, float endX) {
     }
@@ -148,12 +150,20 @@ class OrderPdfPageEventTest {
         BaseFont baseFont = font.getCalculatedBaseFont(true);
 
         List<TextSegment> segments = new ArrayList<>();
-        Matcher matcher = TEXT_BLOCK_PATTERN.matcher(raw);
-        while (matcher.find()) {
-            float x = Float.parseFloat(matcher.group(1));
-            float y = Float.parseFloat(matcher.group(2));
-            if (Math.abs(y - targetY) < 0.5f) {
-                String text = decodificarLiteralPdf(matcher.group(3));
+        Matcher tmMatcher = TM_PATTERN.matcher(raw);
+        while (tmMatcher.find()) {
+            float x = Float.parseFloat(tmMatcher.group(1));
+            float y = Float.parseFloat(tmMatcher.group(2));
+            if (Math.abs(y - targetY) >= 0.5f) {
+                continue;
+            }
+            int blockEnd = raw.indexOf("ET", tmMatcher.end());
+            if (blockEnd <= tmMatcher.end()) {
+                continue;
+            }
+            Matcher tjMatcher = TJ_PATTERN.matcher(raw.substring(tmMatcher.end(), blockEnd));
+            if (tjMatcher.find()) {
+                String text = decodificarLiteralPdf(tjMatcher.group(1));
                 float width = baseFont.getWidthPoint(text, 8f);
                 segments.add(new TextSegment(x, y, text, x + width));
             }

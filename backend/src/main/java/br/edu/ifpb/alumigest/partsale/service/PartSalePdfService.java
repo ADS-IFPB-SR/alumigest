@@ -488,31 +488,32 @@ public class PartSalePdfService {
   }
 
   private void preencherDadosEmpresa(PdfPCell cellDadosEmpresa, CompanyBranding branding) {
-    String razaoSocial = resolverRazaoSocialEmpresa(branding);
-    if (textoNaoVazio(branding.tradeName())
-        && !branding.tradeName().trim().equalsIgnoreCase(razaoSocial)) {
+    CompanyBranding safeBranding = branding != null ? branding : criarBrandingVazio();
+    String razaoSocial = resolverRazaoSocialEmpresa(safeBranding);
+    if (textoNaoVazio(safeBranding.tradeName())
+        && !safeBranding.tradeName().trim().equalsIgnoreCase(razaoSocial)) {
       cellDadosEmpresa.addElement(
-          new Phrase(branding.tradeName().trim() + "\n", FONTE_NEGRITO));
+          new Phrase(safeBranding.tradeName().trim() + "\n", FONTE_NEGRITO));
     }
     cellDadosEmpresa.addElement(new Phrase(razaoSocial + "\n", FONTE_DADOS_EMPRESA));
 
-    String cnpjIe = "CNPJ: " + obterDadoSeguro(branding.cnpj());
-    if (textoNaoVazio(branding.stateRegistration())) {
-      cnpjIe += " - IE: " + branding.stateRegistration().trim();
+    String cnpjIe = "CNPJ: " + obterDadoSeguro(safeBranding.cnpj());
+    if (textoNaoVazio(safeBranding.stateRegistration())) {
+      cnpjIe += " - IE: " + safeBranding.stateRegistration().trim();
     }
     cellDadosEmpresa.addElement(new Phrase(cnpjIe + "\n", FONTE_DADOS_EMPRESA));
     cellDadosEmpresa.addElement(
-        new Phrase(obterDadoSeguro(branding.address()) + "\n", FONTE_DADOS_EMPRESA));
+        new Phrase(obterDadoSeguro(safeBranding.address()) + "\n", FONTE_DADOS_EMPRESA));
 
-    String localidade = obterDadoSeguro(branding.cityState());
-    if (textoNaoVazio(branding.zipCode())) {
-      localidade += " - CEP: " + branding.zipCode().trim();
+    String localidade = obterDadoSeguro(safeBranding.cityState());
+    if (textoNaoVazio(safeBranding.zipCode())) {
+      localidade += " - CEP: " + safeBranding.zipCode().trim();
     }
     cellDadosEmpresa.addElement(new Phrase(localidade + "\n", FONTE_DADOS_EMPRESA));
 
-    String contato = "Fone: " + obterDadoSeguro(branding.phone());
-    if (textoNaoVazio(branding.email())) {
-      contato += " | E-mail: " + branding.email().trim();
+    String contato = "Fone: " + obterDadoSeguro(safeBranding.phone());
+    if (textoNaoVazio(safeBranding.email())) {
+      contato += " | E-mail: " + safeBranding.email().trim();
     }
     cellDadosEmpresa.addElement(new Phrase(contato + "\n", FONTE_DADOS_EMPRESA));
   }
@@ -1034,10 +1035,11 @@ public class PartSalePdfService {
   private CompanyBranding obterBrandingSeguro() {
     CompanyBranding branding =
         companySettingsQueryPort != null ? companySettingsQueryPort.getEffectiveBranding() : null;
-    if (branding == null) {
-      return new CompanyBranding(null, null, null, null, null, null, null, null, null);
-    }
-    return branding;
+    return branding != null ? branding : criarBrandingVazio();
+  }
+
+  private static CompanyBranding criarBrandingVazio() {
+    return new CompanyBranding(null, null, null, null, null, null, null, null, null);
   }
 
   private String resolverRazaoSocialEmpresa(CompanyBranding branding) {
