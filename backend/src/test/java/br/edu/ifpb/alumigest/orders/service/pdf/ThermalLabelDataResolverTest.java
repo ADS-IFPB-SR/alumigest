@@ -1,12 +1,13 @@
 package br.edu.ifpb.alumigest.orders.service.pdf;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.catalog.domain.DoorTemplateType;
 import br.edu.ifpb.alumigest.catalog.domain.Product;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
+import br.edu.ifpb.alumigest.common.exception.ResourceNotFoundException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.domain.Order;
 import br.edu.ifpb.alumigest.orders.domain.OrderItem;
-import br.edu.ifpb.alumigest.common.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -18,6 +19,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -31,13 +33,23 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class ThermalLabelDataResolverTest {
 
     private ThermalLabelDataResolver resolver;
-    private CompanyProperties companyProps;
+    private AtomicReference<CompanyBranding> brandingRef;
 
     @BeforeEach
     void setUp() {
-        companyProps = new CompanyProperties();
-        companyProps.setRazaoSocial("Alumínio & Vidros PB");
-        resolver = new ThermalLabelDataResolver(companyProps);
+        brandingRef = new AtomicReference<>(new CompanyBranding(
+                "Alumínio & Vidros PB",
+                "Alumínio & Vidros PB",
+                "00.000.000/0001-99",
+                "12345678-9",
+                "(83) 98888-7777",
+                "contato@alumiportas.com.br",
+                "58800-000",
+                "Rua das Esquadrias, 100",
+                "Sousa - PB"
+        ));
+        CompanySettingsQueryPort queryPort = brandingRef::get;
+        resolver = new ThermalLabelDataResolver(queryPort);
     }
 
     @Nested
@@ -294,7 +306,7 @@ class ThermalLabelDataResolverTest {
         }
 
         @Test
-        @DisplayName("Deve usar fallback de Razão Social padrão quando CompanyProperties for nulo")
+        @DisplayName("Deve usar fallback de Razão Social padrão quando CompanySettingsQueryPort for nulo")
         void deveUsarFallbackDeEmpresaQuandoPropsNulo() {
             ThermalLabelDataResolver resolverSemProps = new ThermalLabelDataResolver(null);
 
@@ -305,6 +317,98 @@ class ThermalLabelDataResolverTest {
 
             List<ThermalLabelData> labels = resolverSemProps.resolveLabels(order);
             assertThat(labels.get(0).companyName()).isEqualTo("Alumiportas");
+        }
+
+        @Test
+        @DisplayName("[Tabela de Decisão] Deve refletir alteração dinâmica de CompanyBranding entre resoluções")
+        void deveRefletirAlteracaoDinamicaDeCompanyBranding() {
+            Order order = Order.builder()
+                    .codigo("OS-2026-DYN")
+                    .build();
+            order.addItem(OrderItem.builder().quantidade(1).descricao("Janela 2 Folhas").build());
+
+            List<ThermalLabelData> primeiraEmissao = resolver.resolveLabels(order);
+            assertThat(primeiraEmissao.get(0).companyName()).isEqualTo("ALUMÍNIO & VIDROS PB");
+
+            brandingRef.set(new CompanyBranding(
+                    "Nova Esquadrias Nordeste LTDA",
+                    "Nova Esquadrias",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-1111",
+                    null,
+                    null,
+                    "Av. Principal, 500",
+                    "João Pessoa - PB"
+            ));
+
+            List<ThermalLabelData> segundaEmissao = resolver.resolveLabels(order);
+            assertThat(segundaEmissao.get(0).companyName()).isEqualTo("NOVA ESQUADRIAS NORDESTE LTDA");
+        }
+
+        @Test
+        @DisplayName("[Tabela de Decisão] Deve usar tradeName ou fallback padrão quando companyName ou branding forem nulos/em branco")
+        void deveAplicarFallbacksQuandoBrandingOuRazaoSocialForemNulosOuVazios() {
+            Order order = Order.builder()
+                    .codigo("OS-2026-FB")
+                    .build();
+            order.addItem(OrderItem.builder().quantidade(1).descricao("Porta Giro").build());
+
+            brandingRef.set(new CompanyBranding(
+                    "   ",
+                    "Nome Fantasia Esquadrias",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-1111",
+                    null,
+                    null,
+                    "Rua A, 10",
+                    "Sousa - PB"
+            ));
+            assertThat(resolver.resolveLabels(order).get(0).companyName())
+                    .isEqualTo("NOME FANTASIA ESQUADRIAS");
+
+            brandingRef.set(new CompanyBranding(
+                    " ",
+                    null,
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-1111",
+                    null,
+                    null,
+                    "Rua A, 10",
+                    "Sousa - PB"
+            ));
+            assertThat(resolver.resolveLabels(order).get(0).companyName()).isEqualTo("Alumiportas");
+
+            brandingRef.set(null);
+            assertThat(resolver.resolveLabels(order).get(0).companyName()).isEqualTo("Alumiportas");
+        }
+
+        @Test
+        @DisplayName("[Análise de Valor Limite] Deve truncar razão social acima de 48 caracteres para preservar cabeçalho térmico")
+        void deveTruncarRazaoSocialLongaAcimaDoLimite() {
+            Order order = Order.builder()
+                    .codigo("OS-2026-LIM")
+                    .build();
+            order.addItem(OrderItem.builder().quantidade(1).descricao("Janela").build());
+
+            brandingRef.set(new CompanyBranding(
+                    "Empresa Brasileira de Engenharia e Esquadrias de Alumínio Premium do Nordeste LTDA",
+                    "Empresa Premium",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-1111",
+                    null,
+                    null,
+                    "Rua A, 10",
+                    "Sousa - PB"
+            ));
+
+            String companyName = resolver.resolveLabels(order).get(0).companyName();
+            assertThat(companyName)
+                    .hasSize(48)
+                    .endsWith("...");
         }
 
         @Test

@@ -1,6 +1,5 @@
 package br.edu.ifpb.alumigest.budgets.service;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.budgets.domain.Budget;
 import br.edu.ifpb.alumigest.budgets.domain.BudgetItem;
 import br.edu.ifpb.alumigest.budgets.domain.BudgetItemOption;
@@ -10,7 +9,10 @@ import br.edu.ifpb.alumigest.catalog.domain.Material;
 import br.edu.ifpb.alumigest.catalog.domain.MaterialCategoryType;
 import br.edu.ifpb.alumigest.catalog.repository.MaterialRepository;
 import br.edu.ifpb.alumigest.clients.domain.Client;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import com.lowagie.text.pdf.PdfReader;
+import com.lowagie.text.pdf.parser.PdfTextExtractor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -39,6 +41,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -53,19 +57,27 @@ import static org.mockito.Mockito.when;
 class BudgetPdfServiceTest {
 
     private BudgetPdfService budgetPdfService;
-    private CompanyProperties companyProps;
+    private CompanySettingsQueryPort companySettingsQueryPort;
+    private CompanyBranding defaultBranding;
 
     @BeforeEach
     void setUp() {
-        companyProps = new CompanyProperties();
-        companyProps.setRazaoSocial("Alumiportas LTDA");
-        companyProps.setCnpj("00.000.000/0001-99");
-        companyProps.setInscricaoEstadual("12345678-9");
-        companyProps.setTelefone("(83) 98888-7777");
-        companyProps.setEndereco("Rua das Esquadrias, 100 - Distrito Industrial");
-        companyProps.setCidadeUf("Sousa - PB");
+        defaultBranding = new CompanyBranding(
+                "Alumiportas LTDA",
+                "Alumiportas LTDA",
+                "00.000.000/0001-99",
+                "12345678-9",
+                "(83) 98888-7777",
+                "contato@alumiportas.com.br",
+                "58800-000",
+                "Rua das Esquadrias, 100 - Distrito Industrial",
+                "Sousa - PB"
+        );
 
-        budgetPdfService = new BudgetPdfService(companyProps);
+        companySettingsQueryPort = mock(CompanySettingsQueryPort.class);
+        when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(defaultBranding);
+
+        budgetPdfService = new BudgetPdfService(companySettingsQueryPort);
     }
 
     // =========================================================================
@@ -361,7 +373,17 @@ class BudgetPdfServiceTest {
         @Test
         @DisplayName("Dado empresa sem Inscrição Estadual (isento), não deve exibir campo IE no cabeçalho")
         void dadoEmpresaSemInscricaoEstadual_deveGerarCabecalhoApenasComCnpj() throws IOException {
-            companyProps.setInscricaoEstadual(null);
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(new CompanyBranding(
+                    "Alumiportas LTDA",
+                    "Alumiportas LTDA",
+                    "00.000.000/0001-99",
+                    null,
+                    "(83) 98888-7777",
+                    "contato@alumiportas.com.br",
+                    "58800-000",
+                    "Rua das Esquadrias, 100 - Distrito Industrial",
+                    "Sousa - PB"
+            ));
 
             Budget budget = criarBudgetPadrao(false);
             byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budget);
@@ -371,6 +393,7 @@ class BudgetPdfServiceTest {
                 String conteudo = extrairStreamsDeTexto(reader);
                 assertThat(conteudo).contains("CNPJ: 00.000.000/0001-99");
                 assertThat(conteudo).doesNotContain("- IE:");
+                assertThat(conteudo).doesNotContain("null");
             }
         }
     }
@@ -2150,6 +2173,231 @@ class BudgetPdfServiceTest {
                     .contains("💰")
                     .contains("🏷️")
                     .contains("💳");
+        }
+    }
+
+    // =========================================================================
+    // 8. CABEÇALHO INSTITUCIONAL DINÂMICO [US-50.3] (#620)
+    // =========================================================================
+    @Nested
+    @DisplayName("8. Cabeçalho Institucional Dinâmico [US-50.3] (#620)")
+    class CabecalhoInstitucionalDinamicoTest {
+
+        @Test
+        @DisplayName("Partição de Equivalência: Deve renderizar todos os dados institucionais do CompanyBranding no PDF comercial")
+        void deveRenderizarTodosOsDadosInstitucionaisNoPdfComercial() throws IOException {
+            CompanyBranding brandingCompleto = new CompanyBranding(
+                    "Serralheria Horizonte LTDA",
+                    "Horizonte Esquadrias",
+                    "11.222.333/0001-81",
+                    "16.999.888-7",
+                    "(83) 99123-4567",
+                    "comercial@horizonteesquadrias.com.br",
+                    "58805-120",
+                    "Av. das Indústrias, 750 - Distrito Industrial",
+                    "Patos - PB"
+            );
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(brandingCompleto);
+
+            Budget budget = criarBudgetPadrao(false);
+            byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budget);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String texto = new PdfTextExtractor(reader).getTextFromPage(1);
+
+                assertThat(texto)
+                        .contains("Horizonte Esquadrias")
+                        .contains("Serralheria Horizonte LTDA")
+                        .contains("CNPJ: 11.222.333/0001-81 - IE: 16.999.888-7")
+                        .contains("Av. das Indústrias, 750 - Distrito Industrial")
+                        .contains("Patos - PB - CEP: 58805-120")
+                        .contains("Fone: (83) 99123-4567")
+                        .contains("E-mail: comercial@horizonteesquadrias.com.br")
+                        .contains("Serralheria Horizonte LTDA — Documento confidencial")
+                        .doesNotContain("null");
+            }
+        }
+
+        @Test
+        @DisplayName("Partição de Equivalência: Deve consultar getEffectiveBranding dinamicamente a cada geração sem recriar o serviço")
+        void deveConsultarBrandingDinamicamenteACadaGeracao() throws IOException {
+            CompanyBranding brandingV1 = new CompanyBranding(
+                    "Empresa Original LTDA",
+                    "Original Esquadrias",
+                    "10.000.000/0001-01",
+                    "111.222.333",
+                    "(83) 3521-1111",
+                    "v1@empresa.com.br",
+                    "58800-001",
+                    "Rua Um, 10",
+                    "Sousa - PB"
+            );
+            CompanyBranding brandingV2 = new CompanyBranding(
+                    "Empresa Atualizada S/A",
+                    "Atualizada Vidros",
+                    "20.000.000/0001-02",
+                    "444.555.666",
+                    "(83) 3521-2222",
+                    "v2@empresa.com.br",
+                    "58800-002",
+                    "Rua Dois, 20",
+                    "Cajazeiras - PB"
+            );
+            when(companySettingsQueryPort.getEffectiveBranding())
+                    .thenReturn(brandingV1, brandingV2, brandingV2);
+
+            Budget budget = criarBudgetPadrao(false);
+
+            byte[] pdf1 = budgetPdfService.gerarPdfComercial(budget);
+            byte[] pdf2 = budgetPdfService.gerarPdfComercial(budget);
+            String whatsappV2 = budgetPdfService.gerarResumoWhatsApp(budget);
+
+            try (PdfReader reader1 = new PdfReader(pdf1); PdfReader reader2 = new PdfReader(pdf2)) {
+                String texto1 = new PdfTextExtractor(reader1).getTextFromPage(1);
+                String texto2 = new PdfTextExtractor(reader2).getTextFromPage(1);
+
+                assertThat(texto1)
+                        .contains("Original Esquadrias")
+                        .contains("Empresa Original LTDA")
+                        .contains("10.000.000/0001-01")
+                        .doesNotContain("Atualizada Vidros");
+
+                assertThat(texto2)
+                        .contains("Atualizada Vidros")
+                        .contains("Empresa Atualizada S/A")
+                        .contains("20.000.000/0001-02")
+                        .contains("v2@empresa.com.br")
+                        .contains("CEP: 58800-002")
+                        .contains("Cajazeiras - PB")
+                        .doesNotContain("Original Esquadrias");
+            }
+
+            assertThat(whatsappV2).contains("_Empresa Atualizada S/A_");
+            verify(companySettingsQueryPort, times(3)).getEffectiveBranding();
+        }
+
+        @Test
+        @DisplayName("Análise de Valor Limite (BVA): Campos opcionais nulos (stateRegistration, email, zipCode, tradeName) não devem quebrar layout nem renderizar 'null'")
+        void dadoCamposOpcionaisNulos_deveGerarPdfLimpoSemTextoNull() throws IOException {
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(new CompanyBranding(
+                    "Vidraçaria Minimalista LTDA",
+                    null,
+                    "33.444.555/0001-66",
+                    null,
+                    "(83) 98888-0000",
+                    null,
+                    null,
+                    "Rua Central, 50",
+                    "Sousa - PB"
+            ));
+
+            Budget budget = criarBudgetPadrao(false);
+            byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budget);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String texto = new PdfTextExtractor(reader).getTextFromPage(1);
+
+                assertThat(texto)
+                        .contains("Vidraçaria Minimalista LTDA")
+                        .contains("CNPJ: 33.444.555/0001-66")
+                        .contains("Rua Central, 50")
+                        .contains("Sousa - PB")
+                        .contains("Fone: (83) 98888-0000")
+                        .doesNotContain("IE:")
+                        .doesNotContain("CEP:")
+                        .doesNotContain("E-mail:")
+                        .doesNotContain("null");
+            }
+        }
+
+        @Test
+        @DisplayName("Análise de Valor Limite (BVA): Campos opcionais em branco (espaços) devem ser omitidos sem separadores órfãos")
+        void dadoCamposOpcionaisEmBranco_deveOmitirSemSeparadoresOrfaos() throws IOException {
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(new CompanyBranding(
+                    "Esquadrias Sertão LTDA",
+                    "   ",
+                    "44.555.666/0001-77",
+                    "  ",
+                    "(83) 99999-1234",
+                    "   ",
+                    "",
+                    "Av. Brasil, 200",
+                    "Campina Grande - PB"
+            ));
+
+            Budget budget = criarBudgetPadrao(false);
+            byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budget);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String texto = new PdfTextExtractor(reader).getTextFromPage(1);
+
+                assertThat(texto)
+                        .contains("Esquadrias Sertão LTDA")
+                        .contains("CNPJ: 44.555.666/0001-77")
+                        .contains("Campina Grande - PB")
+                        .contains("Fone: (83) 99999-1234")
+                        .doesNotContain("- IE:")
+                        .doesNotContain("CEP:")
+                        .doesNotContain("E-mail:")
+                        .doesNotContain("null");
+            }
+        }
+
+        @Test
+        @DisplayName("Análise de Valor Limite (BVA): Branding nulo retornado pela porta não deve lançar exceção e deve usar fallback seguro")
+        void dadoBrandingNulo_deveGerarPdfEWhatsAppSemExcecao() throws IOException {
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(null);
+
+            Budget budget = criarBudgetPadrao(false);
+            byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budget);
+            String whatsapp = budgetPdfService.gerarResumoWhatsApp(budget);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String texto = new PdfTextExtractor(reader).getTextFromPage(1);
+                assertThat(texto)
+                        .contains("AlumiGest — Documento confidencial")
+                        .doesNotContain("null");
+            }
+            assertThat(whatsapp).contains("_AlumiGest_").doesNotContain("null");
+        }
+
+        @Test
+        @DisplayName("Tabela de Decisão: Combinação [tradeName presente, email presente, phone ausente, cityState ausente, zipCode presente]")
+        void tabelaDecisao_camposAlternativosSemTelefoneNemCidade() throws IOException {
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(new CompanyBranding(
+                    null,
+                    "AlumiPrime",
+                    null,
+                    "9876543-2",
+                    null,
+                    "contato@alumiprime.com.br",
+                    "58800-999",
+                    null,
+                    null
+            ));
+
+            Budget budget = criarBudgetPadrao(false);
+            byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budget);
+            String whatsapp = budgetPdfService.gerarResumoWhatsApp(budget);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String texto = new PdfTextExtractor(reader).getTextFromPage(1);
+
+                assertThat(texto)
+                        .contains("AlumiPrime")
+                        .contains("IE: 9876543-2")
+                        .contains("CEP: 58800-999")
+                        .contains("E-mail: contato@alumiprime.com.br")
+                        .doesNotContain("CNPJ:")
+                        .doesNotContain("Fone:")
+                        .doesNotContain("null");
+            }
+            assertThat(whatsapp).contains("_AlumiPrime_");
         }
     }
 

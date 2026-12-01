@@ -1,12 +1,14 @@
 package br.edu.ifpb.alumigest.orders.service.production;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.dto.production.AccessoryDto;
 import br.edu.ifpb.alumigest.orders.dto.production.AluminumCutDto;
 import br.edu.ifpb.alumigest.orders.dto.production.GlassCutDto;
 import br.edu.ifpb.alumigest.orders.dto.production.ProductionSheetResponse;
 import br.edu.ifpb.alumigest.orders.service.pdf.OrderPdfPageEvent;
+import com.lowagie.text.Chunk;
 import com.lowagie.text.Document;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
@@ -19,14 +21,15 @@ import com.lowagie.text.Rectangle;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
-
+import com.lowagie.text.pdf.draw.LineSeparator;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 @Service
 public class ProductionSheetPdfService {
@@ -39,18 +42,39 @@ public class ProductionSheetPdfService {
     private static final Font FONTE_CABECALHO_TABELA = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, Color.WHITE);
     private static final Font FONTE_NORMAL = FontFactory.getFont(FontFactory.HELVETICA, 10);
     private static final Font FONTE_NEGRITO = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10);
+    private static final Font FONTE_PEQUENA = FontFactory.getFont(FontFactory.HELVETICA, 8);
+    private static final Font FONTE_DADOS_EMPRESA = FontFactory.getFont(
+            FontFactory.HELVETICA, 9, new Color(105, 110, 120));
 
     private static final Color COR_CABECALHO_TABELA = new Color(20, 30, 50);
     private static final Color COR_FUNDO_CLARO = new Color(247, 249, 252);
     private static final Color COR_BORDA_CLARA = new Color(225, 230, 235);
 
-    private final CompanyProperties companyProps;
+    private final CompanySettingsQueryPort companySettingsQueryPort;
 
-    public ProductionSheetPdfService(CompanyProperties companyProps) {
-        this.companyProps = companyProps;
+    /**
+     * Constrói o serviço injetando a porta de consulta dinâmica das configurações da empresa.
+     *
+     * @param companySettingsQueryPort porta de consulta de dados institucionais da empresa
+     */
+    public ProductionSheetPdfService(CompanySettingsQueryPort companySettingsQueryPort) {
+        this.companySettingsQueryPort = Objects.requireNonNull(
+                companySettingsQueryPort,
+                "A porta de consulta de configurações da empresa não pode ser nula.");
     }
 
+    /**
+     * Gera o PDF A4 da Ficha Técnica de Produção com cabeçalho institucional dinâmico.
+     *
+     * @param data dados paramétricos da ficha técnica de corte
+     * @return array de bytes contendo o PDF válido
+     */
     public byte[] generatePdf(ProductionSheetResponse data) {
+        Objects.requireNonNull(data, "Os dados da ficha técnica não podem ser nulos.");
+        CompanyBranding branding = Objects.requireNonNull(
+                companySettingsQueryPort.getEffectiveBranding(),
+                "Os dados institucionais da empresa não podem ser nulos.");
+
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             // Margens idênticas ao OrderPdfService
             try (Document document = new Document(PageSize.A4, 36, 36, 54, 54)) {
@@ -58,14 +82,13 @@ public class ProductionSheetPdfService {
 
                 // Reaproveitando o evento de página para cabeçalho e rodapé padronizados
                 OrderPdfPageEvent pageEvent = new OrderPdfPageEvent(
-                        data.orderCode(), data.clientName(), companyProps.getRazaoSocial());
+                        data.orderCode(),
+                        data.clientName(),
+                        OrderPdfPageEvent.resolveCompanyLegalName(branding));
                 writer.setPageEvent(pageEvent);
                 document.open();
 
-                Paragraph titulo = new Paragraph("FICHA TÉCNICA DE PRODUÇÃO", FONTE_TITULO);
-                titulo.setAlignment(Element.ALIGN_CENTER);
-                titulo.setSpacingAfter(15f);
-                document.add(titulo);
+                adicionarCabecalhoInstitucional(document, data, branding);
 
                 // Card de Informações da O.S. e Cliente
                 PdfPTable infoTable = new PdfPTable(2);
@@ -212,6 +235,63 @@ public class ProductionSheetPdfService {
         cell.setPadding(6f);
         cell.setHorizontalAlignment(alinhamento);
         table.addCell(cell);
+    }
+
+    private void adicionarCabecalhoInstitucional(
+            Document document, ProductionSheetResponse data, CompanyBranding branding)
+            throws DocumentException {
+        PdfPTable table = new PdfPTable(2);
+        table.setWidthPercentage(100);
+
+        PdfPCell cellLogo = new PdfPCell();
+        cellLogo.setBorder(Rectangle.NO_BORDER);
+        cellLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+        OrderPdfPageEvent.populateLogoCell(
+                cellLogo, getClass(), branding, FONTE_TITULO, log);
+        table.addCell(cellLogo);
+
+        PdfPCell cellTitulo = new PdfPCell();
+        cellTitulo.setBorder(Rectangle.NO_BORDER);
+        cellTitulo.setHorizontalAlignment(Element.ALIGN_RIGHT);
+        cellTitulo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+
+        Paragraph docLabel = new Paragraph("DOCUMENTO DE PRODUÇÃO", FONTE_PEQUENA);
+        docLabel.setAlignment(Element.ALIGN_RIGHT);
+        cellTitulo.addElement(docLabel);
+
+        Paragraph titulo = new Paragraph("FICHA TÉCNICA DE PRODUÇÃO", FONTE_TITULO);
+        titulo.setAlignment(Element.ALIGN_RIGHT);
+        cellTitulo.addElement(titulo);
+        table.addCell(cellTitulo);
+
+        float respiroSuperior = 8f;
+        PdfPCell cellDadosEmpresa = new PdfPCell();
+        cellDadosEmpresa.setBorder(Rectangle.NO_BORDER);
+        cellDadosEmpresa.setPaddingTop(respiroSuperior);
+        OrderPdfPageEvent.populateCompanyDetailsCell(
+                cellDadosEmpresa, branding, FONTE_NEGRITO, FONTE_DADOS_EMPRESA);
+        table.addCell(cellDadosEmpresa);
+
+        PdfPCell cellCodigoOs = new PdfPCell();
+        cellCodigoOs.setBorder(Rectangle.NO_BORDER);
+        cellCodigoOs.setPaddingTop(respiroSuperior);
+        cellCodigoOs.setHorizontalAlignment(Element.ALIGN_RIGHT);
+        String codigoOs = OrderPdfPageEvent.trimToNull(data.orderCode());
+        if (codigoOs != null) {
+            Paragraph osLabel = new Paragraph("O.S. #" + codigoOs, FONTE_NEGRITO);
+            osLabel.setAlignment(Element.ALIGN_RIGHT);
+            cellCodigoOs.addElement(osLabel);
+        }
+        table.addCell(cellCodigoOs);
+
+        document.add(table);
+
+        Paragraph divisoria = new Paragraph();
+        divisoria.setSpacingBefore(10f);
+        divisoria.setSpacingAfter(12f);
+        divisoria.add(
+                new Chunk(new LineSeparator(0.8f, 100f, Color.GRAY, Element.ALIGN_CENTER, 0f)));
+        document.add(divisoria);
     }
 
     private Paragraph espacamento(float size) {

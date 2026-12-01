@@ -1,7 +1,6 @@
 package br.edu.ifpb.alumigest.budgets.service;
 
 import br.edu.ifpb.alumigest.budgets.calculator.TemplateType;
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.budgets.domain.Budget;
 import br.edu.ifpb.alumigest.budgets.domain.BudgetItem;
 import br.edu.ifpb.alumigest.budgets.domain.BudgetItemOption;
@@ -14,6 +13,8 @@ import br.edu.ifpb.alumigest.budgets.service.pdf.technical.TechnicalMachiningRes
 import br.edu.ifpb.alumigest.catalog.domain.HandleType;
 import br.edu.ifpb.alumigest.catalog.domain.MaterialCategoryType;
 import br.edu.ifpb.alumigest.clients.domain.Client;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lowagie.text.Chunk;
@@ -82,6 +83,8 @@ public class BudgetPdfService {
     private static final Color COR_FUNDO_CLARO = new Color(247, 249, 252);
     private static final Color COR_BORDA_CLARA = new Color(225, 230, 235);
     private static final Color COR_TAG_FUNDO = new Color(230, 235, 240);
+    private static final Font FONTE_EMPRESA_NOME = FontFactory.getFont(
+            FontFactory.HELVETICA_BOLD, 9.5f, COR_CABECALHO_TABELA);
 
     // ── Constantes da Ficha Técnica de Oficina (US-11.1) ─────────────────
     private static final Color COR_TECNICA_HEADER_BG = new Color(15, 23, 42);       // #0f172a
@@ -144,11 +147,11 @@ public class BudgetPdfService {
     private static final String BADGE_DOBRADICA_PISTAO = "DOBRADIÇA/PISTÃO";
     private static final ZoneId TIME_ZONE_PADRAO = ZoneId.of("America/Sao_Paulo");
 
-    private final CompanyProperties companyProps;
+    private final CompanySettingsQueryPort companySettingsQueryPort;
     private final ObjectMapper objectMapper;
 
-    public BudgetPdfService(CompanyProperties companyProps) {
-        this.companyProps = companyProps;
+    public BudgetPdfService(CompanySettingsQueryPort companySettingsQueryPort) {
+        this.companySettingsQueryPort = companySettingsQueryPort;
         this.objectMapper = new ObjectMapper();
     }
 
@@ -165,16 +168,18 @@ public class BudgetPdfService {
             throw new IllegalStateException("Não é possível gerar o PDF de um orçamento cancelado.");
         }
 
+        CompanyBranding branding = obterBrandingEfetivo();
+
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             try (Document document = new Document(PageSize.A4, 36, 36, 54, 54)) {
                 PdfWriter writer = PdfWriter.getInstance(document, outputStream);
                 String nomeCliente = budget.getClient() != null ? budget.getClient().getFullName() : "";
                 BudgetPdfPageEvent pageEvent = new BudgetPdfPageEvent(
-                        budget.getCode(), nomeCliente, companyProps.getRazaoSocial());
+                        budget.getCode(), nomeCliente, resolverNomeExibicaoEmpresa(branding));
                 writer.setPageEvent(pageEvent);
                 document.open();
 
-                adicionarCabecalho(document, budget);
+                adicionarCabecalho(document, budget, branding);
                 adicionarDadosCliente(document, budget);
                 document.add(new Paragraph(" "));
 
@@ -295,9 +300,7 @@ public class BudgetPdfService {
         sb.append("💳 Pagamento: ").append(condicaoPgto).append("\n\n");
 
         // Verificação contra NPE e fallback genérico para AlumiGest
-        String nomeEmpresa = (companyProps != null && companyProps.getRazaoSocial() != null && !companyProps.getRazaoSocial().isBlank())
-                ? companyProps.getRazaoSocial().trim()
-                : "AlumiGest";
+        String nomeEmpresa = resolverNomeExibicaoEmpresa(obterBrandingEfetivo());
 
         sb.append("_").append(nomeEmpresa).append("_");
     }
@@ -320,13 +323,16 @@ public class BudgetPdfService {
         }
     }
 
-    private void adicionarCabecalho(Document document, Budget budget) throws DocumentException {
+    private void adicionarCabecalho(
+            Document document, Budget budget, CompanyBranding branding) throws DocumentException {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
 
         PdfPCell cellLogo = new PdfPCell();
         cellLogo.setBorder(Rectangle.NO_BORDER);
 
+        String nomeFallbackLogo = firstNonBlank(
+                branding.tradeName(), branding.companyName(), "AlumiGest");
         URL logoUrl = getClass().getResource("/static/logo-alumiportas.png");
         if (logoUrl != null) {
             try {
@@ -334,11 +340,11 @@ public class BudgetPdfService {
                 logo.scaleToFit(120, 50);
                 cellLogo.addElement(logo);
             } catch (Exception e) {
-                log.warn("Falha ao carregar arquivo de logo ({}), utilizando razão social como fallback", e.getMessage());
-                cellLogo.addElement(new Paragraph(companyProps.getRazaoSocial(), FONTE_TITULO));
+                log.warn("Falha ao carregar logo ({}), usando nome da empresa", e.getMessage());
+                cellLogo.addElement(new Paragraph(nomeFallbackLogo, FONTE_TITULO));
             }
         } else {
-            cellLogo.addElement(new Paragraph(companyProps.getRazaoSocial(), FONTE_TITULO));
+            cellLogo.addElement(new Paragraph(nomeFallbackLogo, FONTE_TITULO));
         }
         table.addCell(cellLogo);
 
@@ -360,15 +366,7 @@ public class BudgetPdfService {
         PdfPCell cellDadosEmpresa = new PdfPCell();
         cellDadosEmpresa.setBorder(Rectangle.NO_BORDER);
         cellDadosEmpresa.setPaddingTop(respiroSuperior);
-
-        String cnpjIe = "CNPJ: " + companyProps.getCnpj();
-        if (companyProps.getInscricaoEstadual() != null && !companyProps.getInscricaoEstadual().isBlank()) {
-            cnpjIe += " - IE: " + companyProps.getInscricaoEstadual();
-        }
-        cellDadosEmpresa.addElement(new Phrase(cnpjIe + "\n", FONTE_DADOS_EMPRESA));
-        cellDadosEmpresa.addElement(new Phrase(companyProps.getEndereco() + "\n", FONTE_DADOS_EMPRESA));
-        cellDadosEmpresa.addElement(new Phrase(companyProps.getCidadeUf() + "\n", FONTE_DADOS_EMPRESA));
-        cellDadosEmpresa.addElement(new Phrase("Fone: " + companyProps.getTelefone() + "\n", FONTE_DADOS_EMPRESA));
+        preencherDadosEmpresaCabecalho(cellDadosEmpresa, branding);
         table.addCell(cellDadosEmpresa);
 
         PdfPCell cellMetadados = new PdfPCell();
@@ -396,6 +394,98 @@ public class BudgetPdfService {
         divisoria.setSpacingAfter(15f);
         divisoria.add(new Chunk(new LineSeparator(0.8f, 100f, Color.GRAY, Element.ALIGN_CENTER, 0f)));
         document.add(divisoria);
+    }
+
+    private CompanyBranding obterBrandingEfetivo() {
+        CompanyBranding branding = companySettingsQueryPort != null
+                ? companySettingsQueryPort.getEffectiveBranding()
+                : null;
+        if (branding != null) {
+            return branding;
+        }
+        return new CompanyBranding(null, null, null, null, null, null, null, null, null);
+    }
+
+    private String resolverNomeExibicaoEmpresa(CompanyBranding branding) {
+        return firstNonBlank(branding.companyName(), branding.tradeName(), "AlumiGest");
+    }
+
+    private void preencherDadosEmpresaCabecalho(
+            PdfPCell cellDadosEmpresa, CompanyBranding branding) {
+        String tradeName = trimToNull(branding.tradeName());
+        String companyName = trimToNull(branding.companyName());
+        if (tradeName != null) {
+            cellDadosEmpresa.addElement(new Phrase(tradeName + "\n", FONTE_EMPRESA_NOME));
+            if (companyName != null && !companyName.equalsIgnoreCase(tradeName)) {
+                cellDadosEmpresa.addElement(new Phrase(companyName + "\n", FONTE_DADOS_EMPRESA));
+            }
+        } else if (companyName != null) {
+            cellDadosEmpresa.addElement(new Phrase(companyName + "\n", FONTE_EMPRESA_NOME));
+        }
+
+        adicionarLinhaEmpresaSePresente(cellDadosEmpresa, montarLinhaDocumentoFiscal(branding));
+        adicionarLinhaEmpresaSePresente(cellDadosEmpresa, trimToNull(branding.address()));
+        adicionarLinhaEmpresaSePresente(cellDadosEmpresa, montarLinhaLocalidade(branding));
+        adicionarLinhaEmpresaSePresente(cellDadosEmpresa, formatarTelefoneEmpresa(branding));
+        adicionarLinhaEmpresaSePresente(cellDadosEmpresa, formatarEmailEmpresa(branding));
+    }
+
+    private void adicionarLinhaEmpresaSePresente(PdfPCell cell, String texto) {
+        if (texto != null) {
+            cell.addElement(new Phrase(texto + "\n", FONTE_DADOS_EMPRESA));
+        }
+    }
+
+    private String montarLinhaDocumentoFiscal(CompanyBranding branding) {
+        String cnpj = trimToNull(branding.cnpj());
+        String ie = trimToNull(branding.stateRegistration());
+        if (cnpj == null && ie == null) {
+            return null;
+        }
+        if (cnpj != null && ie != null) {
+            return "CNPJ: " + cnpj + " - IE: " + ie;
+        }
+        return cnpj != null ? "CNPJ: " + cnpj : "IE: " + ie;
+    }
+
+    private String montarLinhaLocalidade(CompanyBranding branding) {
+        String cityState = trimToNull(branding.cityState());
+        String zipCode = trimToNull(branding.zipCode());
+        if (cityState == null && zipCode == null) {
+            return null;
+        }
+        if (cityState != null && zipCode != null) {
+            return cityState + " - CEP: " + zipCode;
+        }
+        return cityState != null ? cityState : "CEP: " + zipCode;
+    }
+
+    private String formatarTelefoneEmpresa(CompanyBranding branding) {
+        String phone = trimToNull(branding.phone());
+        return phone != null ? "Fone: " + phone : null;
+    }
+
+    private String formatarEmailEmpresa(CompanyBranding branding) {
+        String email = trimToNull(branding.email());
+        return email != null ? "E-mail: " + email : null;
+    }
+
+    private static String trimToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    private static String firstNonBlank(String... values) {
+        for (String value : values) {
+            String trimmed = trimToNull(value);
+            if (trimmed != null) {
+                return trimmed;
+            }
+        }
+        return "";
     }
 
     private void adicionarDadosCliente(Document document, Budget budget) throws DocumentException {

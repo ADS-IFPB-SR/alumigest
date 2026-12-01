@@ -1,14 +1,16 @@
 package br.edu.ifpb.alumigest.orders.service.pdf;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import br.edu.ifpb.alumigest.common.exception.ResourceNotFoundException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.domain.Order;
 import br.edu.ifpb.alumigest.orders.domain.OrderItem;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -47,11 +49,13 @@ public class ThermalLabelDataResolver {
 
     private static final String NAO_INFORMADO = "Não informado";
     private static final String FALLBACK_EMPRESA = "Alumiportas";
+    private static final int MAX_EMPRESA_LENGTH = 48;
 
-    private final CompanyProperties companyProps;
+    private final CompanySettingsQueryPort companySettingsQueryPort;
 
-    public ThermalLabelDataResolver(CompanyProperties companyProps) {
-        this.companyProps = companyProps;
+    @Autowired
+    public ThermalLabelDataResolver(CompanySettingsQueryPort companySettingsQueryPort) {
+        this.companySettingsQueryPort = companySettingsQueryPort;
     }
 
     /**
@@ -322,11 +326,28 @@ public class ThermalLabelDataResolver {
     }
 
     private String resolverNomeEmpresa() {
-        if (companyProps != null && companyProps.getRazaoSocial() != null
-                && !companyProps.getRazaoSocial().isBlank()) {
-            return companyProps.getRazaoSocial().toUpperCase(Locale.ROOT);
+        if (companySettingsQueryPort == null) {
+            return FALLBACK_EMPRESA;
+        }
+        CompanyBranding branding = companySettingsQueryPort.getEffectiveBranding();
+        if (branding == null) {
+            return FALLBACK_EMPRESA;
+        }
+        String nome = firstNonBlank(branding.companyName(), branding.tradeName());
+        if (nome != null) {
+            return truncarTexto(nome.toUpperCase(Locale.ROOT), MAX_EMPRESA_LENGTH);
         }
         return FALLBACK_EMPRESA;
+    }
+
+    private String firstNonBlank(String primary, String secondary) {
+        if (primary != null && !primary.isBlank()) {
+            return primary.trim();
+        }
+        if (secondary != null && !secondary.isBlank()) {
+            return secondary.trim();
+        }
+        return null;
     }
 
     private String resolverNomeCliente(Order order) {
