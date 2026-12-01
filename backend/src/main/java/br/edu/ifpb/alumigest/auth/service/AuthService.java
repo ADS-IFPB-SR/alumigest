@@ -2,11 +2,13 @@ package br.edu.ifpb.alumigest.auth.service;
 
 import br.edu.ifpb.alumigest.auth.domain.User;
 import br.edu.ifpb.alumigest.auth.dto.AuthUserResponse;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
 import br.edu.ifpb.alumigest.auth.dto.LoginResponse;
 import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
 import br.edu.ifpb.alumigest.auth.exception.InvalidTokenException;
 import br.edu.ifpb.alumigest.auth.repository.UserRepository;
+import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
@@ -100,5 +102,44 @@ public class AuthService {
         .findByEmailIgnoreCaseAndIsActiveTrue(normalizedEmail)
         .map(AuthUserResponse::from)
         .orElseThrow(() -> new InvalidTokenException("Sessão inválida ou usuário inativo."));
+  }
+
+  /**
+   * Altera a senha do operador autenticado após validar a senha atual vigente (US-49).
+   *
+   * @param email e-mail extraído do {@code SecurityContext}
+   * @param request payload com senha atual, nova senha e confirmação
+   * @throws InvalidTokenException se a sessão for inválida ou a conta estiver inativa
+   * @throws BusinessException se a confirmação divergir, a senha atual estiver incorreta ou a nova
+   *     senha for igual à atual
+   */
+  @Transactional
+  public void changePassword(String email, ChangePasswordRequestDTO request) {
+    if (email == null || email.isBlank()) {
+      throw new InvalidTokenException("Sessão inválida ou expirada.");
+    }
+
+    if (!request.newPassword().equals(request.confirmNewPassword())) {
+      throw new BusinessException("A confirmação da nova senha não confere.");
+    }
+
+    String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+    User user = userRepository
+        .findByEmailIgnoreCaseAndIsActiveTrue(normalizedEmail)
+        .orElseThrow(() -> new InvalidTokenException("Sessão inválida ou usuário inativo."));
+
+    if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+      log.warn("Tentativa de alteração de senha recusada: senha atual incorreta.");
+      throw new BusinessException("A senha atual informada está incorreta.");
+    }
+
+    if (passwordEncoder.matches(request.newPassword(), user.getPasswordHash())) {
+      throw new BusinessException("A nova senha deve ser diferente da senha atual.");
+    }
+
+    String encodedNewPassword = passwordEncoder.encode(request.newPassword());
+    user.updatePasswordHash(encodedNewPassword);
+    userRepository.save(user);
+    log.info("Senha alterada com sucesso para a conta autenticada.");
   }
 }

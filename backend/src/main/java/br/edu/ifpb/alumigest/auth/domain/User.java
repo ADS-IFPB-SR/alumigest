@@ -127,4 +127,14 @@ public class User {
   public int hashCode() {
     return getClass().hashCode();
   }
+
+  /**
+   * Atualiza o hash BCrypt da senha da conta e o instante de modificação em UTC (US-49).
+   *
+   * @param newPasswordHash novo hash BCrypt já codificado (nunca a senha em texto puro)
+   */
+  public void updatePasswordHash(String newPasswordHash) {
+    this.passwordHash = requireText(newPasswordHash, "O hash da nova senha é obrigatório.");
+    this.updatedAt = OffsetDateTime.now(ZoneOffset.UTC);
+  }
 }

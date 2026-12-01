@@ -7,6 +7,9 @@ import br.edu.ifpb.alumigest.auth.exception.InvalidTokenException;
 import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.common.config.OpenApiConfig;
 import br.edu.ifpb.alumigest.common.dto.ErrorResponse;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordResponse;
+import org.springframework.web.bind.annotation.PutMapping;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -89,5 +92,46 @@ public class AuthController {
       throw new InvalidTokenException("Autenticação necessária.");
     }
     return ResponseEntity.ok(authService.getAuthenticatedUser(authentication.getName()));
+  }
+
+  /**
+   * Altera a senha de acesso do operador autenticado no contexto atual (US-49).
+   *
+   * @param authentication contexto de autenticação preenchido pelo filtro JWT
+   * @param request payload com senha atual, nova senha e confirmação
+   * @return resposta 200 OK confirmando a atualização da senha
+   */
+  @PutMapping("/password")
+  @SecurityRequirement(name = OpenApiConfig.BEARER_AUTH_SCHEME)
+  @Operation(
+      summary = "Alterar senha do operador autenticado",
+      description = "Valida a senha atual vigente e atualiza o hash BCrypt da conta autenticada.")
+  @ApiResponse(responseCode = "200", description = "Senha alterada com sucesso")
+  @ApiResponse(
+      responseCode = "400",
+      description = "Erro de validação ou regra de negócio na troca de senha",
+      content = @Content(
+          mediaType = MediaType.APPLICATION_JSON_VALUE,
+          schema = @Schema(implementation = ErrorResponse.class)))
+  @ApiResponse(
+      responseCode = "401",
+      description = "Token ausente, inválido ou expirado",
+      content = @Content(
+          mediaType = MediaType.APPLICATION_JSON_VALUE,
+          schema = @Schema(implementation = ErrorResponse.class)))
+  @ApiResponse(
+      responseCode = "422",
+      description = "Senha atual incorreta ou nova senha igual à senha atual",
+      content = @Content(
+          mediaType = MediaType.APPLICATION_JSON_VALUE,
+          schema = @Schema(implementation = ErrorResponse.class)))
+  public ResponseEntity<ChangePasswordResponse> changePassword(
+      Authentication authentication,
+      @Valid @RequestBody ChangePasswordRequestDTO request) {
+    if (authentication == null || !authentication.isAuthenticated()) {
+      throw new InvalidTokenException("Autenticação necessária.");
+    }
+    authService.changePassword(authentication.getName(), request);
+    return ResponseEntity.ok(new ChangePasswordResponse("Senha alterada com sucesso."));
   }
 }
