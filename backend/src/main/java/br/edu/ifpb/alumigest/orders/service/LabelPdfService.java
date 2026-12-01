@@ -2,6 +2,8 @@ package br.edu.ifpb.alumigest.orders.service;
 
 import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.domain.Order;
 import br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelData;
 import br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolver;
@@ -52,8 +54,34 @@ public class LabelPdfService {
         this.pdfRenderer = pdfRenderer;
     }
 
+    public LabelPdfService(CompanySettingsQueryPort companySettingsQueryPort) {
+        this(new ThermalLabelDataResolver(companySettingsQueryPort), new ThermalLabelPdfRenderer());
+    }
+
+    /**
+     * Construtor de compatibilidade para consumidores legados com {@link CompanyProperties}.
+     *
+     * @param companyProps propriedades estáticas da empresa
+     */
     public LabelPdfService(CompanyProperties companyProps) {
-        this(new ThermalLabelDataResolver(companyProps), new ThermalLabelPdfRenderer());
+        this(toLegacyQueryPort(companyProps));
+    }
+
+    private static CompanySettingsQueryPort toLegacyQueryPort(CompanyProperties companyProps) {
+        if (companyProps == null) {
+            return null;
+        }
+        return () -> new CompanyBranding(
+                companyProps.getRazaoSocial(),
+                companyProps.getRazaoSocial(),
+                companyProps.getCnpj(),
+                companyProps.getInscricaoEstadual(),
+                companyProps.getTelefone(),
+                null,
+                null,
+                companyProps.getEndereco(),
+                companyProps.getCidadeUf()
+        );
     }
 
     /**

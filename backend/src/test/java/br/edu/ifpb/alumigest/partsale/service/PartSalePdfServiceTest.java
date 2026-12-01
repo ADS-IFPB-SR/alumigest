@@ -2,17 +2,24 @@ package br.edu.ifpb.alumigest.partsale.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.catalog.domain.Material;
 import br.edu.ifpb.alumigest.catalog.domain.MaterialCategoryType;
 import br.edu.ifpb.alumigest.clients.domain.Client;
 import br.edu.ifpb.alumigest.clients.domain.PersonType;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import br.edu.ifpb.alumigest.common.exception.ResourceNotFoundException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.partsale.domain.PartSale;
 import br.edu.ifpb.alumigest.partsale.domain.PartSaleItem;
 import br.edu.ifpb.alumigest.partsale.domain.PartSaleStatus;
+import com.lowagie.text.pdf.PdfDictionary;
+import com.lowagie.text.pdf.PdfName;
 import com.lowagie.text.pdf.PdfReader;
 import com.lowagie.text.pdf.parser.PdfTextExtractor;
 import java.io.IOException;
@@ -21,25 +28,36 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.test.util.ReflectionTestUtils;
 
-@DisplayName("PartSalePdfService [US-46.4] - Geração de PDF A4 Diagramado")
+@DisplayName("PartSalePdfService [US-46.4 / US-50.3] - Geração de PDF A4 Diagramado")
 class PartSalePdfServiceTest {
 
   private PartSalePdfService pdfService;
-  private CompanyProperties companyProps;
+  private CompanySettingsQueryPort companySettingsQueryPort;
+  private CompanyBranding currentBranding;
 
   @BeforeEach
   void setUp() {
-    companyProps = new CompanyProperties();
-    companyProps.setRazaoSocial("Alumiportas Alumínio e Vidros LTDA");
-    companyProps.setCnpj("12.345.678/0001-90");
-    companyProps.setInscricaoEstadual("123456789");
-    companyProps.setEndereco("Rua das Esquadrias, 100");
-    companyProps.setCidadeUf("Sousa/PB");
-    companyProps.setTelefone("(83) 98888-7777");
+    currentBranding = new CompanyBranding(
+        "Alumiportas Alumínio e Vidros LTDA",
+        "Alumiportas",
+        "12.345.678/0001-90",
+        "123456789",
+        "(83) 98888-7777",
+        "contato@alumiportas.com.br",
+        "58800-000",
+        "Rua das Esquadrias, 100",
+        "Sousa/PB"
+    );
 
-    pdfService = new PartSalePdfService(companyProps);
+    companySettingsQueryPort = mock(CompanySettingsQueryPort.class);
+    when(companySettingsQueryPort.getEffectiveBranding()).thenAnswer(inv -> currentBranding);
+
+    pdfService = new PartSalePdfService(companySettingsQueryPort);
   }
 
   private PdfExtractionResult extrairTextoPdf(byte[] pdfBytes) throws IOException {
@@ -189,7 +207,17 @@ class PartSalePdfServiceTest {
   @Test
   @DisplayName("Deve tratar status cancelado, IE ausente, desconto zero e endereço parcial")
   void shouldHandleCancelledStatusBlankClientNameAndPartialAddress() throws Exception {
-    companyProps.setInscricaoEstadual("   ");
+    currentBranding = new CompanyBranding(
+        currentBranding.companyName(),
+        currentBranding.tradeName(),
+        currentBranding.cnpj(),
+        "   ",
+        currentBranding.phone(),
+        currentBranding.email(),
+        currentBranding.zipCode(),
+        currentBranding.address(),
+        currentBranding.cityState()
+    );
     Client partialClient = Client.builder()
         .id(UUID.randomUUID())
         .fullName("   ")
@@ -458,5 +486,175 @@ class PartSalePdfServiceTest {
   void shouldThrowExceptionWhenGeneratingLabelsForNullSale() {
     assertThatThrownBy(() -> pdfService.generateLabelsPdf(null, null))
         .isInstanceOf(NullPointerException.class);
+  }
+
+  @Test
+  @DisplayName("[Partição de Equivalência] Deve refletir alterações dinâmicas de "
+      + "CompanyBranding a cada geração de PDF A4")
+  void shouldReflectUpdatedCompanyBrandingDynamicallyAcrossPdfGenerations() throws IOException {
+    PartSale sale = criarVendaMinima("VP-2026-DYN1");
+
+    byte[] primeiroPdf = pdfService.generatePdf(sale, null);
+    PdfExtractionResult primeiraExtracao = extrairTextoPdf(primeiroPdf);
+    assertThat(primeiraExtracao.fullText())
+        .contains(
+            "Alumiportas Alumínio e Vidros LTDA",
+            "Alumiportas",
+            "CNPJ: 12.345.678/0001-90 - IE: 123456789",
+            "Rua das Esquadrias, 100",
+            "Sousa/PB - CEP: 58800-000",
+            "Fone: (83) 98888-7777 | E-mail: contato@alumiportas.com.br"
+        );
+
+    currentBranding = new CompanyBranding(
+        "Vidraçaria Dinâmica Nordeste LTDA",
+        "Dinâmica Esquadrias",
+        "98.765.432/0001-10",
+        "987654321",
+        "(83) 99123-4567",
+        "vendas@dinamicaesquadrias.com.br",
+        "58000-123",
+        "Av. Epitácio Pessoa, 2500",
+        "João Pessoa/PB"
+    );
+
+    byte[] segundoPdf = pdfService.generatePdf(sale, null);
+    PdfExtractionResult segundaExtracao = extrairTextoPdf(segundoPdf);
+
+    assertThat(segundaExtracao.fullText())
+        .contains(
+            "Dinâmica Esquadrias",
+            "Vidraçaria Dinâmica Nordeste LTDA",
+            "CNPJ: 98.765.432/0001-10 - IE: 987654321",
+            "Av. Epitácio Pessoa, 2500",
+            "João Pessoa/PB - CEP: 58000-123",
+            "Fone: (83) 99123-4567 | E-mail: vendas@dinamicaesquadrias.com.br"
+        )
+        .doesNotContain(
+            "Alumiportas Alumínio e Vidros LTDA",
+            "12.345.678/0001-90",
+            "contato@alumiportas.com.br",
+            "58800-000"
+        );
+
+    verify(companySettingsQueryPort, times(2)).getEffectiveBranding();
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "   "})
+  @DisplayName("[Partição de Equivalência] Deve omitir campos opcionais nulos ou em branco "
+      + "sem renderizar 'null' no PDF A4")
+  void shouldOmitBlankOrNullOptionalFieldsWithoutRenderingNullLiteral(String opcional)
+      throws IOException {
+    currentBranding = new CompanyBranding(
+        "Esquadrias Paraíba LTDA",
+        opcional,
+        "11.222.333/0001-44",
+        opcional,
+        "(83) 3522-1000",
+        opcional,
+        opcional,
+        "Rua Central, 50",
+        "Patos/PB"
+    );
+
+    PartSale sale = criarVendaMinima("VP-2026-OPT1");
+    byte[] pdfBytes = pdfService.generatePdf(sale, null);
+    PdfExtractionResult extraction = extrairTextoPdf(pdfBytes);
+
+    assertThat(extraction.fullText())
+        .contains(
+            "Esquadrias Paraíba LTDA",
+            "CNPJ: 11.222.333/0001-44",
+            "Rua Central, 50",
+            "Patos/PB",
+            "Fone: (83) 3522-1000"
+        )
+        .doesNotContain("null", "IE:", "CEP:", "E-mail:");
+  }
+
+  @Test
+  @DisplayName("[Análise de Valor Limite] Deve aplicar fallback seguro quando "
+      + "getEffectiveBranding retornar nulo")
+  void shouldApplySafeFallbackWhenBrandingReturnsNull() throws IOException {
+    currentBranding = null;
+    PartSale sale = criarVendaMinima("VP-2026-NULL");
+
+    byte[] pdfA4 = pdfService.generatePdf(sale, null);
+    PdfExtractionResult extracaoA4 = extrairTextoPdf(pdfA4);
+    assertThat(extracaoA4.fullText())
+        .contains("Não informado")
+        .doesNotContain("null");
+
+    byte[] pdfEtiqueta = pdfService.generateLabelsPdf(sale, null);
+    PdfExtractionResult extracaoEtiqueta = extrairTextoPdf(pdfEtiqueta);
+    assertThat(extracaoEtiqueta.fullText())
+        .contains("Alumiportas")
+        .doesNotContain("null");
+  }
+
+  @Test
+  @DisplayName("[Tabela de Decisão] Deve refletir CompanyBranding dinâmico "
+      + "(tradeName vs fallback companyName) nas etiquetas térmicas")
+  void shouldReflectDynamicCompanyBrandingInThermalLabels() throws IOException {
+    PartSale sale = criarVendaMinima("VA-2026-DYN1");
+
+    currentBranding = new CompanyBranding(
+        "Alumiportas Indústria LTDA",
+        "Alumiportas Prime",
+        "12.345.678/0001-90",
+        null,
+        "(83) 98888-7777",
+        null,
+        null,
+        "Rua das Esquadrias, 100",
+        "Sousa/PB"
+    );
+    PdfExtractionResult comTradeName = extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
+    assertThat(comTradeName.fullText()).contains("Alumiportas Prime");
+
+    currentBranding = new CompanyBranding(
+        "Vidraçaria Dinâmica LTDA",
+        "   ",
+        "12.345.678/0001-90",
+        null,
+        "(83) 98888-7777",
+        null,
+        null,
+        "Rua das Esquadrias, 100",
+        "Sousa/PB"
+    );
+    PdfExtractionResult semTradeName = extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
+    assertThat(semTradeName.fullText())
+        .contains("Vidraçaria Dinâmica LTDA")
+        .doesNotContain("Alumiportas Prime");
+  }
+
+  @Test
+  @DisplayName("[Regressão] Deve preservar a logomarca estática oficial "
+      + "(logo-alumiportas.png) incorporada no PDF A4")
+  void shouldEmbedStaticLogoInGeneratedA4Pdf() throws IOException {
+    PartSale sale = criarVendaMinima("VP-2026-LOGO");
+    byte[] pdfBytes = pdfService.generatePdf(sale, null);
+
+    try (PdfReader reader = new PdfReader(pdfBytes)) {
+      PdfDictionary pageDict = reader.getPageN(1);
+      PdfDictionary resources = pageDict.getAsDict(PdfName.RESOURCES);
+      PdfDictionary xobjects = resources != null ? resources.getAsDict(PdfName.XOBJECT) : null;
+      assertThat(xobjects).isNotNull();
+      assertThat(xobjects.getKeys()).isNotEmpty();
+    }
+  }
+
+  private PartSale criarVendaMinima(String codigo) {
+    PartSale sale = new PartSale(
+        codigo, UUID.randomUUID(), PartSaleStatus.APPROVED, BigDecimal.ZERO);
+    Material glass = new Material();
+    glass.setName("Vidro Incolor 8mm");
+    sale.addItem(new PartSaleItem(
+        glass, MaterialCategoryType.GLASS, 1000, 1000, 1, null,
+        BigDecimal.ONE, new BigDecimal("100.00"), new BigDecimal("100.00")));
+    return sale;
   }
 }
