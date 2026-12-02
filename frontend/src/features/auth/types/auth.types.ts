@@ -16,3 +16,13 @@ export interface LoginResponse {
   readonly user: AuthUser;
 }
 
+export interface ChangePasswordRequest {
+  readonly currentPassword: string;
+  readonly newPassword: string;
+  readonly confirmNewPassword: string;
+}
+
+export interface ChangePasswordResponse {
+  readonly message: string;
+}
+
