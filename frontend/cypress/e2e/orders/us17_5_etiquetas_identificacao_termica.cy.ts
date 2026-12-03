@@ -226,6 +226,10 @@ describe('US-17.5: Homologação E2E — Emissão de Etiquetas Térmicas de Iden
     cy.visit(`/ordens-servico/${orderId}`);
     cy.wait('@getOrderDetails');
 
+    // Abre o modal antes de ativar cy.clock para não bloquear timers de renderização
+    cy.get('[data-testid="btn-open-thermal-modal"]', { timeout: 10000 }).click();
+    cy.get('[data-testid="btn-modal-download-pdf"]').should('be.visible');
+
     cy.clock(Date.now(), ['setTimeout']);
 
     // Espiona as funções de gerenciamento de Blob URL e evita abertura real de aba/popup
@@ -235,9 +239,8 @@ describe('US-17.5: Homologação E2E — Emissão de Etiquetas Térmicas de Iden
       cy.spy(win.URL, 'revokeObjectURL').as('revokeBlobUrl');
     });
 
-    // Quando abre o modal e clica no botão de baixar PDF
-    cy.get('[data-testid="btn-open-thermal-modal"]').click();
-    cy.get('[data-testid="btn-modal-download-pdf"]').should('be.visible').click();
+    // Quando clica no botão de baixar PDF
+    cy.get('[data-testid="btn-modal-download-pdf"]').click();
 
     // Então o endpoint é consumido e responde com status HTTP 200 OK e Content-Type: application/pdf
     cy.wait('@downloadLabelsPdf').then(({ response }) => {

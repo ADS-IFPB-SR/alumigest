@@ -337,6 +337,10 @@ Cypress.Commands.overwrite('request', (originalFn, ...args: unknown[]) => {
 });
 
 beforeEach(() => {
+  // Viewport ampliado para garantir que botões de ação das tabelas
+  // não sejam cobertos pelo card do DashboardLayout em Electron headless
+  cy.viewport(1600, 900);
+
   ensureE2eAuthToken();
 
   if (isMockAuthEnabled() && !isAutoAuthDisabled()) {
