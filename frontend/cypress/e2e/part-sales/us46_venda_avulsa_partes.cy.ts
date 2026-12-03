@@ -49,6 +49,12 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
   });
 
   it('TC-46-HP02: Cotação de perfil de alumínio por metro linear', () => {
+    cy.intercept('POST', '**/api/v1/part-sales/calculate-item', (req) => {
+      if (req.body?.quantity === 4 && req.body?.heightMm === 2500) {
+        req.alias = 'calcFinalAluminum';
+      }
+    }).as('calcItem');
+
     cy.visit('/vendas/avulsa/nova');
 
     cy.get('[data-testid="select-part-category"]').select('Perfil de Alumínio (Metro)');
@@ -61,7 +67,10 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
     cy.get('[data-testid="input-aluminum-quantity"]').clear().type('4').blur();
     cy.get('[data-testid="input-aluminum-length"]').clear().type('2500').blur();
 
-    cy.wait(500);
+    cy.wait('@calcFinalAluminum').its('response.statusCode').should('eq', 200);
+    cy.get('[data-testid="panel-calculated-meters"]')
+      .should('be.visible')
+      .and('contain.text', '10.0000 m');
 
     cy.get('[data-testid="btn-add-part-item"]').click();
 
@@ -198,7 +207,7 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
         createdSaleCodes.push(interception.response.body.code);
       }
 
-      cy.wait(500);
+      cy.url().should('include', '/vendas/avulsa');
       cy.get('[data-testid="btn-add-part-item"]').should('not.exist');
     });
   });

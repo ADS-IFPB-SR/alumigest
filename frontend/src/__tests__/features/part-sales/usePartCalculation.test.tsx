@@ -1,8 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { usePartCalculation } from '../../../features/part-sales/hooks/usePartCalculation';
 import { partSaleApi } from '../../../features/part-sales/services/partSaleApi';
-import type { CalculatePartItemPayload } from '../../../features/part-sales/types/partSaleTypes';
+import type {
+  CalculatePartItemPayload,
+  CalculatePartItemResult,
+} from '../../../features/part-sales/types/partSaleTypes';
 
 vi.mock('../../../features/part-sales/services/partSaleApi', () => ({
   partSaleApi: {
@@ -39,7 +42,126 @@ describe('usePartCalculation Hook (US-46)', () => {
       expect(result.current.calculation).toEqual(mockResult);
     });
 
-    expect(partSaleApi.calculateItem).toHaveBeenCalledWith(payload);
+    expect(partSaleApi.calculateItem).toHaveBeenCalledWith(payload, {
+      signal: expect.any(AbortSignal),
+    });
+  });
+
+  it('deve abortar requisição anterior e descartar resposta stale quando payload mudar rapidamente', async () => {
+    let resolveStale!: (value: CalculatePartItemResult) => void;
+    let firstSignal: AbortSignal | undefined;
+
+    const payload1: CalculatePartItemPayload = {
+      category: 'PROFILE',
+      heightMm: 1000,
+      quantity: 4,
+      unitPrice: 45,
+      lossFactor: 0,
+    };
+    const payload2: CalculatePartItemPayload = {
+      category: 'PROFILE',
+      heightMm: 2500,
+      quantity: 4,
+      unitPrice: 45,
+      lossFactor: 0,
+    };
+    const finalResult: CalculatePartItemResult = {
+      calculatedUnitMeasure: 10,
+      unitPrice: 45,
+      totalPrice: 450,
+    };
+
+    vi.mocked(partSaleApi.calculateItem)
+      .mockImplementationOnce((_payload, options) => {
+        firstSignal = options?.signal;
+        return new Promise((resolve) => {
+          resolveStale = resolve;
+        });
+      })
+      .mockResolvedValueOnce(finalResult);
+
+    const { result, rerender } = renderHook(
+      ({ currentPayload }: { currentPayload: CalculatePartItemPayload }) =>
+        usePartCalculation({ payload: currentPayload, debounceMs: 5 }),
+      { initialProps: { currentPayload: payload1 } }
+    );
+
+    await waitFor(() => {
+      expect(partSaleApi.calculateItem).toHaveBeenCalledTimes(1);
+    });
+    expect(firstSignal?.aborted).toBe(false);
+
+    rerender({ currentPayload: payload2 });
+    expect(firstSignal?.aborted).toBe(true);
+    expect(result.current.calculation).toBeNull();
+
+    await waitFor(() => {
+      expect(result.current.calculation).toEqual(finalResult);
+    });
+
+    await act(async () => {
+      resolveStale({ calculatedUnitMeasure: 4, unitPrice: 45, totalPrice: 180 });
+      await Promise.resolve();
+    });
+
+    expect(result.current.calculation).toEqual(finalResult);
+  });
+
+  it('deve abortar requisição em voo no unmount e ignorar erro de cancelamento', async () => {
+    let capturedSignal: AbortSignal | undefined;
+    let rejectInFlight!: (reason?: unknown) => void;
+
+    vi.mocked(partSaleApi.calculateItem).mockImplementationOnce((_payload, options) => {
+      capturedSignal = options?.signal;
+      return new Promise((_, reject) => {
+        rejectInFlight = reject;
+      });
+    });
+
+    const payload: CalculatePartItemPayload = {
+      category: 'PROFILE',
+      heightMm: 2000,
+      quantity: 2,
+      unitPrice: 50,
+    };
+
+    const { unmount } = renderHook(() =>
+      usePartCalculation({ payload, debounceMs: 5 })
+    );
+
+    await waitFor(() => {
+      expect(partSaleApi.calculateItem).toHaveBeenCalledTimes(1);
+    });
+    expect(capturedSignal?.aborted).toBe(false);
+
+    unmount();
+    expect(capturedSignal?.aborted).toBe(true);
+
+    await act(async () => {
+      rejectInFlight(new Error('canceled'));
+      await Promise.resolve();
+    });
+  });
+
+  it('deve expor erro amigável quando a chamada da API falhar sem aborto', async () => {
+    vi.mocked(partSaleApi.calculateItem).mockRejectedValueOnce(new Error('Erro servidor'));
+
+    const payload: CalculatePartItemPayload = {
+      category: 'PROFILE',
+      heightMm: 2000,
+      quantity: 2,
+      unitPrice: 50,
+    };
+
+    const { result } = renderHook(() =>
+      usePartCalculation({ payload, debounceMs: 5 })
+    );
+
+    await waitFor(() => {
+      expect(result.current.error).toBe('Não foi possível calcular o item.');
+    });
+    expect(result.current.calculation).toBeNull();
+    expect(result.current.isLoading).toBe(false);
   });
 /*
   it('deve calcular localmente via fallback para PROFILE se a API falhar', async () => {

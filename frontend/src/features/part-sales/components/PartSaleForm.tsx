@@ -314,7 +314,7 @@ export function PartSaleForm({ initialCustomers }: PartSaleFormProps = {}) {
     return null;
   }, [category, heightMm, widthMm, quantity, unitPrice, lossFactor, materialId]);
 
-  const { calculation } = usePartCalculation({
+  const { calculation, isLoading: isCalculating } = usePartCalculation({
     payload: calculationPayload,
     debounceMs: 150,
   });
@@ -349,12 +349,14 @@ export function PartSaleForm({ initialCustomers }: PartSaleFormProps = {}) {
     const width = typeof widthMm === 'number' ? widthMm : 0;
     const price = typeof unitPrice === 'number' ? unitPrice : 0;
 
-    // Apuração da medida calculada e subtotal
+    // Apuração da medida calculada e subtotal (ignora cálculo em trânsito para evitar medida stale)
+    const activeCalculation = !isCalculating ? calculation : null;
     const calculatedMeasure =
-      calculation?.calculatedUnitMeasure ??
+      activeCalculation?.calculatedUnitMeasure ??
       calculateFallbackMeasure({ category, qty, height, width, lossFactor });
 
-    const subtotal = calculation?.totalPrice ?? Number((calculatedMeasure * price).toFixed(2));
+    const subtotal =
+      activeCalculation?.totalPrice ?? Number((calculatedMeasure * price).toFixed(2));
 
     const newItem: PartSaleItem = {
       id: generateItemId(),
