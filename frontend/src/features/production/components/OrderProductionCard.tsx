@@ -89,7 +89,7 @@ export const OrderProductionCard: React.FC<OrderProductionCardProps> = ({
     <div
       data-testid="order-production-card"
       aria-label={`Ordem de serviço ${order.codigo}`}
-      className="bg-surface-container-lowest rounded-xl border border-outline-variant p-3.5 shadow-xs hover:shadow-md hover:border-outline transition cursor-grab active:cursor-grabbing relative group flex flex-col gap-2"
+      className="bg-surface-container-lowest rounded-xl border border-outline-variant p-3 shadow-xs hover:shadow-md hover:border-outline transition cursor-grab active:cursor-grabbing relative group flex flex-col gap-1.5"
       draggable
       onDragStart={(e) => {
         if (e.dataTransfer) {
@@ -107,8 +107,8 @@ export const OrderProductionCard: React.FC<OrderProductionCardProps> = ({
       }}
     >
       {/* 1. Header: Código da OS, Orçamento Origem e Alerta de Prazo */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 flex-wrap">
+      <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex items-center gap-1.5 flex-wrap min-w-0">
           <span className="font-bold text-on-surface text-sm tracking-tight whitespace-nowrap truncate">
             {order.codigo}
           </span>
@@ -169,15 +169,15 @@ export const OrderProductionCard: React.FC<OrderProductionCardProps> = ({
       </div>
 
       {/* 3. Rodapé do Card: Data de Aprovação, Badges e Botão Detalhes */}
-      <div className="flex items-center justify-between flex-wrap gap-y-2 pt-2 border-t border-outline-variant text-xs">
-        <div className="flex items-center gap-1.5 font-bold text-on-surface" title="Data de Aprovação do Pedido">
+      <div className="flex items-center justify-between flex-wrap gap-x-2 gap-y-1.5 pt-1.5 border-t border-outline-variant text-xs min-w-0">
+        <div className="flex items-center gap-1.5 font-bold text-on-surface min-w-0" title="Data de Aprovação do Pedido">
           <Calendar className="w-3.5 h-3.5 text-on-surface-variant shrink-0" />
-          <span className="font-semibold">{formatDate(order.dataAprovacao)}</span>
+          <span className="font-semibold whitespace-nowrap">{formatDate(order.dataAprovacao)}</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           <span
-            className="px-2 py-0.5 rounded bg-surface-container text-on-surface font-bold text-[10px] border border-outline-variant shadow-2xs"
+            className="px-2 py-0.5 rounded bg-surface-container text-on-surface font-bold text-[10px] border border-outline-variant shadow-2xs whitespace-nowrap shrink-0"
             title="Total de esquadrias físicas nesta O.S."
           >
             {totalPecas} {totalPecas === 1 ? 'PEÇA' : 'PEÇAS'}
@@ -187,7 +187,7 @@ export const OrderProductionCard: React.FC<OrderProductionCardProps> = ({
             type="button"
             onClick={() => onClickDetails(order.id)}
             aria-label={`Visualizar detalhes da ordem de serviço ${order.codigo}`}
-            className="p-1 hover:text-on-surface text-on-surface-variant rounded transition hover:bg-surface-container-high"
+            className="p-1 hover:text-on-surface text-on-surface-variant rounded transition hover:bg-surface-container-high shrink-0"
             title="Ver Ficha Técnica / Detalhes da O.S."
           >
             <Eye className="w-4 h-4" />
