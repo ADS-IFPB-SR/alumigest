@@ -562,4 +562,34 @@ describe('PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de P
     expect(labelBtn).toBeDisabled();
     expect(labelBtn).toHaveAttribute('title', 'Não é permitido emitir etiquetas de uma venda cancelada');
   });
+
+  it('não deve resetar a página selecionada após 500ms quando a busca não foi alterada', async () => {
+    const listSpy = vi.spyOn(usePartSalesModule, 'usePartSalesList').mockReturnValue({
+      data: { content: mockPartSales, totalElements: 25, totalPages: 3 },
+      isLoading: false,
+      isError: false,
+      isFetching: false,
+    } as any);
+
+    render(
+      <MemoryRouter>
+        <PartSaleListPage />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByTestId('btn-next-page'));
+    expect(listSpy).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+      })
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 600));
+
+    expect(listSpy).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        page: 1,
+      })
+    );
+  });
 });
