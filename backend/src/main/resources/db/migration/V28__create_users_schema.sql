@@ -1,5 +1,5 @@
 -- ============================================================================
--- AlumiGest Database Migration - V27__create_users_schema.sql
+-- AlumiGest Database Migration - V28__create_users_schema.sql
 -- Módulo: Autenticação do Operador Único (US-48.1)
 -- Criação da tabela tb_users e seed da conta inicial do operador (hash BCrypt).
 --

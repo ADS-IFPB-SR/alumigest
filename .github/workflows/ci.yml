@@ -119,14 +119,14 @@ jobs:
           with open('.github/workflows/ci.yml', 'r', encoding='utf-8') as f:
               workflow_content = f.read()
 
-          matrix_modules = set(
-              re.findall(r'^\s*-?\s*module:\s*([a-zA-Z0-9_-]+)\s*$', workflow_content, re.M)
+          covered_dirs = set(
+              re.findall(r'cypress/e2e/([a-zA-Z0-9_-]+)/', workflow_content)
           )
           e2e_dirs = sorted(
               entry for entry in os.listdir('frontend/cypress/e2e')
               if os.path.isdir(os.path.join('frontend/cypress/e2e', entry))
           )
-          missing = [entry for entry in e2e_dirs if entry not in matrix_modules]
+          missing = [entry for entry in e2e_dirs if entry not in covered_dirs]
           if missing:
               print(f"::error::Diretórios E2E ausentes na matriz do ci.yml: {missing}")
               sys.exit(1)
