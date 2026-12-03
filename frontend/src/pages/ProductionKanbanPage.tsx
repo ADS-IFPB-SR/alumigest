@@ -89,7 +89,7 @@ export function ProductionKanbanPage() {
     return (
         <div
             data-testid="production-kanban-page"
-            className="flex-1 flex flex-col h-full min-h-0 w-full space-y-4 overflow-y-auto"
+            className="flex-1 flex flex-col h-full min-h-0 w-full space-y-3 overflow-y-auto"
         >
             {/* 1. Breadcrumbs, Título e Ações do Topo */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 flex-none">
