@@ -120,12 +120,15 @@ export function PartSaleListPage() {
 
   // Debounce de 500ms na pesquisa textual
   useEffect(() => {
+    if (searchTerm === debouncedSearch) {
+      return;
+    }
     const timer = setTimeout(() => {
       setDebouncedSearch(searchTerm);
       setPage(0);
     }, 500);
     return () => clearTimeout(timer);
-  }, [searchTerm]);
+  }, [searchTerm, debouncedSearch]);
 
   const { data, isLoading, isFetching, isError } = usePartSalesList({
     page,

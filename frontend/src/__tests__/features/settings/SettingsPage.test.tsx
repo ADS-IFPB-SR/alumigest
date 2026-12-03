@@ -297,9 +297,22 @@ describe('SettingsPage (US-50.2)', () => {
     expect(securityTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: /Segurança da Conta/i })).toBeInTheDocument();
     expect(screen.getByTestId('settings-security-section')).toBeInTheDocument();
+    expect(screen.getByTestId('change-password-card')).toBeInTheDocument();
+
+    fireEvent.keyDown(securityTab, { key: 'Escape' });
+    expect(securityTab).toHaveAttribute('aria-selected', 'true');
 
     fireEvent.keyDown(securityTab, { key: 'ArrowLeft' });
     expect(companyTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: /Dados da Empresa/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(companyTab, { key: 'End' });
+    expect(securityTab).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.keyDown(securityTab, { key: 'Home' });
+    expect(companyTab).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.keyDown(companyTab, { key: 'ArrowRight' });
+    expect(securityTab).toHaveAttribute('aria-selected', 'true');
   });
 });

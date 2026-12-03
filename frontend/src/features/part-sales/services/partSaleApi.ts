@@ -55,11 +55,15 @@ export const partSaleApi = {
     return response.data;
   },
 
-  async calculateItem(payload: CalculatePartItemPayload): Promise<CalculatePartItemResult> {
-    const response = await api.post<CalculatePartItemResult>(
-      '/part-sales/calculate-item',
-      payload
-    );
+  async calculateItem(
+    payload: CalculatePartItemPayload,
+    options?: { signal?: AbortSignal }
+  ): Promise<CalculatePartItemResult> {
+    const response = options?.signal
+      ? await api.post<CalculatePartItemResult>('/part-sales/calculate-item', payload, {
+          signal: options.signal,
+        })
+      : await api.post<CalculatePartItemResult>('/part-sales/calculate-item', payload);
     return response.data;
   },
 
