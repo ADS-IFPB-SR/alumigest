@@ -32,6 +32,7 @@ export const changePasswordSchema = z
     newPassword: z
       .string()
       .min(1, 'A nova senha é obrigatória')
+      .refine((value) => value.trim().length > 0, 'A nova senha é obrigatória')
       .min(8, 'A nova senha deve ter no mínimo 8 caracteres')
       .max(72, 'A nova senha deve ter no máximo 72 caracteres'),
     confirmNewPassword: z

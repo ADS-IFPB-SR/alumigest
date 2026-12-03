@@ -31,13 +31,14 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     vi.clearAllMocks();
   });
 
-  it('deve renderizar a aba Segurança da Conta em /configuracoes com os 3 campos de senha ocultos', () => {
+  it('deve renderizar a aba Segurança da Conta ao selecioná-la em /configuracoes com os 3 campos de senha ocultos', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<SettingsPage />, { route: '/configuracoes' });
 
-    expect(screen.getByRole('tab', { name: /segurança da conta/i })).toHaveAttribute(
-      'aria-selected',
-      'true'
-    );
+    const securityTab = screen.getByRole('tab', { name: /segurança da conta/i });
+    await user.click(securityTab);
+
+    expect(securityTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/segurança da conta \/ alterar senha/i)).toBeInTheDocument();
     expect(screen.getByTestId('current-password-input')).toHaveAttribute('type', 'password');
     expect(screen.getByTestId('new-password-input')).toHaveAttribute('type', 'password');
@@ -75,7 +76,7 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     expect(toggleCurrent).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('deve bloquear envio com campos vazios exibindo erros Zod por campo', async () => {
+  it('deve bloquear envio com campos vazios ou apenas espaços exibindo erros Zod por campo', async () => {
     const user = userEvent.setup();
     renderWithProviders(<ChangePasswordCard />);
 
@@ -84,6 +85,15 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     expect(await screen.findByText('A senha atual é obrigatória')).toBeInTheDocument();
     expect(screen.getByText('A nova senha é obrigatória')).toBeInTheDocument();
     expect(screen.getByText('A confirmação da nova senha é obrigatória')).toBeInTheDocument();
+    expect(authApi.changePassword).not.toHaveBeenCalled();
+
+    // Apenas espaços em nova senha (alinhado ao @NotBlank do backend)
+    await user.type(screen.getByTestId('current-password-input'), 'AlumiGest@2026');
+    await user.type(screen.getByTestId('new-password-input'), '        ');
+    await user.type(screen.getByTestId('confirm-new-password-input'), '        ');
+    await user.click(screen.getByTestId('change-password-submit-button'));
+
+    expect(await screen.findByText('A nova senha é obrigatória')).toBeInTheDocument();
     expect(authApi.changePassword).not.toHaveBeenCalled();
   });
 
@@ -158,7 +168,7 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     expect(screen.getByTestId('new-password-input')).toHaveAttribute('type', 'password');
   });
 
-  it('deve exibir erro quando senha atual estiver incorreta sem derrubar a sessão ativa', async () => {
+  it('deve mapear erro 422 de senha atual incorreta para o campo sem derrubar a sessão ativa', async () => {
     const user = userEvent.setup();
 
     const axiosError = new AxiosError('Unprocessable Entity', 'ERR_BAD_REQUEST', undefined, undefined, {
@@ -181,9 +191,70 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     await user.type(screen.getByTestId('confirm-new-password-input'), 'NovaSenha@2026');
     await user.click(screen.getByTestId('change-password-submit-button'));
 
-    const alert = await screen.findByTestId('change-password-error-alert');
-    expect(alert).toHaveTextContent('A senha atual informada está incorreta.');
+    expect(await screen.findByText('A senha atual informada está incorreta.')).toBeInTheDocument();
+    expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
     expect(toast.error).toHaveBeenCalledWith('A senha atual informada está incorreta.');
     expect(getStoredToken()).toBe('test-jwt-token');
+  });
+
+  it('deve mapear erros HTTP 400 retornados no mapa errors do backend para os respectivos campos', async () => {
+    const user = userEvent.setup();
+
+    const axiosError = new AxiosError('Bad Request', 'ERR_BAD_REQUEST', undefined, undefined, {
+      status: 400,
+      statusText: 'Bad Request',
+      headers: new AxiosHeaders(),
+      config: { headers: new AxiosHeaders() },
+      data: {
+        status: 400,
+        message: 'Erro de validação',
+        errors: {
+          currentPassword: 'A senha atual não confere com a cadastrada.',
+          newPassword: 'A nova senha não atende aos requisitos.',
+        },
+      },
+    });
+
+    vi.mocked(authApi.changePassword).mockRejectedValueOnce(axiosError);
+
+    renderWithProviders(<ChangePasswordCard />);
+
+    await user.type(screen.getByTestId('current-password-input'), 'AlumiGest@2026');
+    await user.type(screen.getByTestId('new-password-input'), 'NovaSenha@2026');
+    await user.type(screen.getByTestId('confirm-new-password-input'), 'NovaSenha@2026');
+    await user.click(screen.getByTestId('change-password-submit-button'));
+
+    expect(
+      await screen.findByText('A senha atual não confere com a cadastrada.')
+    ).toBeInTheDocument();
+    expect(screen.getByText('A nova senha não atende aos requisitos.')).toBeInTheDocument();
+    expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
+  });
+
+  it('deve exibir alerta inline em erro de rede (sem response) e limpar o alerta ao digitar novamente', async () => {
+    const user = userEvent.setup();
+
+    const networkError = new AxiosError('Network Error', 'ERR_NETWORK');
+    vi.mocked(authApi.changePassword).mockRejectedValueOnce(networkError);
+
+    renderWithProviders(<ChangePasswordCard />);
+
+    await user.type(screen.getByTestId('current-password-input'), 'AlumiGest@2026');
+    await user.type(screen.getByTestId('new-password-input'), 'NovaSenha@2026');
+    await user.type(screen.getByTestId('confirm-new-password-input'), 'NovaSenha@2026');
+    await user.click(screen.getByTestId('change-password-submit-button'));
+
+    const alert = await screen.findByTestId('change-password-error-alert');
+    expect(alert).toHaveTextContent(
+      'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.'
+    );
+    expect(toast.error).toHaveBeenCalledWith(
+      'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.'
+    );
+
+    await user.type(screen.getByTestId('current-password-input'), '1');
+    await waitFor(() => {
+      expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
+    });
   });
 });

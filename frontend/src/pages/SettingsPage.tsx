@@ -1,29 +1,29 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ChangePasswordCard } from '@/features/auth/components/ChangePasswordCard';
 
-type SettingsSection = 'security' | 'company';
+type SettingsSection = 'company' | 'security';
 
 function resolveNextTabSection(key: string, current: SettingsSection): SettingsSection | null {
   if (key === 'Home') {
-    return 'security';
-  }
-  if (key === 'End') {
     return 'company';
   }
+  if (key === 'End') {
+    return 'security';
+  }
   if (key === 'ArrowLeft' || key === 'ArrowRight') {
-    return current === 'security' ? 'company' : 'security';
+    return current === 'company' ? 'security' : 'company';
   }
   return null;
 }
 
 /**
  * Página de Configurações do Sistema (`/configuracoes`).
- * Apresenta a aba "Segurança da Conta / Alterar Senha" (US-49.2).
+ * Alinhada com a estrutura de abas da US-50.2 (`Dados da Empresa` padrão e `Segurança da Conta` com US-49.2).
  */
 export function SettingsPage() {
-  const [activeSection, setActiveSection] = useState<SettingsSection>('security');
-  const securityTabRef = useRef<HTMLButtonElement>(null);
+  const [activeSection, setActiveSection] = useState<SettingsSection>('company');
   const companyTabRef = useRef<HTMLButtonElement>(null);
+  const securityTabRef = useRef<HTMLButtonElement>(null);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     const nextSection = resolveNextTabSection(event.key, activeSection);
@@ -32,10 +32,10 @@ export function SettingsPage() {
     }
     event.preventDefault();
     setActiveSection(nextSection);
-    if (nextSection === 'security') {
-      securityTabRef.current?.focus();
-    } else {
+    if (nextSection === 'company') {
       companyTabRef.current?.focus();
+    } else {
+      securityTabRef.current?.focus();
     }
   };
 
@@ -50,7 +50,7 @@ export function SettingsPage() {
             Configurações do Sistema
           </h2>
           <p className="font-body text-sm text-secondary mt-xs">
-            Gerencie a segurança da sua conta e os parâmetros institucionais do sistema.
+            Gerencie os dados institucionais da empresa e a segurança da sua conta.
           </p>
         </div>
       </div>
@@ -60,29 +60,6 @@ export function SettingsPage() {
         aria-label="Seções de configurações"
         className="flex items-center gap-xs border-b border-outline-variant"
       >
-        <button
-          ref={securityTabRef}
-          id="settings-tab-security"
-          type="button"
-          role="tab"
-          aria-selected={activeSection === 'security'}
-          aria-controls="settings-panel-security"
-          tabIndex={activeSection === 'security' ? 0 : -1}
-          data-cy="settings-tab-security"
-          onClick={() => setActiveSection('security')}
-          onKeyDown={handleTabKeyDown}
-          className={`inline-flex items-center gap-xs px-md py-sm text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
-            activeSection === 'security'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-secondary hover:text-on-surface'
-          }`}
-        >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-            lock
-          </span>
-          <span>Segurança da Conta</span>
-        </button>
-
         <button
           ref={companyTabRef}
           id="settings-tab-company"
@@ -105,18 +82,30 @@ export function SettingsPage() {
           </span>
           <span>Dados da Empresa</span>
         </button>
-      </div>
 
-      {activeSection === 'security' && (
-        <section
-          id="settings-panel-security"
-          role="tabpanel"
-          aria-labelledby="settings-tab-security"
-          data-testid="settings-security-section"
+        <button
+          ref={securityTabRef}
+          id="settings-tab-security"
+          type="button"
+          role="tab"
+          aria-selected={activeSection === 'security'}
+          aria-controls="settings-panel-security"
+          tabIndex={activeSection === 'security' ? 0 : -1}
+          data-cy="settings-tab-security"
+          onClick={() => setActiveSection('security')}
+          onKeyDown={handleTabKeyDown}
+          className={`inline-flex items-center gap-xs px-md py-sm text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+            activeSection === 'security'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-secondary hover:text-on-surface'
+          }`}
         >
-          <ChangePasswordCard />
-        </section>
-      )}
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+            lock
+          </span>
+          <span>Segurança da Conta</span>
+        </button>
+      </div>
 
       {activeSection === 'company' && (
         <section
@@ -132,6 +121,17 @@ export function SettingsPage() {
           <p className="text-xs text-secondary">
             Os parâmetros institucionais da empresa são gerenciados pela US-50.
           </p>
+        </section>
+      )}
+
+      {activeSection === 'security' && (
+        <section
+          id="settings-panel-security"
+          role="tabpanel"
+          aria-labelledby="settings-tab-security"
+          data-testid="settings-security-section"
+        >
+          <ChangePasswordCard />
         </section>
       )}
     </div>

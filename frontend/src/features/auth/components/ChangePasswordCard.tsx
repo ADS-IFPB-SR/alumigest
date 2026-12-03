@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, type UseFormSetError } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
 import toast from 'react-hot-toast';
@@ -10,11 +10,62 @@ import {
   type ChangePasswordFormValues,
 } from '@/features/auth/schemas/authSchema';
 import { authApi } from '@/features/auth/services/authApi';
-import { parseApiError } from '@/utils/error';
+import { parseApiError, type ApiErrorResponse } from '@/utils/error';
 
 const DEFAULT_ERROR_MESSAGE = 'Não foi possível alterar a senha. Tente novamente.';
 const NETWORK_ERROR_MESSAGE =
   'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.';
+
+const PASSWORD_FIELDS = ['currentPassword', 'newPassword', 'confirmNewPassword'] as const;
+type PasswordField = (typeof PASSWORD_FIELDS)[number];
+
+function isPasswordField(field: string): field is PasswordField {
+  return (PASSWORD_FIELDS as readonly string[]).includes(field);
+}
+
+function mapApiErrorsToFields(
+  error: unknown,
+  message: string,
+  setError: UseFormSetError<ChangePasswordFormValues>
+): boolean {
+  if (!isAxiosError(error) || !error.response) {
+    return false;
+  }
+
+  const data = error.response.data as ApiErrorResponse | undefined;
+  let mapped = false;
+
+  if (data?.errors && typeof data.errors === 'object') {
+    for (const [field, fieldMessage] of Object.entries(data.errors)) {
+      if (isPasswordField(field) && typeof fieldMessage === 'string' && fieldMessage.length > 0) {
+        setError(field, { type: 'server', message: fieldMessage });
+        mapped = true;
+      }
+    }
+  }
+
+  if (mapped) {
+    return true;
+  }
+
+  const { status } = error.response;
+  if (status === 400 || status === 422) {
+    if (/incorreta/i.test(message)) {
+      setError('currentPassword', { type: 'server', message });
+      return true;
+    }
+    if (/diferente da senha atual/i.test(message)) {
+      setError('newPassword', { type: 'server', message });
+      return true;
+    }
+    if (/confirmação|não confere/i.test(message)) {
+      setError('confirmNewPassword', { type: 'server', message });
+      return true;
+    }
+  }
+
+  return false;
+}
 
 interface PasswordVisibilityButtonProps {
   readonly isVisible: boolean;
@@ -93,18 +144,11 @@ export function ChangePasswordCard() {
           ? NETWORK_ERROR_MESSAGE
           : parseApiError(error, DEFAULT_ERROR_MESSAGE);
 
-      if (
-        isAxiosError(error) &&
-        (error.response?.status === 400 || error.response?.status === 422) &&
-        /atual|incorreta/i.test(message)
-      ) {
-        setError('currentPassword', {
-          type: 'server',
-          message,
-        });
+      const mappedToField = mapApiErrorsToFields(error, message, setError);
+      if (!mappedToField) {
+        setServerError(message);
       }
 
-      setServerError(message);
       toast.error(message);
     }
   };
@@ -146,6 +190,11 @@ export function ChangePasswordCard() {
       <form
         onSubmit={(event) => {
           void handleSubmit(onSubmit)(event);
+        }}
+        onChange={() => {
+          if (serverError) {
+            setServerError(null);
+          }
         }}
         noValidate
         className="flex flex-col gap-md"
