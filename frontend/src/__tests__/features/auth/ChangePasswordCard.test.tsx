@@ -231,6 +231,45 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
   });
 
+  it('deve mapear erros HTTP 400 retornados em validationErrors do Spring Boot para o campo sem derrubar a sessão ativa', async () => {
+    const user = userEvent.setup();
+
+    const axiosError = new AxiosError('Bad Request', 'ERR_BAD_REQUEST', undefined, undefined, {
+      status: 400,
+      statusText: 'Bad Request',
+      headers: new AxiosHeaders(),
+      config: { headers: new AxiosHeaders() },
+      data: {
+        status: 400,
+        message: 'Erro de validação nos campos informados.',
+        validationErrors: [
+          {
+            field: 'newPassword',
+            message: 'A nova senha deve atender à política de segurança do servidor.',
+          },
+        ],
+      },
+    });
+
+    vi.mocked(authApi.changePassword).mockRejectedValueOnce(axiosError);
+
+    renderWithProviders(<ChangePasswordCard />);
+
+    await user.type(screen.getByTestId('current-password-input'), 'AlumiGest@2026');
+    await user.type(screen.getByTestId('new-password-input'), 'NovaSenha@2026');
+    await user.type(screen.getByTestId('confirm-new-password-input'), 'NovaSenha@2026');
+    await user.click(screen.getByTestId('change-password-submit-button'));
+
+    expect(
+      await screen.findByText('A nova senha deve atender à política de segurança do servidor.')
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
+    expect(toast.error).toHaveBeenCalledWith(
+      'A nova senha deve atender à política de segurança do servidor.'
+    );
+    expect(getStoredToken()).toBe('test-jwt-token');
+  });
+
   it('deve exibir alerta inline em erro de rede (sem response) e limpar o alerta ao digitar novamente', async () => {
     const user = userEvent.setup();
 

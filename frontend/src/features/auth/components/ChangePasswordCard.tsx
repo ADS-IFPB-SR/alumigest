@@ -19,8 +19,43 @@ const NETWORK_ERROR_MESSAGE =
 const PASSWORD_FIELDS = ['currentPassword', 'newPassword', 'confirmNewPassword'] as const;
 type PasswordField = (typeof PASSWORD_FIELDS)[number];
 
+const VALIDATION_ERROR_STATUSES = new Set([400, 422]);
+
+const BUSINESS_ERROR_RULES: ReadonlyArray<{
+  readonly pattern: RegExp;
+  readonly field: PasswordField;
+}> = [
+  { pattern: /incorreta/i, field: 'currentPassword' },
+  { pattern: /diferente da senha atual/i, field: 'newPassword' },
+  { pattern: /confirmação|não confere/i, field: 'confirmNewPassword' },
+];
+
 function isPasswordField(field: string): field is PasswordField {
   return (PASSWORD_FIELDS as readonly string[]).includes(field);
+}
+
+function toPasswordFieldEntry(field: string, message: unknown): [PasswordField, string] | null {
+  if (!isPasswordField(field) || typeof message !== 'string' || message.length === 0) {
+    return null;
+  }
+  return [field, message];
+}
+
+function extractStructuredFieldErrors(data?: ApiErrorResponse): Array<[PasswordField, string]> {
+  const fromValidationErrors = (data?.validationErrors ?? []).map((item) =>
+    toPasswordFieldEntry(item.field, item.message)
+  );
+  const fromLegacyMap = Object.entries(data?.errors ?? {}).map(([field, fieldMessage]) =>
+    toPasswordFieldEntry(field, fieldMessage)
+  );
+
+  return [...fromValidationErrors, ...fromLegacyMap].filter(
+    (entry): entry is [PasswordField, string] => entry !== null
+  );
+}
+
+function inferFieldFromBusinessMessage(message: string): PasswordField | null {
+  return BUSINESS_ERROR_RULES.find((rule) => rule.pattern.test(message))?.field ?? null;
 }
 
 function mapApiErrorsToFields(
@@ -33,35 +68,18 @@ function mapApiErrorsToFields(
   }
 
   const data = error.response.data as ApiErrorResponse | undefined;
-  let mapped = false;
-
-  if (data?.errors && typeof data.errors === 'object') {
-    for (const [field, fieldMessage] of Object.entries(data.errors)) {
-      if (isPasswordField(field) && typeof fieldMessage === 'string' && fieldMessage.length > 0) {
-        setError(field, { type: 'server', message: fieldMessage });
-        mapped = true;
-      }
-    }
-  }
-
-  if (mapped) {
+  const fieldErrors = extractStructuredFieldErrors(data);
+  if (fieldErrors.length > 0) {
+    fieldErrors.forEach(([field, fieldMessage]) => {
+      setError(field, { type: 'server', message: fieldMessage });
+    });
     return true;
   }
 
-  const { status } = error.response;
-  if (status === 400 || status === 422) {
-    if (/incorreta/i.test(message)) {
-      setError('currentPassword', { type: 'server', message });
-      return true;
-    }
-    if (/diferente da senha atual/i.test(message)) {
-      setError('newPassword', { type: 'server', message });
-      return true;
-    }
-    if (/confirmação|não confere/i.test(message)) {
-      setError('confirmNewPassword', { type: 'server', message });
-      return true;
-    }
+  const inferredField = inferFieldFromBusinessMessage(message);
+  if (VALIDATION_ERROR_STATUSES.has(error.response.status) && inferredField) {
+    setError(inferredField, { type: 'server', message });
+    return true;
   }
 
   return false;

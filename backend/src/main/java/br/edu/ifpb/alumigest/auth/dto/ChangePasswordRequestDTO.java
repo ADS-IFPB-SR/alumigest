@@ -27,7 +27,10 @@ public record ChangePasswordRequestDTO(
 
     @Schema(description = "Confirmação da nova senha", example = "NovaSenha@2026")
     @NotBlank(message = "A confirmação da nova senha é obrigatória")
-    @Size(min = 8, max = 72, message = "A confirmação da nova senha deve ter entre 8 e 72 caracteres")
+    @Size(
+        min = 8,
+        max = 72,
+        message = "A confirmação da nova senha deve ter entre 8 e 72 caracteres")
     String confirmNewPassword
 ) {
 
