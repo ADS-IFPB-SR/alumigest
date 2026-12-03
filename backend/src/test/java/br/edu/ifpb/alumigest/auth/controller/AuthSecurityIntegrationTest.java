@@ -277,6 +277,9 @@ class AuthSecurityIntegrationTest {
       mockMvc.perform(get("/api/v1/health"))
           .andExpect(status().isOk());
 
+      mockMvc.perform(get("/logo-alumiportas.png"))
+          .andExpect(status().isOk());
+
       mockMvc.perform(options(LOGIN_URL)
               .header(HttpHeaders.ORIGIN, "http://localhost:5173")
               .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST"))

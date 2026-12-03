@@ -9,6 +9,25 @@ import { getStoredToken } from '@/features/auth/services/authStorage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { renderWithProviders } from '@/test/test-utils';
 
+vi.mock('@/features/settings/api/settingsApi', () => ({
+  settingsApi: {
+    getCompanySettings: vi.fn().mockResolvedValue({
+      id: '00000000-0000-0000-0000-000000000001',
+      companyName: 'Alumiportas LTDA',
+      tradeName: 'Alumiportas Esquadrias e Vidros',
+      cnpj: '11.222.333/0001-81',
+      stateRegistration: 'Isento',
+      phone: '(83) 99999-9999',
+      email: 'contato@alumiportas.com.br',
+      zipCode: '58800-000',
+      address: 'Rua Principal, 100 - Centro',
+      cityState: 'Sousa - PB',
+      updatedAt: '2026-11-26T15:30:00Z',
+    }),
+    updateCompanySettings: vi.fn(),
+  },
+}));
+
 vi.mock('react-hot-toast', () => ({
   default: {
     success: vi.fn(),

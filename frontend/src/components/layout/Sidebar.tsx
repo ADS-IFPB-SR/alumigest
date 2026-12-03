@@ -2,16 +2,13 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useOptionalAuth } from '@/features/auth/hooks/useAuth';
 
 const navItems = [
-  { path: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
   { path: '/orcamentos', label: 'Orçamentos', icon: 'receipt_long' },
   { path: '/ordens-servico', label: 'Ordens de Serviço', icon: 'assignment' },
   { path: '/producao', label: 'Produção (Kanban)', icon: 'precision_manufacturing' },
   { path: '/', label: 'Catálogo de Materiais', icon: 'inventory_2' },
   { path: '/vendas/avulsa', label: 'Venda Avulsa', icon: 'shopping_cart' },
-  { path: '/estoque', label: 'Estoque', icon: 'inventory' },
   { path: '/produtos', label: 'Produtos', icon: 'category' },
   { path: '/clientes', label: 'Clientes', icon: 'group' },
-  { path: '/financeiro', label: 'Financeiro', icon: 'payments' },
   { path: '/configuracoes', label: 'Configurações', icon: 'settings' },
 ];
 
@@ -40,7 +37,7 @@ export function Sidebar({
 
   const isItemActive = (itemPath: string, isNavLinkActive: boolean) => {
     if (itemPath === '/') {
-      return location.pathname === '/';
+      return location.pathname === '/' || location.pathname.startsWith('/catalogo');
     }
     if (itemPath === '/ordens-servico') {
       return isNavLinkActive || location.pathname.startsWith('/ordens-servico') || location.pathname.startsWith('/pedidos') || location.pathname.startsWith('/work-orders');
@@ -135,15 +132,6 @@ export function Sidebar({
         </nav>
 
         <div className="mt-auto flex flex-col gap-xs border-t border-outline-variant pt-sm">
-          <button 
-            type="button" 
-            aria-label="Suporte"
-            title={isCollapsed ? 'Suporte' : undefined}
-            className={`flex items-center ${isCollapsed ? 'justify-center px-1' : 'gap-sm px-sm'} py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-md transition-colors text-xs cursor-pointer`}
-          >
-            <span aria-hidden="true" className="material-symbols-outlined text-[18px] shrink-0">support</span>
-            {!isCollapsed && <span className="font-body">Suporte</span>}
-          </button>
           <button 
             type="button" 
             data-testid="btn-logout"

@@ -11,7 +11,6 @@ import { BudgetsPage } from './pages/BudgetsPage';
 import { BudgetNewPage } from './pages/BudgetNewPage';
 import { BudgetDetailPage } from './pages/BudgetDetailPage';
 import { BudgetEditor } from './features/budgets/components/BudgetEditor';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 import { CustomerHubPage } from './pages/CustomerHubPage';
 import { SeparateSalePage } from './pages/SeparateSalePage';
 import { PartSaleFormPage } from './pages/PartSaleFormPage';
@@ -68,6 +67,7 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="/" element={<DashboardLayout />}>
           <Route index element={<CatalogPage />} />
+          <Route path="catalogo" element={<CatalogPage />} />
 
           <Route path="orcamentos" element={<BudgetsPage />} />
           <Route path="orcamentos/venda-avulsa" element={<SeparateSalePage />} />
@@ -92,64 +92,19 @@ export function AppRoutes() {
           <Route path="producao" element={<ProductionKanbanPage />} />
           <Route path="producao/kanban" element={<ProductionKanbanPage />} />
 
-          <Route
-            path="dashboard"
-            element={
-              <PlaceholderPage
-                title="Dashboard Gerencial"
-                icon="dashboard"
-                description="Painel com visão geral dos orçamentos gerados, taxas de conversão e indicadores de desempenho."
-              />
-            }
-          />
-          <Route
-            path="kanban"
-            element={
-              <PlaceholderPage
-                title="Kanban de Orçamentos"
-                icon="view_kanban"
-                description="Fluxo visual para acompanhamento de propostas em elaboração, enviadas, aprovadas e em fabricação."
-              />
-            }
-          />
-          <Route
-            path="estoque"
-            element={
-              <PlaceholderPage
-                title="Gestão de Estoque"
-                icon="inventory"
-                description="Controle de saldos de barras de alumínio, chapas de vidro, ferragens e insumos em almoxarifado."
-              />
-            }
-          />
+          <Route path="dashboard" element={<Navigate to="/orcamentos" replace />} />
+          <Route path="kanban" element={<Navigate to="/producao" replace />} />
+          <Route path="estoque" element={<Navigate to="/" replace />} />
 
           <Route path="produtos" element={<ProductsPage />} />
           <Route path="produtos/novo" element={<ProductBuilderPage />} />
           <Route path="produtos/:id/editar" element={<ProductBuilderPage />} />
 
           <Route path="clientes" element={<CustomerHubPage />} />
-          <Route
-            path="financeiro"
-            element={
-              <PlaceholderPage
-                title="Módulo Financeiro"
-                icon="payments"
-                description="Controle de contas a receber, faturamento de projetos, custos de insumos e margens de lucro."
-              />
-            }
-          />
+          <Route path="financeiro" element={<Navigate to="/orcamentos" replace />} />
           <Route path="configuracoes" element={<SettingsPage />} />
 
-          <Route
-            path="*"
-            element={
-              <PlaceholderPage
-                title="Página em Desenvolvimento"
-                icon="construction"
-                description="Esta funcionalidade está programada para implementação nas próximas etapas do AlumiGest."
-              />
-            }
-          />
+          <Route path="*" element={<Navigate to="/orcamentos" replace />} />
         </Route>
       </Route>
     </Routes>
