@@ -333,16 +333,14 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
       .and('contain.text', 'E-mail ou senha inválidos');
     cy.location('pathname').should('eq', '/login');
 
-    // 7. Novo login com a senha alterada deve funcionar normalmente
+    // 7. Novo login com a senha alterada deve retornar para /configuracoes (preservado por ProtectedRoute)
     cy.get('[data-testid="login-password-input"]').clear().type(rotatedCode);
     cy.get('[data-testid="login-submit-button"]').click();
 
-    cy.location('pathname').should('eq', '/orcamentos');
+    cy.location('pathname').should('eq', '/configuracoes');
     cy.get('[data-testid="topbar-user-email"]').should('have.text', operatorEmail);
 
     // 8. Restaura a senha padrão E2E via UI para manter o ambiente idempotente
-    cy.get('aside nav a[href="/configuracoes"]').click();
-    cy.location('pathname').should('eq', '/configuracoes');
     cy.get('[data-cy="settings-tab-security"]').click();
     cy.get('[data-testid="current-password-input"]').type(rotatedCode);
     cy.get('[data-testid="new-password-input"]').type(currentCode);

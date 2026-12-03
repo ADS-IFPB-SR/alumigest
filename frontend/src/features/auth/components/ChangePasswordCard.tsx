@@ -23,6 +23,31 @@ function isPasswordField(field: string): field is PasswordField {
   return (PASSWORD_FIELDS as readonly string[]).includes(field);
 }
 
+const MESSAGE_FIELD_MATCHERS: ReadonlyArray<readonly [RegExp, PasswordField]> = [
+  [/incorreta/i, 'currentPassword'],
+  [/diferente da senha atual/i, 'newPassword'],
+  [/confirmação|não confere/i, 'confirmNewPassword'],
+];
+
+function applyServerFieldErrors(
+  errorsMap: Record<string, unknown>,
+  setError: UseFormSetError<ChangePasswordFormValues>
+): boolean {
+  let mapped = false;
+  for (const [field, fieldMessage] of Object.entries(errorsMap)) {
+    if (isPasswordField(field) && typeof fieldMessage === 'string' && fieldMessage.length > 0) {
+      setError(field, { type: 'server', message: fieldMessage });
+      mapped = true;
+    }
+  }
+  return mapped;
+}
+
+function inferPasswordFieldFromMessage(message: string): PasswordField | null {
+  const match = MESSAGE_FIELD_MATCHERS.find(([pattern]) => pattern.test(message));
+  return match ? match[1] : null;
+}
+
 function mapApiErrorsToFields(
   error: unknown,
   message: string,
@@ -33,38 +58,26 @@ function mapApiErrorsToFields(
   }
 
   const data = error.response.data as ApiErrorResponse | undefined;
-  let mapped = false;
-
-  if (data?.errors && typeof data.errors === 'object') {
-    for (const [field, fieldMessage] of Object.entries(data.errors)) {
-      if (isPasswordField(field) && typeof fieldMessage === 'string' && fieldMessage.length > 0) {
-        setError(field, { type: 'server', message: fieldMessage });
-        mapped = true;
-      }
-    }
-  }
-
-  if (mapped) {
+  if (
+    data?.errors &&
+    typeof data.errors === 'object' &&
+    applyServerFieldErrors(data.errors, setError)
+  ) {
     return true;
   }
 
   const { status } = error.response;
-  if (status === 400 || status === 422) {
-    if (/incorreta/i.test(message)) {
-      setError('currentPassword', { type: 'server', message });
-      return true;
-    }
-    if (/diferente da senha atual/i.test(message)) {
-      setError('newPassword', { type: 'server', message });
-      return true;
-    }
-    if (/confirmação|não confere/i.test(message)) {
-      setError('confirmNewPassword', { type: 'server', message });
-      return true;
-    }
+  if (status !== 400 && status !== 422) {
+    return false;
   }
 
-  return false;
+  const inferredField = inferPasswordFieldFromMessage(message);
+  if (!inferredField) {
+    return false;
+  }
+
+  setError(inferredField, { type: 'server', message });
+  return true;
 }
 
 interface PasswordVisibilityButtonProps {
