@@ -14,6 +14,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.servlet.FilterChain;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -183,6 +186,63 @@ class JwtAuthenticationFilterTest {
       assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
       assertThat(request.getAttribute(JwtAuthenticationFilter.AUTH_ERROR_ATTRIBUTE))
           .isEqualTo(JwtAuthenticationFilter.INVALID_TOKEN_MESSAGE);
+      verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    @DisplayName(
+        "[Tabela de Decisão] Deve rejeitar token emitido antes de updatedAt (revogação após"
+            + " troca de senha)")
+    void shouldRejectTokenIssuedBeforeUserUpdatedAt() throws Exception {
+      Instant issuedAt = Instant.parse("2026-12-04T18:00:00.500Z");
+      OffsetDateTime updatedAt = OffsetDateTime.ofInstant(
+          issuedAt.plusMillis(1), ZoneOffset.UTC);
+
+      User user = new User("Operador", "admin@alumigest.com", "$2a$10$hash");
+      ReflectionTestUtils.setField(user, "id", UUID.randomUUID());
+      ReflectionTestUtils.setField(user, "updatedAt", updatedAt);
+
+      when(jwtService.extractSubject("stale.jwt.token")).thenReturn("admin@alumigest.com");
+      when(jwtService.extractIssuedAt("stale.jwt.token")).thenReturn(issuedAt);
+      when(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
+          .thenReturn(Optional.of(user));
+
+      MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/auth/me");
+      request.addHeader(HttpHeaders.AUTHORIZATION, "Bearer stale.jwt.token");
+      MockHttpServletResponse response = new MockHttpServletResponse();
+
+      filter.doFilter(request, response, filterChain);
+
+      assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+      assertThat(request.getAttribute(JwtAuthenticationFilter.AUTH_ERROR_ATTRIBUTE))
+          .isEqualTo(JwtAuthenticationFilter.INVALID_TOKEN_MESSAGE);
+      verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    @DisplayName(
+        "[Análise de Valor Limite] Deve aceitar token emitido no mesmo milissegundo de updatedAt")
+    void shouldAcceptTokenIssuedAtExactUpdatedAtMillisecond() throws Exception {
+      Instant instantMs = Instant.parse("2026-12-04T18:00:00.500Z");
+      OffsetDateTime updatedAt = OffsetDateTime.ofInstant(instantMs, ZoneOffset.UTC);
+
+      User user = new User("Operador", "admin@alumigest.com", "$2a$10$hash");
+      ReflectionTestUtils.setField(user, "id", UUID.randomUUID());
+      ReflectionTestUtils.setField(user, "updatedAt", updatedAt);
+
+      when(jwtService.extractSubject("fresh.jwt.token")).thenReturn("admin@alumigest.com");
+      when(jwtService.extractIssuedAt("fresh.jwt.token")).thenReturn(instantMs);
+      when(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
+          .thenReturn(Optional.of(user));
+
+      MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/auth/me");
+      request.addHeader(HttpHeaders.AUTHORIZATION, "Bearer fresh.jwt.token");
+      MockHttpServletResponse response = new MockHttpServletResponse();
+
+      filter.doFilter(request, response, filterChain);
+
+      assertThat(SecurityContextHolder.getContext().getAuthentication()).isNotNull();
+      assertThat(request.getAttribute(JwtAuthenticationFilter.AUTH_ERROR_ATTRIBUTE)).isNull();
       verify(filterChain).doFilter(request, response);
     }
 

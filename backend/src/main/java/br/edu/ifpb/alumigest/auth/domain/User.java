@@ -10,6 +10,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -66,17 +67,22 @@ public class User {
   @PrePersist
   protected void onCreate() {
     normalizeEmail();
-    OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+    OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
     if (this.createdAt == null) {
       this.createdAt = now;
     }
-    this.updatedAt = now;
+    if (this.updatedAt == null || now.isAfter(this.updatedAt)) {
+      this.updatedAt = now;
+    }
   }
 
   @PreUpdate
   protected void onUpdate() {
     normalizeEmail();
-    this.updatedAt = OffsetDateTime.now(ZoneOffset.UTC);
+    OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
+    if (this.updatedAt == null || now.isAfter(this.updatedAt)) {
+      this.updatedAt = now;
+    }
   }
 
   private void normalizeEmail() {
@@ -137,12 +143,20 @@ public class User {
   }
 
   /**
-   * Atualiza o hash BCrypt da senha da conta e o instante de modificação em UTC (US-49).
+   * Atualiza o hash BCrypt da senha da conta e avança monotonicamente {@code updatedAt} em UTC
+   * (US-49), garantindo revogação imediata de JWTs emitidos anteriormente mesmo no mesmo
+   * milissegundo.
    *
    * @param newPasswordHash novo hash BCrypt já codificado (nunca a senha em texto puro)
    */
   public void updatePasswordHash(String newPasswordHash) {
     this.passwordHash = requireText(newPasswordHash, "O hash da nova senha é obrigatório.");
-    this.updatedAt = OffsetDateTime.now(ZoneOffset.UTC);
+    OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+    if (this.updatedAt != null
+        && !now.truncatedTo(ChronoUnit.MILLIS)
+            .isAfter(this.updatedAt.truncatedTo(ChronoUnit.MILLIS))) {
+      now = this.updatedAt.truncatedTo(ChronoUnit.MILLIS).plus(1, ChronoUnit.MILLIS);
+    }
+    this.updatedAt = now;
   }
 }

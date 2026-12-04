@@ -3,6 +3,7 @@ package br.edu.ifpb.alumigest.auth.service;
 import br.edu.ifpb.alumigest.auth.domain.User;
 import br.edu.ifpb.alumigest.auth.dto.AuthUserResponse;
 import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordResponse;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
 import br.edu.ifpb.alumigest.auth.dto.LoginResponse;
 import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
@@ -113,19 +114,27 @@ public class AuthService {
   }
 
   /**
-   * Altera a senha do operador autenticado após validar a senha atual vigente (US-49).
+   * Altera a senha do operador autenticado após validar a senha atual vigente (US-49),
+   * invalidando tokens JWT emitidos anteriormente e emitindo um novo token para manter a sessão
+   * atual ativa.
    *
    * @param email e-mail extraído do {@code SecurityContext}
    * @param request payload com senha atual, nova senha e confirmação
+   * @return confirmação da alteração contendo {@code updatedAt} e novo token JWT Bearer
    * @throws InvalidTokenException se a sessão for inválida ou a conta estiver inativa
-   * @throws BusinessException se a confirmação divergir, a senha atual estiver incorreta ou a nova
-   *     senha for igual à atual
+   * @throws BusinessException se alguma senha exceder 72 bytes UTF-8, a confirmação divergir, a
+   *     senha atual estiver incorreta ou a nova senha for igual à atual
    */
   @Transactional
-  public void changePassword(String email, ChangePasswordRequestDTO request) {
+  public ChangePasswordResponse changePassword(String email, ChangePasswordRequestDTO request) {
     if (email == null || email.isBlank()) {
       throw new InvalidTokenException("Sessão inválida ou expirada.");
     }
+
+    validatePasswordByteLength(
+        request.currentPassword(), "A senha atual deve ter no máximo 72 bytes.");
+    validatePasswordByteLength(
+        request.newPassword(), "A nova senha deve ter no máximo 72 bytes.");
 
     if (!request.newPassword().equals(request.confirmNewPassword())) {
       throw new BusinessException("A confirmação da nova senha não confere.");
@@ -147,7 +156,25 @@ public class AuthService {
 
     String encodedNewPassword = passwordEncoder.encode(request.newPassword());
     user.updatePasswordHash(encodedNewPassword);
-    userRepository.save(user);
+    userRepository.saveAndFlush(user);
+
+    String freshToken = jwtService.generateToken(user);
+    long expiresIn = jwtService.getExpiration().toSeconds();
     log.info("Senha alterada com sucesso para a conta autenticada.");
+    return new ChangePasswordResponse(
+        "Senha alterada com sucesso.",
+        user.getUpdatedAt(),
+        freshToken,
+        TOKEN_TYPE_BEARER,
+        expiresIn);
+  }
+
+  private static void validatePasswordByteLength(String password, String message) {
+    if (password == null
+        || password.getBytes(StandardCharsets.UTF_8).length > MAX_BCRYPT_BYTES) {
+      log.warn(
+          "Tentativa de alteração de senha recusada: senha excede o limite de bytes do BCrypt.");
+      throw new BusinessException(message);
+    }
   }
 }

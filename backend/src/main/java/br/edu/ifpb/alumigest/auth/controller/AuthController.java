@@ -136,7 +136,7 @@ public class AuthController {
     if (authentication == null || !authentication.isAuthenticated()) {
       throw new InvalidTokenException("Autenticação necessária.");
     }
-    authService.changePassword(authentication.getName(), request);
-    return ResponseEntity.ok(new ChangePasswordResponse("Senha alterada com sucesso."));
+    ChangePasswordResponse response = authService.changePassword(authentication.getName(), request);
+    return ResponseEntity.ok(response);
   }
 }

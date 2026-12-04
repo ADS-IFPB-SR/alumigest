@@ -94,6 +94,66 @@ class ChangePasswordRequestDTOTest {
     assertTrue(hasViolationForProperty(violations, "currentPassword"));
   }
 
+  // --- Análise de Valor Limite (AVL): limite de 72 bytes UTF-8 (multi-byte / acentos) ---
+
+  @Test
+  @DisplayName(
+      "AVL UTF-8: deve aceitar senhas com 36 caracteres acentuados (exatamente 72 bytes UTF-8)")
+  void shouldAcceptMultiBytePasswordsAtExact72Utf8Bytes() {
+    String exact72Bytes = "á".repeat(36);
+    ChangePasswordRequestDTO dto = new ChangePasswordRequestDTO(
+        exact72Bytes, exact72Bytes, exact72Bytes);
+
+    Set<ConstraintViolation<ChangePasswordRequestDTO>> violations = validator.validate(dto);
+
+    assertTrue(violations.isEmpty());
+  }
+
+  @Test
+  @DisplayName(
+      "AVL UTF-8: deve rejeitar nova senha e confirmação com 40 acentos (80 bytes UTF-8)")
+  void shouldRejectMultiByteNewPasswordExceeding72Utf8Bytes() {
+    String multiByte80Bytes = "á".repeat(40);
+    ChangePasswordRequestDTO dto = new ChangePasswordRequestDTO(
+        "SenhaAtual@2026", multiByte80Bytes, multiByte80Bytes);
+
+    Set<ConstraintViolation<ChangePasswordRequestDTO>> violations = validator.validate(dto);
+
+    assertEquals(2, violations.size());
+    assertTrue(hasViolationForProperty(violations, "newPassword"));
+    assertTrue(hasViolationForProperty(violations, "confirmNewPassword"));
+  }
+
+  @Test
+  @DisplayName(
+      "AVL UTF-8: deve rejeitar currentPassword com 40 acentos (80 bytes UTF-8)")
+  void shouldRejectMultiByteCurrentPasswordExceeding72Utf8Bytes() {
+    String multiByte80Bytes = "á".repeat(40);
+    ChangePasswordRequestDTO dto = new ChangePasswordRequestDTO(
+        multiByte80Bytes, "NovaSenha@2026", "NovaSenha@2026");
+
+    Set<ConstraintViolation<ChangePasswordRequestDTO>> violations = validator.validate(dto);
+
+    assertEquals(1, violations.size());
+    assertTrue(hasViolationForProperty(violations, "currentPassword"));
+  }
+
+  @Test
+  @DisplayName(
+      "AVL UTF-8: deve rejeitar senha com 72 caracteres contendo 1 acento (73 bytes UTF-8)")
+  void shouldReject72CharsPasswordWith73Utf8Bytes() {
+    String seventyThreeBytes = "a".repeat(71) + "á";
+    ChangePasswordRequestDTO dto = new ChangePasswordRequestDTO(
+        seventyThreeBytes, seventyThreeBytes, seventyThreeBytes);
+
+    Set<ConstraintViolation<ChangePasswordRequestDTO>> violations = validator.validate(dto);
+
+    assertEquals(3, violations.size());
+    assertTrue(hasViolationForProperty(violations, "currentPassword"));
+    assertTrue(hasViolationForProperty(violations, "newPassword"));
+    assertTrue(hasViolationForProperty(violations, "confirmNewPassword"));
+  }
+
   // --- Particionamento em Classes de Equivalência (PCE): campos em branco/nulos ---
 
   @ParameterizedTest

@@ -116,4 +116,21 @@ class UserTest {
 
     assertThat(user.getPasswordHash()).isEqualTo("$2a$10$originalHash");
   }
+
+  @Test
+  @DisplayName(
+      "[Análise de Valor Limite] Deve avançar updatedAt monotonicamente em trocas sucessivas e"
+          + " não retroceder no @PreUpdate")
+  void shouldAdvanceUpdatedAtMonotonicallyWithoutRollbackOnPreUpdate() {
+    User user = new User("Operador", "admin@alumigest.com", "$2a$10$hash1");
+    user.onCreate();
+    OffsetDateTime firstUpdatedAt = user.getUpdatedAt();
+
+    user.updatePasswordHash("$2a$10$hash2");
+    OffsetDateTime afterPasswordUpdate = user.getUpdatedAt();
+    assertThat(afterPasswordUpdate).isAfter(firstUpdatedAt);
+
+    user.onUpdate();
+    assertThat(user.getUpdatedAt()).isAfterOrEqualTo(afterPasswordUpdate);
+  }
 }

@@ -24,5 +24,9 @@ export interface ChangePasswordRequest {
 
 export interface ChangePasswordResponse {
   readonly message: string;
+  readonly updatedAt?: string;
+  readonly token?: string;
+  readonly tokenType?: string;
+  readonly expiresIn?: number;
 }
 

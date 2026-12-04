@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 import br.edu.ifpb.alumigest.auth.domain.User;
 import br.edu.ifpb.alumigest.auth.dto.AuthUserResponse;
 import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordResponse;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
 import br.edu.ifpb.alumigest.auth.dto.LoginResponse;
 import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
@@ -240,12 +241,19 @@ class AuthServiceTest {
       when(passwordEncoder.matches("SenhaAtual@2026", USER_HASH)).thenReturn(true);
       when(passwordEncoder.matches("NovaSenha@2026", USER_HASH)).thenReturn(false);
       when(passwordEncoder.encode("NovaSenha@2026")).thenReturn(NEW_USER_HASH);
+      when(jwtService.generateToken(activeUser)).thenReturn("rotated.jwt.token");
+      when(jwtService.getExpiration()).thenReturn(Duration.ofHours(8));
 
-      authService.changePassword(sessionEmail, request);
+      ChangePasswordResponse response = authService.changePassword(sessionEmail, request);
 
       assertThat(activeUser.getPasswordHash()).isEqualTo(NEW_USER_HASH);
       assertThat(activeUser.getUpdatedAt()).isNotNull().isAfter(pastTimestamp);
-      verify(userRepository).save(activeUser);
+      assertThat(response.message()).isEqualTo("Senha alterada com sucesso.");
+      assertThat(response.updatedAt()).isEqualTo(activeUser.getUpdatedAt());
+      assertThat(response.token()).isEqualTo("rotated.jwt.token");
+      assertThat(response.tokenType()).isEqualTo("Bearer");
+      assertThat(response.expiresIn()).isEqualTo(28_800L);
+      verify(userRepository).saveAndFlush(activeUser);
     }
 
     @Test
@@ -263,11 +271,13 @@ class AuthServiceTest {
       when(passwordEncoder.matches(currentWithSpace, USER_HASH)).thenReturn(true);
       when(passwordEncoder.matches(newWithSpace, USER_HASH)).thenReturn(false);
       when(passwordEncoder.encode(newWithSpace)).thenReturn(NEW_USER_HASH);
+      when(jwtService.generateToken(activeUser)).thenReturn("rotated.jwt.token");
+      when(jwtService.getExpiration()).thenReturn(Duration.ofHours(8));
 
       authService.changePassword("admin@alumigest.com", request);
 
       verify(passwordEncoder).encode(newWithSpace);
-      verify(userRepository).save(activeUser);
+      verify(userRepository).saveAndFlush(activeUser);
     }
 
     @ParameterizedTest
@@ -322,7 +332,7 @@ class AuthServiceTest {
           .hasMessage("Sessão inválida ou usuário inativo.");
 
       verifyNoInteractions(passwordEncoder);
-      verify(userRepository, never()).save(any(User.class));
+      verify(userRepository, never()).saveAndFlush(any(User.class));
     }
 
     @Test
@@ -343,7 +353,7 @@ class AuthServiceTest {
 
       assertThat(activeUser.getPasswordHash()).isEqualTo(USER_HASH);
       verify(passwordEncoder, never()).encode(anyString());
-      verify(userRepository, never()).save(any(User.class));
+      verify(userRepository, never()).saveAndFlush(any(User.class));
     }
 
     @Test
@@ -364,7 +374,62 @@ class AuthServiceTest {
 
       assertThat(activeUser.getPasswordHash()).isEqualTo(USER_HASH);
       verify(passwordEncoder, never()).encode(anyString());
-      verify(userRepository, never()).save(any(User.class));
+      verify(userRepository, never()).saveAndFlush(any(User.class));
+    }
+
+    private static Stream<Arguments> oversizedChangePasswordRequests() {
+      String multiByte80 = "á".repeat(40);
+      String seventyThreeBytes = "a".repeat(71) + "á";
+      return Stream.of(
+          Arguments.of(
+              "currentPassword com 40 acentos (80 bytes UTF-8)",
+              new ChangePasswordRequestDTO(multiByte80, "NovaSenha@2026", "NovaSenha@2026")),
+          Arguments.of(
+              "newPassword com 40 acentos (80 bytes UTF-8)",
+              new ChangePasswordRequestDTO("SenhaAtual@2026", multiByte80, multiByte80)),
+          Arguments.of(
+              "newPassword com 72 chars e 1 acento (73 bytes UTF-8)",
+              new ChangePasswordRequestDTO(
+                  "SenhaAtual@2026", seventyThreeBytes, seventyThreeBytes)),
+          Arguments.of(
+              "currentPassword com 73 chars ASCII (73 bytes)",
+              new ChangePasswordRequestDTO("A".repeat(73), "NovaSenha@2026", "NovaSenha@2026")));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("oversizedChangePasswordRequests")
+    @DisplayName(
+        "[Defesa em Profundidade] Deve rejeitar senhas acima de 72 bytes UTF-8 com"
+            + " BusinessException (422) antes de invocar BCrypt")
+    void shouldRejectOversizedUtf8PasswordsWithBusinessExceptionBeforeBcrypt(
+        String scenario, ChangePasswordRequestDTO request) {
+      assertThatThrownBy(() -> authService.changePassword("admin@alumigest.com", request))
+          .isInstanceOf(BusinessException.class)
+          .hasMessageContaining("72 bytes");
+
+      verifyNoInteractions(userRepository, passwordEncoder, jwtService);
+    }
+
+    @Test
+    @DisplayName(
+        "[Defesa em Profundidade] Não deve propagar IllegalArgumentException do"
+            + " BCryptPasswordEncoder real para nova senha ou senha atual multi-byte > 72 bytes")
+    void shouldNeverThrowIllegalArgumentExceptionWithRealBcryptOnChangePassword() {
+      AuthService realBcryptService =
+          new AuthService(userRepository, new BCryptPasswordEncoder(), jwtService);
+      String multiByte80 = "á".repeat(40);
+
+      ChangePasswordRequestDTO oversizedNew =
+          new ChangePasswordRequestDTO("SenhaAtual@2026", multiByte80, multiByte80);
+      ChangePasswordRequestDTO oversizedCurrent =
+          new ChangePasswordRequestDTO(multiByte80, "NovaSenha@2026", "NovaSenha@2026");
+
+      assertThatThrownBy(
+              () -> realBcryptService.changePassword("admin@alumigest.com", oversizedNew))
+          .isInstanceOf(BusinessException.class);
+      assertThatThrownBy(
+              () -> realBcryptService.changePassword("admin@alumigest.com", oversizedCurrent))
+          .isInstanceOf(BusinessException.class);
     }
   }
 }
