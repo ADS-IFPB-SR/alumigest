@@ -1,27 +1,32 @@
 package br.edu.ifpb.alumigest.auth.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.hamcrest.Matchers.anyOf;
-import static org.hamcrest.Matchers.is;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import br.edu.ifpb.alumigest.auth.config.JwtProperties;
 import br.edu.ifpb.alumigest.auth.domain.User;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
+import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
 import br.edu.ifpb.alumigest.auth.repository.UserRepository;
+import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.auth.service.JwtService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,8 +47,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
-import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
-import java.time.OffsetDateTime;
 
 
 @SpringBootTest
@@ -65,6 +68,7 @@ class AuthSecurityIntegrationTest {
   private final UserRepository userRepository;
   private final PasswordEncoder passwordEncoder;
   private final JwtProperties jwtProperties;
+  private final AuthService authService;
 
   private User activeUser;
 
@@ -74,12 +78,14 @@ class AuthSecurityIntegrationTest {
       ObjectMapper objectMapper,
       UserRepository userRepository,
       PasswordEncoder passwordEncoder,
-      JwtProperties jwtProperties) {
+      JwtProperties jwtProperties,
+      AuthService authService) {
     this.mockMvc = mockMvc;
     this.objectMapper = objectMapper;
     this.userRepository = userRepository;
     this.passwordEncoder = passwordEncoder;
     this.jwtProperties = jwtProperties;
+    this.authService = authService;
   }
 
   @BeforeEach
@@ -168,13 +174,20 @@ class AuthSecurityIntegrationTest {
           .andExpect(jsonPath("$.validationErrors").isArray());
     }
 
-    @Test
-    @DisplayName(
-        "[Análise de Valor Limite] Deve retornar 400 Bad Request para senha com 73 caracteres"
-            + " (limite BCrypt 72 bytes)")
-    void shouldReturn400WhenPasswordExceeds72Characters() throws Exception {
-      String oversizedPassword = "A".repeat(73);
+    private static Stream<Arguments> oversizedPasswordPayloads() {
+      return Stream.of(
+          Arguments.of("73 caracteres ASCII (73 bytes)", "A".repeat(73)),
+          Arguments.of("40 caracteres acentuados (80 bytes UTF-8)", "á".repeat(40)),
+          Arguments.of("72 caracteres com 1 acento (73 bytes UTF-8)", "a".repeat(71) + "á"));
+    }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("oversizedPasswordPayloads")
+    @DisplayName(
+        "[Análise de Valor Limite] Deve retornar 400 Bad Request para senha acima de 72 bytes"
+            + " UTF-8 (limite BCrypt)")
+    void shouldReturn400WhenPasswordExceeds72Utf8Bytes(String scenario, String oversizedPassword)
+        throws Exception {
       mockMvc.perform(post(LOGIN_URL)
               .contentType(MediaType.APPLICATION_JSON)
               .content(objectMapper.writeValueAsString(
@@ -182,6 +195,18 @@ class AuthSecurityIntegrationTest {
           .andExpect(status().isBadRequest())
           .andExpect(jsonPath("$.status").value(400))
           .andExpect(jsonPath("$.validationErrors[?(@.field == 'password')]").isNotEmpty());
+    }
+
+    @Test
+    @DisplayName(
+        "[Defesa em Profundidade] Chamada direta a AuthService.login com senha multi-byte acima"
+            + " de 72 bytes deve lançar InvalidCredentialsException sem IllegalArgumentException")
+    void shouldRejectDirectServiceLoginWithMultiBytePasswordOver72Bytes() {
+      LoginRequest multiByteRequest = new LoginRequest(TEST_EMAIL, "á".repeat(40));
+
+      assertThatThrownBy(() -> authService.login(multiByteRequest))
+          .isInstanceOf(InvalidCredentialsException.class)
+          .hasMessage("E-mail ou senha inválidos");
     }
 
     @Test
@@ -334,7 +359,7 @@ class AuthSecurityIntegrationTest {
 
       assertThat(result.getRequest().getSession(false)).isNull();
 
-      User updated = userRepository.findByEmailIgnoreCaseAndIsActiveTrue(TEST_EMAIL)
+      User updated = userRepository.findByEmailAndIsActiveTrue(TEST_EMAIL)
           .orElseThrow();
       assertThat(updated.getPasswordHash()).isNotEqualTo(previousHash);
       assertThat(passwordEncoder.matches(NEW_PASSWORD, updated.getPasswordHash())).isTrue();

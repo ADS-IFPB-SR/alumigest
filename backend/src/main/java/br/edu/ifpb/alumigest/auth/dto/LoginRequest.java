@@ -1,5 +1,6 @@
 package br.edu.ifpb.alumigest.auth.dto;
 
+import br.edu.ifpb.alumigest.auth.validation.MaxUtf8Bytes;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -22,6 +23,7 @@ public record LoginRequest(
     @Schema(description = "Senha do operador", example = "AlumiGest@2026")
     @NotBlank(message = "A senha é obrigatória")
     @Size(max = 72, message = "A senha deve ter no máximo 72 caracteres")
+    @MaxUtf8Bytes(max = 72, message = "A senha deve ter no máximo 72 bytes")
     String password
 ) {
 }

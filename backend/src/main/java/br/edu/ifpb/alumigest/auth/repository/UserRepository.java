@@ -13,10 +13,11 @@ import org.springframework.stereotype.Repository;
 public interface UserRepository extends JpaRepository<User, UUID> {
 
   /**
-   * Busca a conta ativa pelo e-mail, ignorando maiúsculas/minúsculas.
+   * Busca a conta ativa pelo e-mail já normalizado em minúsculas, aproveitando o índice composto
+   * {@code idx_users_email_active}.
    *
-   * @param email e-mail de login
+   * @param email e-mail normalizado em minúsculas
    * @return conta ativa correspondente, se existir
    */
-  Optional<User> findByEmailIgnoreCaseAndIsActiveTrue(String email);
+  Optional<User> findByEmailAndIsActiveTrue(String email);
 }

@@ -26,7 +26,7 @@ class UserRepositoryTest {
   void shouldPersistAndFindActiveByEmail() {
     userRepository.saveAndFlush(new User("Operador AlumiGest", "admin@alumigest.com", HASH));
 
-    User found = userRepository.findByEmailIgnoreCaseAndIsActiveTrue("admin@alumigest.com")
+    User found = userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com")
         .orElseThrow();
 
     assertThat(found.getId()).isNotNull();
@@ -38,12 +38,16 @@ class UserRepositoryTest {
   }
 
   @Test
-  @DisplayName("Deve buscar o e-mail ignorando maiúsculas e minúsculas")
-  void shouldFindIgnoringCase() {
-    userRepository.saveAndFlush(new User("Operador", "admin@alumigest.com", HASH));
+  @DisplayName(
+      "Deve persistir o e-mail normalizado em minúsculas e localizar por igualdade exata"
+          + " (idx_users_email_active)")
+  void shouldPersistNormalizedEmailAndFindByExactMatch() {
+    userRepository.saveAndFlush(new User("Operador", "  ADMIN@AlumiGest.COM  ", HASH));
 
-    assertThat(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("ADMIN@AlumiGest.COM"))
+    assertThat(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
         .isPresent();
+    assertThat(userRepository.findByEmailAndIsActiveTrue("ADMIN@AlumiGest.COM"))
+        .isEmpty();
   }
 
   @Test
@@ -53,7 +57,7 @@ class UserRepositoryTest {
     org.springframework.test.util.ReflectionTestUtils.setField(inactive, "isActive", false);
     userRepository.saveAndFlush(inactive);
 
-    assertThat(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("inativo@alumigest.com"))
+    assertThat(userRepository.findByEmailAndIsActiveTrue("inativo@alumigest.com"))
         .isEmpty();
     assertThat(userRepository.findAll()).hasSize(1);
   }
@@ -61,7 +65,7 @@ class UserRepositoryTest {
   @Test
   @DisplayName("Deve retornar vazio para e-mail não cadastrado")
   void shouldReturnEmptyForUnknownEmail() {
-    assertThat(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("nao@existe.com")).isEmpty();
+    assertThat(userRepository.findByEmailAndIsActiveTrue("nao@existe.com")).isEmpty();
   }
 
   @Test
