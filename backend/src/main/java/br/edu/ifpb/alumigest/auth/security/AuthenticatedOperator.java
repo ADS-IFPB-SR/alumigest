@@ -1,6 +1,7 @@
 package br.edu.ifpb.alumigest.auth.security;
 
 import br.edu.ifpb.alumigest.auth.domain.User;
+import br.edu.ifpb.alumigest.auth.dto.AuthUserResponse;
 import java.security.Principal;
 import java.util.Objects;
 import java.util.UUID;
@@ -13,10 +14,11 @@ import java.util.UUID;
  * e-mail normalizado para total compatibilidade com o Spring Security.
  *
  * @param id identificador único da conta
- * @param name nome de exibição do operador
+ * @param displayName nome de exibição do operador
  * @param email e-mail normalizado do operador
  */
-public record AuthenticatedOperator(UUID id, String name, String email) implements Principal {
+public record AuthenticatedOperator(UUID id, String displayName, String email)
+    implements Principal {
 
   /**
    * Cria um {@link AuthenticatedOperator} a partir da entidade {@link User}.
@@ -27,6 +29,15 @@ public record AuthenticatedOperator(UUID id, String name, String email) implemen
   public static AuthenticatedOperator from(User user) {
     Objects.requireNonNull(user, "O usuário autenticado não pode ser nulo.");
     return new AuthenticatedOperator(user.getId(), user.getName(), user.getEmail());
+  }
+
+  /**
+   * Converte este principal para o DTO público {@link AuthUserResponse}.
+   *
+   * @return resposta pública sem dados sensíveis
+   */
+  public AuthUserResponse toResponse() {
+    return new AuthUserResponse(id, displayName, email);
   }
 
   @Override

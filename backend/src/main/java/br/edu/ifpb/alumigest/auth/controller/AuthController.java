@@ -93,8 +93,7 @@ public class AuthController {
       throw new InvalidTokenException("Autenticação necessária.");
     }
     if (authentication.getPrincipal() instanceof AuthenticatedOperator operator) {
-      return ResponseEntity.ok(
-          new AuthUserResponse(operator.id(), operator.name(), operator.email()));
+      return ResponseEntity.ok(operator.toResponse());
     }
     return ResponseEntity.ok(authService.getAuthenticatedUser(authentication.getName()));
   }
