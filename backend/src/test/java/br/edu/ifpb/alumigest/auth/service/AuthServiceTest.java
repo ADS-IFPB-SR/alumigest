@@ -3,6 +3,7 @@ package br.edu.ifpb.alumigest.auth.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -16,16 +17,20 @@ import br.edu.ifpb.alumigest.auth.repository.UserRepository;
 import java.time.Duration;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -68,7 +73,7 @@ class AuthServiceTest {
         "[Partição de Equivalência] Deve autenticar operador ativo com credenciais válidas"
             + " e emitir JWT Bearer")
     void shouldAuthenticateActiveUserWithValidCredentials() {
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("admin@alumigest.com"))
+      when(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
           .thenReturn(Optional.of(activeUser));
       when(passwordEncoder.matches("SenhaForte@2026", USER_HASH)).thenReturn(true);
       when(jwtService.generateToken(activeUser)).thenReturn("jwt.signed.token");
@@ -89,7 +94,7 @@ class AuthServiceTest {
         "[Tabela de Decisão] Deve recusar e-mail inexistente ou conta inativa com mensagem"
             + " uniforme e equalização de tempo")
     void shouldRejectUnknownOrInactiveUserWithUniformMessage() {
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("desconhecido@alumigest.com"))
+      when(userRepository.findByEmailAndIsActiveTrue("desconhecido@alumigest.com"))
           .thenReturn(Optional.empty());
       when(passwordEncoder.matches("QualquerSenha", DUMMY_HASH)).thenReturn(false);
 
@@ -105,13 +110,51 @@ class AuthServiceTest {
     @DisplayName(
         "[Tabela de Decisão] Deve recusar senha incorreta com a mesma mensagem uniforme")
     void shouldRejectWrongPasswordWithUniformMessage() {
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("admin@alumigest.com"))
+      when(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
           .thenReturn(Optional.of(activeUser));
       when(passwordEncoder.matches("SenhaErrada", USER_HASH)).thenReturn(false);
 
       LoginRequest request = new LoginRequest("admin@alumigest.com", "SenhaErrada");
 
       assertThatThrownBy(() -> authService.login(request))
+          .isInstanceOf(InvalidCredentialsException.class)
+          .hasMessage("E-mail ou senha inválidos");
+    }
+
+    private static Stream<Arguments> oversizedPasswords() {
+      return Stream.of(
+          Arguments.of("40 caracteres acentuados (80 bytes UTF-8)", "á".repeat(40)),
+          Arguments.of("72 caracteres com 1 acento (73 bytes UTF-8)", "a".repeat(71) + "á"),
+          Arguments.of("73 caracteres ASCII (73 bytes)", "A".repeat(73)));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("oversizedPasswords")
+    @DisplayName(
+        "[Defesa em Profundidade] Deve rejeitar senha acima de 72 bytes UTF-8 com"
+            + " InvalidCredentialsException sem invocar BCrypt")
+    void shouldRejectPasswordExceeding72Utf8BytesWithoutCallingBcrypt(
+        String scenario, String oversizedPassword) {
+      LoginRequest request = new LoginRequest("admin@alumigest.com", oversizedPassword);
+
+      assertThatThrownBy(() -> authService.login(request))
+          .isInstanceOf(InvalidCredentialsException.class)
+          .hasMessage("E-mail ou senha inválidos");
+
+      verify(passwordEncoder, never()).matches(anyString(), anyString());
+      verify(userRepository, never()).findByEmailAndIsActiveTrue(anyString());
+    }
+
+    @Test
+    @DisplayName(
+        "[Defesa em Profundidade] Não deve propagar IllegalArgumentException do"
+            + " BCryptPasswordEncoder real para senha multi-byte acima de 72 bytes")
+    void shouldNeverThrowIllegalArgumentExceptionWithRealBcryptEncoder() {
+      AuthService realBcryptService =
+          new AuthService(userRepository, new BCryptPasswordEncoder(), jwtService);
+      LoginRequest request = new LoginRequest("admin@alumigest.com", "á".repeat(40));
+
+      assertThatThrownBy(() -> realBcryptService.login(request))
           .isInstanceOf(InvalidCredentialsException.class)
           .hasMessage("E-mail ou senha inválidos");
     }
@@ -126,7 +169,7 @@ class AuthServiceTest {
         "[Partição de Equivalência] Deve retornar dados públicos do operador ativo normalizando"
             + " o e-mail")
     void shouldReturnActiveAuthenticatedUser() {
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("admin@alumigest.com"))
+      when(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
           .thenReturn(Optional.of(activeUser));
 
       AuthUserResponse user = authService.getAuthenticatedUser("  Admin@AlumiGest.com ");
@@ -152,7 +195,7 @@ class AuthServiceTest {
         "[Tabela de Decisão] Deve lançar InvalidTokenException quando a conta for desativada"
             + " ou não existir mais")
     void shouldRejectWhenUserNotActiveOrMissing() {
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("inativo@alumigest.com"))
+      when(userRepository.findByEmailAndIsActiveTrue("inativo@alumigest.com"))
           .thenReturn(Optional.empty());
 
       assertThatThrownBy(() -> authService.getAuthenticatedUser("inativo@alumigest.com"))

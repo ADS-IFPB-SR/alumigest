@@ -16,6 +16,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.servlet.FilterChain;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -34,6 +35,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Segurança JWT [US-48.2] - Filtro, EntryPoint e AccessDeniedHandler")
@@ -68,12 +70,14 @@ class JwtAuthenticationFilterTest {
 
     @Test
     @DisplayName(
-        "[Partição de Equivalência] Deve autenticar no SecurityContext quando token Bearer"
-            + " for válido e conta estiver ativa")
+        "[Partição de Equivalência] Deve normalizar o e-mail e autenticar com principal"
+            + " AuthenticatedOperator quando token Bearer for válido e conta estiver ativa")
     void shouldAuthenticateValidBearerTokenForActiveUser() throws Exception {
+      UUID userId = UUID.randomUUID();
       User user = new User("Operador", "admin@alumigest.com", "$2a$10$hash");
-      when(jwtService.extractSubject("valid.jwt.token")).thenReturn("admin@alumigest.com");
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("admin@alumigest.com"))
+      ReflectionTestUtils.setField(user, "id", userId);
+      when(jwtService.extractSubject("valid.jwt.token")).thenReturn("  ADMIN@AlumiGest.com  ");
+      when(userRepository.findByEmailAndIsActiveTrue("admin@alumigest.com"))
           .thenReturn(Optional.of(user));
 
       MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/auth/me");
@@ -85,7 +89,10 @@ class JwtAuthenticationFilterTest {
       assertThat(SecurityContextHolder.getContext().getAuthentication()).isNotNull();
       assertThat(SecurityContextHolder.getContext().getAuthentication().getName())
           .isEqualTo("admin@alumigest.com");
+      assertThat(SecurityContextHolder.getContext().getAuthentication().getPrincipal())
+          .isEqualTo(new AuthenticatedOperator(userId, "Operador", "admin@alumigest.com"));
       assertThat(request.getAttribute(JwtAuthenticationFilter.AUTH_ERROR_ATTRIBUTE)).isNull();
+      verify(userRepository).findByEmailAndIsActiveTrue("admin@alumigest.com");
       verify(filterChain).doFilter(request, response);
     }
 
@@ -146,7 +153,7 @@ class JwtAuthenticationFilterTest {
         "[Tabela de Decisão] Deve rejeitar token válido cuja conta foi desativada ou removida")
     void shouldRejectValidTokenForInactiveUser() throws Exception {
       when(jwtService.extractSubject("inactive.user.token")).thenReturn("inativo@alumigest.com");
-      when(userRepository.findByEmailIgnoreCaseAndIsActiveTrue("inativo@alumigest.com"))
+      when(userRepository.findByEmailAndIsActiveTrue("inativo@alumigest.com"))
           .thenReturn(Optional.empty());
 
       MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/auth/me");

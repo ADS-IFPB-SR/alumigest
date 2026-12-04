@@ -4,6 +4,7 @@ import br.edu.ifpb.alumigest.auth.dto.AuthUserResponse;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
 import br.edu.ifpb.alumigest.auth.dto.LoginResponse;
 import br.edu.ifpb.alumigest.auth.exception.InvalidTokenException;
+import br.edu.ifpb.alumigest.auth.security.AuthenticatedOperator;
 import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.common.config.OpenApiConfig;
 import br.edu.ifpb.alumigest.common.dto.ErrorResponse;
@@ -87,6 +88,10 @@ public class AuthController {
   public ResponseEntity<AuthUserResponse> me(Authentication authentication) {
     if (authentication == null || !authentication.isAuthenticated()) {
       throw new InvalidTokenException("Autenticação necessária.");
+    }
+    if (authentication.getPrincipal() instanceof AuthenticatedOperator operator) {
+      return ResponseEntity.ok(
+          new AuthUserResponse(operator.id(), operator.name(), operator.email()));
     }
     return ResponseEntity.ok(authService.getAuthenticatedUser(authentication.getName()));
   }

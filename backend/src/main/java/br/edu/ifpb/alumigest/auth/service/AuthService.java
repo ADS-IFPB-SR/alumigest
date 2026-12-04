@@ -7,6 +7,7 @@ import br.edu.ifpb.alumigest.auth.dto.LoginResponse;
 import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
 import br.edu.ifpb.alumigest.auth.exception.InvalidTokenException;
 import br.edu.ifpb.alumigest.auth.repository.UserRepository;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
 
   public static final String TOKEN_TYPE_BEARER = "Bearer";
+  public static final int MAX_BCRYPT_BYTES = 72;
 
   private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
@@ -61,8 +63,14 @@ public class AuthService {
    */
   @Transactional(readOnly = true)
   public LoginResponse login(LoginRequest request) {
+    if (request.password() == null
+        || request.password().getBytes(StandardCharsets.UTF_8).length > MAX_BCRYPT_BYTES) {
+      log.warn("Tentativa de autenticação recusada: senha excede o limite de bytes do BCrypt.");
+      throw new InvalidCredentialsException();
+    }
+
     String normalizedEmail = request.email().trim().toLowerCase(Locale.ROOT);
-    Optional<User> userOpt = userRepository.findByEmailIgnoreCaseAndIsActiveTrue(normalizedEmail);
+    Optional<User> userOpt = userRepository.findByEmailAndIsActiveTrue(normalizedEmail);
 
     if (userOpt.isEmpty()) {
       if (dummyPasswordHash != null) {
@@ -97,7 +105,7 @@ public class AuthService {
     }
     String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
     return userRepository
-        .findByEmailIgnoreCaseAndIsActiveTrue(normalizedEmail)
+        .findByEmailAndIsActiveTrue(normalizedEmail)
         .map(AuthUserResponse::from)
         .orElseThrow(() -> new InvalidTokenException("Sessão inválida ou usuário inativo."));
   }

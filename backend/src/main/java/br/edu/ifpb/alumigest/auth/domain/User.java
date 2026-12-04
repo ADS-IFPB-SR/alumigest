@@ -65,6 +65,7 @@ public class User {
 
   @PrePersist
   protected void onCreate() {
+    normalizeEmail();
     OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
     if (this.createdAt == null) {
       this.createdAt = now;
@@ -74,7 +75,14 @@ public class User {
 
   @PreUpdate
   protected void onUpdate() {
+    normalizeEmail();
     this.updatedAt = OffsetDateTime.now(ZoneOffset.UTC);
+  }
+
+  private void normalizeEmail() {
+    if (this.email != null) {
+      this.email = this.email.trim().toLowerCase(Locale.ROOT);
+    }
   }
 
   private static String requireText(String value, String message) {
