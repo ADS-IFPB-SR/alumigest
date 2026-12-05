@@ -6,6 +6,7 @@ import br.edu.ifpb.alumigest.auth.security.RestAccessDeniedHandler;
 import br.edu.ifpb.alumigest.auth.security.RestAuthenticationEntryPoint;
 import br.edu.ifpb.alumigest.auth.service.JwtService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -26,6 +27,18 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+  private final boolean openApiPublicAccess;
+
+  /**
+   * Cria a configuração de segurança com controle de exposição pública do OpenAPI/Swagger.
+   *
+   * @param openApiPublicAccess indica se {@code /v3/api-docs} e {@code /swagger-ui} são públicos
+   */
+  public SecurityConfig(
+      @Value("${app.openapi.public-access:true}") boolean openApiPublicAccess) {
+    this.openApiPublicAccess = openApiPublicAccess;
+  }
 
   /**
    * Codificador de senhas baseado em BCrypt (custo padrão 10).
@@ -72,18 +85,21 @@ public class SecurityConfig {
                 .authenticationEntryPoint(entryPoint)
                 .accessDeniedHandler(accessDeniedHandler))
         .authorizeHttpRequests(
-            auth -> auth
-                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
-                .requestMatchers(HttpMethod.GET, "/logo-alumiportas.png").permitAll()
-                .requestMatchers(
-                    "/error",
+            auth -> {
+              auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                  .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
+                  .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
+                  .requestMatchers(HttpMethod.GET, "/logo-alumiportas.png").permitAll()
+                  .requestMatchers("/error").permitAll();
+              if (openApiPublicAccess) {
+                auth.requestMatchers(
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
                     "/swagger-ui.html")
-                .permitAll()
-                .anyRequest().authenticated())
+                    .permitAll();
+              }
+              auth.anyRequest().authenticated();
+            })
         .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
         .build();
   }

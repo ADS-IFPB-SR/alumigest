@@ -215,7 +215,7 @@ describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
     expect(screen.queryByRole('button', { name: /suporte/i })).not.toBeInTheDocument();
   });
 
-  it('deve renderizar os 8 itens da Release 1.0 e marcar Catálogo de Materiais ativo em / e /catalogo', () => {
+  it('deve renderizar os 8 itens da Release 1.0 e marcar Catálogo & Estoque ativo em / e /catalogo', () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={['/']}>
         <Sidebar isOpen={true} onClose={vi.fn()} />
@@ -226,7 +226,7 @@ describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
       ['/orcamentos', /orçamentos/i],
       ['/ordens-servico', /ordens de serviço/i],
       ['/producao', /produção \(kanban\)/i],
-      ['/', /catálogo de materiais/i],
+      ['/catalogo', /catálogo & estoque/i],
       ['/vendas/avulsa', /venda avulsa/i],
       ['/produtos', /produtos/i],
       ['/clientes', /clientes/i],
@@ -238,7 +238,7 @@ describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
       expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
     }
 
-    expect(screen.getByRole('link', { name: /catálogo de materiais/i }).className).toContain('bg-primary');
+    expect(screen.getByRole('link', { name: /catálogo & estoque/i }).className).toContain('bg-primary');
     unmount();
 
     render(
@@ -246,7 +246,7 @@ describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
         <Sidebar isOpen={true} onClose={vi.fn()} />
       </MemoryRouter>
     );
-    expect(screen.getByRole('link', { name: /catálogo de materiais/i }).className).toContain('bg-primary');
+    expect(screen.getByRole('link', { name: /catálogo & estoque/i }).className).toContain('bg-primary');
   });
 
   it('deve acionar onToggleCollapse e fechar pelo backdrop mobile via clique ou teclado', () => {
@@ -267,5 +267,54 @@ describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
     fireEvent.keyDown(backdrop, { key: 'Enter' });
     fireEvent.keyDown(backdrop, { key: ' ' });
     expect(onClose).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('Sidebar Component - [US-22.4]', () => {
+  it('deve unificar Catálogo e Estoque no atalho Catálogo & Estoque apontando para /catalogo', () => {
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    const unifiedLink = screen.getByRole('link', { name: /catálogo & estoque/i });
+    expect(unifiedLink).toBeInTheDocument();
+    expect(unifiedLink).toHaveAttribute('href', '/catalogo');
+    expect(unifiedLink).toHaveTextContent('inventory_2');
+    expect(screen.getByTestId('sidebar-unified-badge')).toHaveTextContent('Unificado');
+
+    expect(screen.queryByRole('link', { name: /^estoque$/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /catálogo de materiais/i })
+    ).not.toBeInTheDocument();
+  });
+
+  it('deve destacar Catálogo & Estoque nas rotas /catalogo, / e /estoque', () => {
+    for (const route of ['/catalogo', '/', '/estoque']) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[route]}>
+          <Sidebar isOpen={true} onClose={vi.fn()} />
+        </MemoryRouter>
+      );
+
+      const unifiedLink = screen.getByRole('link', { name: /catálogo & estoque/i });
+      expect(unifiedLink.className).toContain('bg-primary');
+      expect(unifiedLink.className).toContain('text-on-primary');
+      expect(screen.getByTestId('sidebar-unified-badge').className).toContain('bg-blue-500');
+      unmount();
+    }
+  });
+
+  it('deve ocultar rótulo e badge quando a barra lateral estiver recolhida', () => {
+    render(
+      <MemoryRouter initialEntries={['/catalogo']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} isCollapsed={true} />
+      </MemoryRouter>
+    );
+
+    const unifiedLink = screen.getByTitle('Catálogo & Estoque');
+    expect(unifiedLink).toHaveAttribute('href', '/catalogo');
+    expect(screen.queryByTestId('sidebar-unified-badge')).not.toBeInTheDocument();
   });
 });

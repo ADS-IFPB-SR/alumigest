@@ -1,27 +1,33 @@
 package br.edu.ifpb.alumigest.auth.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.hamcrest.Matchers.anyOf;
-import static org.hamcrest.Matchers.is;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import br.edu.ifpb.alumigest.auth.config.JwtProperties;
 import br.edu.ifpb.alumigest.auth.domain.User;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
+import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
 import br.edu.ifpb.alumigest.auth.repository.UserRepository;
+import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.auth.service.JwtService;
+import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,8 +48,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
-import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
-import java.time.OffsetDateTime;
 
 
 @SpringBootTest
@@ -65,6 +69,7 @@ class AuthSecurityIntegrationTest {
   private final UserRepository userRepository;
   private final PasswordEncoder passwordEncoder;
   private final JwtProperties jwtProperties;
+  private final AuthService authService;
 
   private User activeUser;
 
@@ -74,12 +79,14 @@ class AuthSecurityIntegrationTest {
       ObjectMapper objectMapper,
       UserRepository userRepository,
       PasswordEncoder passwordEncoder,
-      JwtProperties jwtProperties) {
+      JwtProperties jwtProperties,
+      AuthService authService) {
     this.mockMvc = mockMvc;
     this.objectMapper = objectMapper;
     this.userRepository = userRepository;
     this.passwordEncoder = passwordEncoder;
     this.jwtProperties = jwtProperties;
+    this.authService = authService;
   }
 
   @BeforeEach
@@ -168,13 +175,20 @@ class AuthSecurityIntegrationTest {
           .andExpect(jsonPath("$.validationErrors").isArray());
     }
 
-    @Test
-    @DisplayName(
-        "[Análise de Valor Limite] Deve retornar 400 Bad Request para senha com 73 caracteres"
-            + " (limite BCrypt 72 bytes)")
-    void shouldReturn400WhenPasswordExceeds72Characters() throws Exception {
-      String oversizedPassword = "A".repeat(73);
+    private static Stream<Arguments> oversizedPasswordPayloads() {
+      return Stream.of(
+          Arguments.of("73 caracteres ASCII (73 bytes)", "A".repeat(73)),
+          Arguments.of("40 caracteres acentuados (80 bytes UTF-8)", "á".repeat(40)),
+          Arguments.of("72 caracteres com 1 acento (73 bytes UTF-8)", "a".repeat(71) + "á"));
+    }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("oversizedPasswordPayloads")
+    @DisplayName(
+        "[Análise de Valor Limite] Deve retornar 400 Bad Request para senha acima de 72 bytes"
+            + " UTF-8 (limite BCrypt)")
+    void shouldReturn400WhenPasswordExceeds72Utf8Bytes(String scenario, String oversizedPassword)
+        throws Exception {
       mockMvc.perform(post(LOGIN_URL)
               .contentType(MediaType.APPLICATION_JSON)
               .content(objectMapper.writeValueAsString(
@@ -182,6 +196,18 @@ class AuthSecurityIntegrationTest {
           .andExpect(status().isBadRequest())
           .andExpect(jsonPath("$.status").value(400))
           .andExpect(jsonPath("$.validationErrors[?(@.field == 'password')]").isNotEmpty());
+    }
+
+    @Test
+    @DisplayName(
+        "[Defesa em Profundidade] Chamada direta a AuthService.login com senha multi-byte acima"
+            + " de 72 bytes deve lançar InvalidCredentialsException sem IllegalArgumentException")
+    void shouldRejectDirectServiceLoginWithMultiBytePasswordOver72Bytes() {
+      LoginRequest multiByteRequest = new LoginRequest(TEST_EMAIL, "á".repeat(40));
+
+      assertThatThrownBy(() -> authService.login(multiByteRequest))
+          .isInstanceOf(InvalidCredentialsException.class)
+          .hasMessage("E-mail ou senha inválidos");
     }
 
     @Test
@@ -316,32 +342,51 @@ class AuthSecurityIntegrationTest {
 
     @Test
     @DisplayName(
-        "[Partição de Equivalência] Deve alterar a senha (200), atualizar hash e"
-            + " updated_at, invalidar a senha antiga (401) e autenticar com a nova (200)")
+        "[Partição de Equivalência] Deve alterar a senha (200), revogar JWT antigo (401),"
+            + " retornar novo JWT válido (200), invalidar senha antiga (401) e autenticar com a"
+            + " nova (200)")
     void shouldChangePasswordAndSwapValidCredentials() throws Exception {
-      String token = performLoginAndExtractToken();
+      String oldToken = performLoginAndExtractToken();
       String previousHash = activeUser.getPasswordHash();
-      OffsetDateTime pastTimestamp = OffsetDateTime.now(ZoneOffset.UTC).minusMinutes(5);
-      ReflectionTestUtils.setField(activeUser, "updatedAt", pastTimestamp);
+      OffsetDateTime beforeChangeUpdatedAt = activeUser.getUpdatedAt();
 
       ChangePasswordRequestDTO payload = new ChangePasswordRequestDTO(
           TEST_PASSWORD, NEW_PASSWORD, NEW_PASSWORD);
 
       MvcResult result = mockMvc.perform(put(PASSWORD_URL)
-              .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + oldToken)
               .contentType(MediaType.APPLICATION_JSON)
               .content(objectMapper.writeValueAsString(payload)))
           .andExpect(status().isOk())
           .andExpect(jsonPath("$.message").value("Senha alterada com sucesso."))
+          .andExpect(jsonPath("$.updatedAt").isNotEmpty())
+          .andExpect(jsonPath("$.token").isNotEmpty())
+          .andExpect(jsonPath("$.tokenType").value("Bearer"))
+          .andExpect(jsonPath("$.expiresIn").value(jwtProperties.getExpiration().toSeconds()))
           .andReturn();
 
       assertThat(result.getRequest().getSession(false)).isNull();
+      JsonNode changeBody = objectMapper.readTree(result.getResponse().getContentAsString());
+      String rotatedToken = changeBody.get("token").asText();
 
-      User updated = userRepository.findByEmailIgnoreCaseAndIsActiveTrue(TEST_EMAIL)
+      User updated = userRepository.findByEmailAndIsActiveTrue(TEST_EMAIL)
           .orElseThrow();
       assertThat(updated.getPasswordHash()).isNotEqualTo(previousHash);
       assertThat(passwordEncoder.matches(NEW_PASSWORD, updated.getPasswordHash())).isTrue();
-      assertThat(updated.getUpdatedAt()).isNotNull().isAfter(pastTimestamp);
+      assertThat(updated.getUpdatedAt()).isNotNull().isAfter(beforeChangeUpdatedAt);
+
+      // Revogação imediata: JWT emitido antes da troca de senha deve retornar 401
+      mockMvc.perform(get(ME_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + oldToken))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401))
+          .andExpect(jsonPath("$.message").value("Token JWT inválido ou expirado."));
+
+      // Sessão atual continua ativa utilizando o novo JWT retornado
+      mockMvc.perform(get(ME_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + rotatedToken))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.email").value(TEST_EMAIL));
 
       // CA-2: senha antiga deixa de autenticar
       mockMvc.perform(post(LOGIN_URL)
@@ -352,38 +397,65 @@ class AuthSecurityIntegrationTest {
           .andExpect(jsonPath("$.status").value(401));
 
       // CA-2: nova senha passa a autenticar normalmente
-      mockMvc.perform(post(LOGIN_URL)
+      MvcResult newLoginResult = mockMvc.perform(post(LOGIN_URL)
               .contentType(MediaType.APPLICATION_JSON)
               .content(objectMapper.writeValueAsString(
                   new LoginRequest(TEST_EMAIL, NEW_PASSWORD))))
           .andExpect(status().isOk())
-          .andExpect(jsonPath("$.token").isNotEmpty());
+          .andExpect(jsonPath("$.token").isNotEmpty())
+          .andReturn();
+
+      String reloginToken = objectMapper
+          .readTree(newLoginResult.getResponse().getContentAsString())
+          .get("token")
+          .asText();
+      mockMvc.perform(get(ME_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + reloginToken))
+          .andExpect(status().isOk());
     }
 
     @Test
     @DisplayName(
         "[Análise de Valor Limite] Deve aceitar nova senha nos limites exatos de 8 e 72"
-            + " caracteres")
+            + " caracteres e rotacionar o token entre alterações sucessivas")
     void shouldAcceptNewPasswordAtExactBoundaries8And72() throws Exception {
-      String token = performLoginAndExtractToken();
+      String firstToken = performLoginAndExtractToken();
       String minValidPassword = "A".repeat(8);
       String maxValidPassword = "B".repeat(72);
 
-      mockMvc.perform(put(PASSWORD_URL)
-              .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+      MvcResult firstChange = mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + firstToken)
               .contentType(MediaType.APPLICATION_JSON)
               .content(objectMapper.writeValueAsString(
                   new ChangePasswordRequestDTO(
                       TEST_PASSWORD, minValidPassword, minValidPassword))))
-          .andExpect(status().isOk());
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.token").isNotEmpty())
+          .andReturn();
 
+      String rotatedToken = objectMapper
+          .readTree(firstChange.getResponse().getContentAsString())
+          .get("token")
+          .asText();
+
+      // Token antigo não pode ser reutilizado na segunda alteração
       mockMvc.perform(put(PASSWORD_URL)
-              .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + firstToken)
               .contentType(MediaType.APPLICATION_JSON)
               .content(objectMapper.writeValueAsString(
                   new ChangePasswordRequestDTO(
                       minValidPassword, maxValidPassword, maxValidPassword))))
-          .andExpect(status().isOk());
+          .andExpect(status().isUnauthorized());
+
+      // Novo token permite a segunda alteração normalmente
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + rotatedToken)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new ChangePasswordRequestDTO(
+                      minValidPassword, maxValidPassword, maxValidPassword))))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.token").isNotEmpty());
     }
 
     @Test
@@ -431,6 +503,7 @@ class AuthSecurityIntegrationTest {
     }
 
     private static Stream<Arguments> invalidPasswordPayloads() {
+      String multiByte80 = "á".repeat(40);
       return Stream.of(
           Arguments.of(
               "AVL: nova senha com 7 caracteres (abaixo do mínimo 8)",
@@ -439,8 +512,14 @@ class AuthSecurityIntegrationTest {
               "AVL: nova senha com 73 caracteres (acima do limite BCrypt 72)",
               new ChangePasswordRequestDTO(TEST_PASSWORD, "A".repeat(73), "A".repeat(73))),
           Arguments.of(
+              "AVL UTF-8: nova senha com 40 acentos (80 bytes UTF-8)",
+              new ChangePasswordRequestDTO(TEST_PASSWORD, multiByte80, multiByte80)),
+          Arguments.of(
               "AVL: senha atual com 73 caracteres",
               new ChangePasswordRequestDTO("C".repeat(73), NEW_PASSWORD, NEW_PASSWORD)),
+          Arguments.of(
+              "AVL UTF-8: senha atual com 40 acentos (80 bytes UTF-8)",
+              new ChangePasswordRequestDTO(multiByte80, NEW_PASSWORD, NEW_PASSWORD)),
           Arguments.of(
               "PCE: campos obrigatórios em branco",
               new ChangePasswordRequestDTO("", "   ", "")),
@@ -453,7 +532,7 @@ class AuthSecurityIntegrationTest {
     @MethodSource("invalidPasswordPayloads")
     @DisplayName(
         "[AVL / PCE] Deve retornar 400 Bad Request para payloads com senha fraca,"
-            + " excedente, em branco ou confirmação divergente")
+            + " excedente em bytes UTF-8, em branco ou confirmação divergente")
     void shouldReturn400ForInvalidChangePasswordPayload(
         String scenario, ChangePasswordRequestDTO payload) throws Exception {
       String token = performLoginAndExtractToken();
@@ -465,6 +544,26 @@ class AuthSecurityIntegrationTest {
           .andExpect(status().isBadRequest())
           .andExpect(jsonPath("$.status").value(400))
           .andExpect(jsonPath("$.validationErrors").isArray());
+    }
+
+    @Test
+    @DisplayName(
+        "[Defesa em Profundidade] Chamada direta a AuthService.changePassword com senha"
+            + " multi-byte > 72 bytes deve lançar BusinessException (422) sem"
+            + " IllegalArgumentException")
+    void shouldRejectDirectServiceChangePasswordWithMultiBytePasswordOver72Bytes() {
+      String multiByte80 = "á".repeat(40);
+      ChangePasswordRequestDTO oversizedNew =
+          new ChangePasswordRequestDTO(TEST_PASSWORD, multiByte80, multiByte80);
+      ChangePasswordRequestDTO oversizedCurrent =
+          new ChangePasswordRequestDTO(multiByte80, NEW_PASSWORD, NEW_PASSWORD);
+
+      assertThatThrownBy(() -> authService.changePassword(TEST_EMAIL, oversizedNew))
+          .isInstanceOf(BusinessException.class)
+          .hasMessageContaining("72 bytes");
+      assertThatThrownBy(() -> authService.changePassword(TEST_EMAIL, oversizedCurrent))
+          .isInstanceOf(BusinessException.class)
+          .hasMessageContaining("72 bytes");
     }
 
     @Test

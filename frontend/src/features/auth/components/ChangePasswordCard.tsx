@@ -5,6 +5,7 @@ import { isAxiosError } from 'axios';
 import toast from 'react-hot-toast';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useOptionalAuth } from '@/features/auth/hooks/useAuth';
 import {
   changePasswordSchema,
   type ChangePasswordFormValues,
@@ -16,36 +17,67 @@ const DEFAULT_ERROR_MESSAGE = 'Não foi possível alterar a senha. Tente novamen
 const NETWORK_ERROR_MESSAGE =
   'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.';
 
-const PASSWORD_FIELDS = ['currentPassword', 'newPassword', 'confirmNewPassword'] as const;
-type PasswordField = (typeof PASSWORD_FIELDS)[number];
+type PasswordField = 'currentPassword' | 'newPassword' | 'confirmNewPassword';
 
-function isPasswordField(field: string): field is PasswordField {
-  return (PASSWORD_FIELDS as readonly string[]).includes(field);
-}
+const FIELD_ALIAS_MAP: Readonly<Record<string, PasswordField>> = {
+  currentPassword: 'currentPassword',
+  newPassword: 'newPassword',
+  confirmNewPassword: 'confirmNewPassword',
+  newPasswordConfirmed: 'confirmNewPassword',
+};
 
-const MESSAGE_FIELD_MATCHERS: ReadonlyArray<readonly [RegExp, PasswordField]> = [
-  [/incorreta/i, 'currentPassword'],
-  [/diferente da senha atual/i, 'newPassword'],
-  [/confirmação|não confere/i, 'confirmNewPassword'],
+const VALIDATION_ERROR_STATUSES = new Set([400, 422]);
+
+const BUSINESS_ERROR_RULES: ReadonlyArray<{
+  readonly pattern: RegExp;
+  readonly field: PasswordField;
+}> = [
+  { pattern: /incorreta/i, field: 'currentPassword' },
+  { pattern: /diferente da senha atual/i, field: 'newPassword' },
+  { pattern: /confirmação|não confere/i, field: 'confirmNewPassword' },
 ];
 
-function applyServerFieldErrors(
-  errorsMap: Record<string, unknown>,
-  setError: UseFormSetError<ChangePasswordFormValues>
-): boolean {
-  let mapped = false;
-  for (const [field, fieldMessage] of Object.entries(errorsMap)) {
-    if (isPasswordField(field) && typeof fieldMessage === 'string' && fieldMessage.length > 0) {
-      setError(field, { type: 'server', message: fieldMessage });
-      mapped = true;
-    }
-  }
-  return mapped;
+function resolvePasswordField(field: string): PasswordField | null {
+  return Object.hasOwn(FIELD_ALIAS_MAP, field) ? FIELD_ALIAS_MAP[field] : null;
 }
 
-function inferPasswordFieldFromMessage(message: string): PasswordField | null {
-  const match = MESSAGE_FIELD_MATCHERS.find(([pattern]) => pattern.test(message));
-  return match ? match[1] : null;
+function toPasswordFieldEntry(field: string, message: unknown): [PasswordField, string] | null {
+  const mappedField = resolvePasswordField(field);
+  if (!mappedField || typeof message !== 'string' || message.length === 0) {
+    return null;
+  }
+  return [mappedField, message];
+}
+
+function extractStructuredFieldErrors(data?: ApiErrorResponse): Array<[PasswordField, string]> {
+  const fromValidationErrors = (data?.validationErrors ?? []).map((item) =>
+    toPasswordFieldEntry(item.field, item.message)
+  );
+  const fromLegacyMap = Object.entries(data?.errors ?? {}).map(([field, fieldMessage]) =>
+    toPasswordFieldEntry(field, fieldMessage)
+  );
+
+  return [...fromValidationErrors, ...fromLegacyMap].filter(
+    (entry): entry is [PasswordField, string] => entry !== null
+  );
+}
+
+function inferFieldFromBusinessMessage(message: string): PasswordField | null {
+  return BUSINESS_ERROR_RULES.find((rule) => rule.pattern.test(message))?.field ?? null;
+}
+
+function applyStructuredFieldErrors(
+  data: ApiErrorResponse | undefined,
+  setError: UseFormSetError<ChangePasswordFormValues>
+): boolean {
+  const fieldErrors = extractStructuredFieldErrors(data);
+  if (fieldErrors.length === 0) {
+    return false;
+  }
+  fieldErrors.forEach(([field, fieldMessage]) => {
+    setError(field, { type: 'server', message: fieldMessage });
+  });
+  return true;
 }
 
 function mapApiErrorsToFields(
@@ -58,26 +90,24 @@ function mapApiErrorsToFields(
   }
 
   const data = error.response.data as ApiErrorResponse | undefined;
-  if (
-    data?.errors &&
-    typeof data.errors === 'object' &&
-    applyServerFieldErrors(data.errors, setError)
-  ) {
+  if (applyStructuredFieldErrors(data, setError)) {
     return true;
   }
 
-  const { status } = error.response;
-  if (status !== 400 && status !== 422) {
-    return false;
+  const inferredField = inferFieldFromBusinessMessage(message);
+  if (VALIDATION_ERROR_STATUSES.has(error.response.status) && inferredField) {
+    setError(inferredField, { type: 'server', message });
+    return true;
   }
 
-  const inferredField = inferPasswordFieldFromMessage(message);
-  if (!inferredField) {
-    return false;
-  }
+  return false;
+}
 
-  setError(inferredField, { type: 'server', message });
-  return true;
+function resolveSubmitErrorMessage(error: unknown): string {
+  if (isAxiosError(error) && !error.response) {
+    return NETWORK_ERROR_MESSAGE;
+  }
+  return parseApiError(error, DEFAULT_ERROR_MESSAGE);
 }
 
 interface PasswordVisibilityButtonProps {
@@ -114,6 +144,7 @@ function PasswordVisibilityButton({
  * Conecta-se a `PUT /api/v1/auth/password` mantendo a sessão ativa em caso de erro de validação.
  */
 export function ChangePasswordCard() {
+  const auth = useOptionalAuth();
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false);
@@ -142,6 +173,9 @@ export function ChangePasswordCard() {
         newPassword: values.newPassword,
         confirmNewPassword: values.confirmNewPassword,
       });
+      if (response?.token) {
+        auth?.updateSessionToken(response.token);
+      }
       reset({
         currentPassword: '',
         newPassword: '',
@@ -152,11 +186,7 @@ export function ChangePasswordCard() {
       setShowConfirmNewPassword(false);
       toast.success(response?.message || 'Senha alterada com sucesso!');
     } catch (error) {
-      const message =
-        isAxiosError(error) && !error.response
-          ? NETWORK_ERROR_MESSAGE
-          : parseApiError(error, DEFAULT_ERROR_MESSAGE);
-
+      const message = resolveSubmitErrorMessage(error);
       const mappedToField = mapApiErrorsToFields(error, message, setError);
       if (!mappedToField) {
         setServerError(message);

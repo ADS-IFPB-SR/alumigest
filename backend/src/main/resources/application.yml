@@ -38,6 +38,10 @@ spring:
     out-of-order: true
     locations: classpath:db/migration
 
+app:
+  openapi:
+    public-access: ${OPENAPI_PUBLIC_ACCESS:true}
+
 springdoc:
   api-docs:
     path: /v3/api-docs

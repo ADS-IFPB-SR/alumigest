@@ -1,15 +1,15 @@
 package br.edu.ifpb.alumigest.auth.controller;
 
 import br.edu.ifpb.alumigest.auth.dto.AuthUserResponse;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordResponse;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
 import br.edu.ifpb.alumigest.auth.dto.LoginResponse;
 import br.edu.ifpb.alumigest.auth.exception.InvalidTokenException;
+import br.edu.ifpb.alumigest.auth.security.AuthenticatedOperator;
 import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.common.config.OpenApiConfig;
 import br.edu.ifpb.alumigest.common.dto.ErrorResponse;
-import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
-import br.edu.ifpb.alumigest.auth.dto.ChangePasswordResponse;
-import org.springframework.web.bind.annotation.PutMapping;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -23,6 +23,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -91,6 +92,9 @@ public class AuthController {
     if (authentication == null || !authentication.isAuthenticated()) {
       throw new InvalidTokenException("Autenticação necessária.");
     }
+    if (authentication.getPrincipal() instanceof AuthenticatedOperator operator) {
+      return ResponseEntity.ok(operator.toResponse());
+    }
     return ResponseEntity.ok(authService.getAuthenticatedUser(authentication.getName()));
   }
 
@@ -131,7 +135,7 @@ public class AuthController {
     if (authentication == null || !authentication.isAuthenticated()) {
       throw new InvalidTokenException("Autenticação necessária.");
     }
-    authService.changePassword(authentication.getName(), request);
-    return ResponseEntity.ok(new ChangePasswordResponse("Senha alterada com sucesso."));
+    ChangePasswordResponse response = authService.changePassword(authentication.getName(), request);
+    return ResponseEntity.ok(response);
   }
 }

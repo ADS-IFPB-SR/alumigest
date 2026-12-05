@@ -118,7 +118,7 @@ export function PartSaleListPage() {
 
   const updateStatusMutation = useUpdatePartSaleStatus();
 
-  // Debounce de 500ms na pesquisa textual
+  // Debounce de 500ms na pesquisa textual (evita resetar paginação na montagem inicial)
   useEffect(() => {
     if (searchTerm === debouncedSearch) {
       return;

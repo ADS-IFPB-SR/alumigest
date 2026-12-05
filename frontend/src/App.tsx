@@ -59,6 +59,15 @@ function OrderDetailRedirect() {
   return <Navigate to={`${target}${location.search}${location.hash}`} replace />;
 }
 
+/**
+ * Redireciona a rota legada /estoque para a experiência unificada /catalogo,
+ * preservando query params (ex.: ?needsPurchase=true) e hash.
+ */
+function CatalogRedirect() {
+  const location = useLocation();
+  return <Navigate to={`/catalogo${location.search}${location.hash}`} replace />;
+}
+
 export function AppRoutes() {
   return (
     <Routes>
@@ -94,7 +103,7 @@ export function AppRoutes() {
 
           <Route path="dashboard" element={<Navigate to="/orcamentos" replace />} />
           <Route path="kanban" element={<Navigate to="/producao" replace />} />
-          <Route path="estoque" element={<Navigate to="/" replace />} />
+          <Route path="estoque" element={<CatalogRedirect />} />
 
           <Route path="produtos" element={<ProductsPage />} />
           <Route path="produtos/novo" element={<ProductBuilderPage />} />

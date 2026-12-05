@@ -156,13 +156,18 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     expect(authApi.changePassword).not.toHaveBeenCalled();
   });
 
-  it('deve chamar PUT /auth/password, limpar os inputs e exibir toast de sucesso', async () => {
+  it('deve chamar PUT /auth/password, rotacionar o token da sessão, limpar os inputs e exibir toast de sucesso', async () => {
     const user = userEvent.setup();
     vi.mocked(authApi.changePassword).mockResolvedValueOnce({
       message: 'Senha alterada com sucesso.',
+      updatedAt: '2026-12-04T19:00:00Z',
+      token: 'rotated-fresh-jwt-token',
+      tokenType: 'Bearer',
+      expiresIn: 28800,
     });
 
     renderWithProviders(<ChangePasswordCard />);
+    expect(getStoredToken()).toBe('test-jwt-token');
 
     await user.click(screen.getByTestId('toggle-new-password-visibility'));
     expect(screen.getByTestId('new-password-input')).toHaveAttribute('type', 'text');
@@ -180,6 +185,7 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
       });
     });
 
+    expect(getStoredToken()).toBe('rotated-fresh-jwt-token');
     expect(toast.success).toHaveBeenCalledWith('Senha alterada com sucesso.');
     expect(screen.getByTestId('current-password-input')).toHaveValue('');
     expect(screen.getByTestId('new-password-input')).toHaveValue('');
@@ -248,6 +254,91 @@ describe('ChangePasswordCard & SettingsPage - [US-49.2]', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('A nova senha não atende aos requisitos.')).toBeInTheDocument();
     expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
+  });
+
+  it('deve mapear erros HTTP 400 retornados em validationErrors do Spring Boot para o campo sem derrubar a sessão ativa', async () => {
+    const user = userEvent.setup();
+
+    const axiosError = new AxiosError('Bad Request', 'ERR_BAD_REQUEST', undefined, undefined, {
+      status: 400,
+      statusText: 'Bad Request',
+      headers: new AxiosHeaders(),
+      config: { headers: new AxiosHeaders() },
+      data: {
+        status: 400,
+        message: 'Erro de validação nos campos informados.',
+        validationErrors: [
+          {
+            field: 'newPassword',
+            message: 'A nova senha deve atender à política de segurança do servidor.',
+          },
+        ],
+      },
+    });
+
+    vi.mocked(authApi.changePassword).mockRejectedValueOnce(axiosError);
+
+    renderWithProviders(<ChangePasswordCard />);
+
+    await user.type(screen.getByTestId('current-password-input'), 'AlumiGest@2026');
+    await user.type(screen.getByTestId('new-password-input'), 'NovaSenha@2026');
+    await user.type(screen.getByTestId('confirm-new-password-input'), 'NovaSenha@2026');
+    await user.click(screen.getByTestId('change-password-submit-button'));
+
+    expect(
+      await screen.findByText('A nova senha deve atender à política de segurança do servidor.')
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
+    expect(toast.error).toHaveBeenCalledWith(
+      'A nova senha deve atender à política de segurança do servidor.'
+    );
+    expect(getStoredToken()).toBe('test-jwt-token');
+  });
+
+  it('deve mapear explicitamente newPasswordConfirmed para confirmNewPassword em resposta 400 multi-erro', async () => {
+    const user = userEvent.setup();
+
+    const axiosError = new AxiosError('Bad Request', 'ERR_BAD_REQUEST', undefined, undefined, {
+      status: 400,
+      statusText: 'Bad Request',
+      headers: new AxiosHeaders(),
+      config: { headers: new AxiosHeaders() },
+      data: {
+        status: 400,
+        message: 'Erro de validação nos campos informados',
+        validationErrors: [
+          {
+            field: 'newPassword',
+            message: 'A nova senha deve ter no máximo 72 bytes',
+          },
+          {
+            field: 'newPasswordConfirmed',
+            message: 'A confirmação da nova senha não confere',
+          },
+        ],
+      },
+    });
+
+    vi.mocked(authApi.changePassword).mockRejectedValueOnce(axiosError);
+
+    renderWithProviders(<ChangePasswordCard />);
+
+    await user.type(screen.getByTestId('current-password-input'), 'AlumiGest@2026');
+    await user.type(screen.getByTestId('new-password-input'), 'NovaSenha@2026');
+    await user.type(screen.getByTestId('confirm-new-password-input'), 'NovaSenha@2026');
+    await user.click(screen.getByTestId('change-password-submit-button'));
+
+    expect(
+      await screen.findByText('A nova senha deve ter no máximo 72 bytes')
+    ).toBeInTheDocument();
+    expect(screen.getByText('A confirmação da nova senha não confere')).toBeInTheDocument();
+    expect(screen.getByTestId('new-password-input')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByTestId('confirm-new-password-input')).toHaveAttribute(
+      'aria-invalid',
+      'true'
+    );
+    expect(screen.queryByTestId('change-password-error-alert')).not.toBeInTheDocument();
+    expect(getStoredToken()).toBe('test-jwt-token');
   });
 
   it('deve exibir alerta inline em erro de rede (sem response) e limpar o alerta ao digitar novamente', async () => {

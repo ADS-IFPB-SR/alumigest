@@ -19,10 +19,10 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-@DisplayName("Migration V27 [US-48.1] - Schema de usuários e seed BCrypt")
+@DisplayName("Migration V28 [US-48.1] - Schema de usuários e seed BCrypt")
 class UsersMigrationTest {
 
-  private static final String MIGRATION = "db/migration/V27__create_users_schema.sql";
+  private static final String MIGRATION = "db/migration/V28__create_users_schema.sql";
 
   private static final String BCRYPT_REGEX = "\\$2[aby]\\$(\\d{2})\\$[./A-Za-z0-9]{53}";
   private static final Pattern BCRYPT_HASH = Pattern.compile("'" + BCRYPT_REGEX + "'");
@@ -52,9 +52,9 @@ class UsersMigrationTest {
   }
 
   @Test
-  @DisplayName("Deve aplicar V27 sem erros em banco em memória (modo PostgreSQL) e persistir o seed")
-  void shouldApplyV27MigrationWithoutErrorsAndSeedOperator() throws Exception {
-    String jdbcUrl = "jdbc:h2:mem:v27_migration_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE";
+  @DisplayName("Deve aplicar V28 sem erros em banco em memória (modo PostgreSQL) e persistir o seed")
+  void shouldApplyV28MigrationWithoutErrorsAndSeedOperator() throws Exception {
+    String jdbcUrl = "jdbc:h2:mem:v28_migration_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE";
     try (Connection conn = DriverManager.getConnection(jdbcUrl, "sa", "");
         Statement stmt = conn.createStatement()) {
       stmt.execute("CREATE ALIAS IF NOT EXISTS uuid_generate_v4 FOR 'java.util.UUID.randomUUID'");

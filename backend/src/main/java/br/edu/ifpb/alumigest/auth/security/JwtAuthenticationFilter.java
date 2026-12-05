@@ -9,7 +9,10 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -77,7 +80,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return;
       }
 
-      Optional<User> activeUser = userRepository.findByEmailIgnoreCaseAndIsActiveTrue(email);
+      String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+      Optional<User> activeUser = userRepository.findByEmailAndIsActiveTrue(normalizedEmail);
       if (activeUser.isEmpty()) {
         log.debug("Token JWT rejeitado: conta inexistente ou inativa.");
         markInvalidToken(request);
@@ -85,9 +89,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       }
 
       User user = activeUser.get();
+      if (isTokenRevokedByAccountUpdate(token, user)) {
+        log.debug("Token JWT rejeitado: emitido antes da última alteração da conta.");
+        markInvalidToken(request);
+        return;
+      }
+
+      AuthenticatedOperator principal = AuthenticatedOperator.from(user);
       UsernamePasswordAuthenticationToken authentication =
           new UsernamePasswordAuthenticationToken(
-              user.getEmail(),
+              principal,
               null,
               List.of(new SimpleGrantedAuthority("ROLE_USER")));
       authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
@@ -96,6 +107,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       log.debug("Token JWT inválido ou expirado na requisição {}.", request.getRequestURI());
       markInvalidToken(request);
     }
+  }
+
+  private boolean isTokenRevokedByAccountUpdate(String token, User user) {
+    if (user.getUpdatedAt() == null) {
+      return false;
+    }
+    Instant tokenIssuedAt = jwtService.extractIssuedAt(token);
+    Instant accountUpdatedAt = user.getUpdatedAt().toInstant().truncatedTo(ChronoUnit.MILLIS);
+    return tokenIssuedAt == null || tokenIssuedAt.isBefore(accountUpdatedAt);
   }
 
   private static void markInvalidToken(HttpServletRequest request) {

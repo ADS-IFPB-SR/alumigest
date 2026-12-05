@@ -43,6 +43,20 @@ class UserTest {
   }
 
   @Test
+  @DisplayName("Deve normalizar e-mail nos callbacks @PrePersist e @PreUpdate")
+  void shouldNormalizeEmailOnLifecycleCallbacks() {
+    User user = new User("Operador", "admin@alumigest.com", "$2a$10$hash");
+
+    ReflectionTestUtils.setField(user, "email", "  UPPER@AlumiGest.COM  ");
+    user.onCreate();
+    assertThat(user.getEmail()).isEqualTo("upper@alumigest.com");
+
+    ReflectionTestUtils.setField(user, "email", "  UPDATED@AlumiGest.COM ");
+    user.onUpdate();
+    assertThat(user.getEmail()).isEqualTo("updated@alumigest.com");
+  }
+
+  @Test
   @DisplayName("Deve rejeitar nome, e-mail ou hash nulos/vazios")
   void shouldRejectBlankFields() {
     assertThatThrownBy(() -> new User(null, "a@b.com", "hash"))
@@ -101,5 +115,22 @@ class UserTest {
         .isInstanceOf(IllegalArgumentException.class);
 
     assertThat(user.getPasswordHash()).isEqualTo("$2a$10$originalHash");
+  }
+
+  @Test
+  @DisplayName(
+      "[Análise de Valor Limite] Deve avançar updatedAt monotonicamente em trocas sucessivas e"
+          + " não retroceder no @PreUpdate")
+  void shouldAdvanceUpdatedAtMonotonicallyWithoutRollbackOnPreUpdate() {
+    User user = new User("Operador", "admin@alumigest.com", "$2a$10$hash1");
+    user.onCreate();
+    OffsetDateTime firstUpdatedAt = user.getUpdatedAt();
+
+    user.updatePasswordHash("$2a$10$hash2");
+    OffsetDateTime afterPasswordUpdate = user.getUpdatedAt();
+    assertThat(afterPasswordUpdate).isAfter(firstUpdatedAt);
+
+    user.onUpdate();
+    assertThat(user.getUpdatedAt()).isAfterOrEqualTo(afterPasswordUpdate);
   }
 }

@@ -23,7 +23,7 @@ function resolveNextTabSection(key: string, current: SettingsSection): SettingsS
 
 /**
  * Página de Configurações do Sistema (`/configuracoes`).
- * Alinhada com a estrutura de abas da US-50.2 (`Dados da Empresa` padrão e `Segurança da Conta` com US-49.2).
+ * Integra Dados da Empresa (US-50.2) e Segurança da Conta / Alterar Senha (US-49.2).
  */
 export function SettingsPage() {
   const [activeSection, setActiveSection] = useState<SettingsSection>('company');
@@ -132,6 +132,7 @@ export function SettingsPage() {
           id="settings-panel-company"
           role="tabpanel"
           aria-labelledby="settings-tab-company"
+          data-testid="settings-company-section"
         >
           {isLoading && (
             <div
