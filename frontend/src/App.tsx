@@ -1,7 +1,11 @@
+import axios from 'axios';
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { DashboardLayout } from './components/layout/DashboardLayout';
+import { AuthProvider } from './features/auth/context/AuthContext';
+import { ProtectedRoute } from './features/auth/components/ProtectedRoute';
+import { LoginPage } from './pages/LoginPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { BudgetsPage } from './pages/BudgetsPage';
 import { BudgetNewPage } from './pages/BudgetNewPage';
@@ -22,6 +26,15 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: false,
+      retry: (failureCount, error) => {
+        if (
+          axios.isAxiosError(error) &&
+          (error.response?.status === 401 || error.response?.status === 403)
+        ) {
+          return false;
+        }
+        return failureCount < 3;
+      },
     },
   },
 });
@@ -58,91 +71,95 @@ function CatalogRedirect() {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<DashboardLayout />}>
-        <Route index element={<CatalogPage />} />
-        <Route path="catalogo" element={<CatalogPage />} />
+      <Route path="/login" element={<LoginPage />} />
 
-        <Route path="orcamentos" element={<BudgetsPage />} />
-        <Route path="orcamentos/venda-avulsa" element={<SeparateSalePage />} />
-        {/* Módulo de Venda Avulsa de Partes (US-46) */}
-        <Route path="venda-avulsa" element={<Navigate to="/vendas/avulsa" replace />} />
-        <Route path="vendas/avulsa" element={<PartSaleListPage />} />
-        <Route path="vendas/avulsa/nova" element={<PartSaleFormPage />} />
-        <Route path="vendas/avulsa/:id" element={<PartSaleFormPage />} />
-        <Route path="vendas/partes/nova" element={<Navigate to="/vendas/avulsa/nova" replace />} />
-        <Route path="orcamentos/novo" element={<BudgetNewPage />} />
-        <Route path="orcamentos/:id" element={<BudgetDetailPage />} />
-        <Route path="orcamentos/:id/editar" element={<BudgetEditor />} />
-        <Route path="ordens-servico" element={<OrderListPage />} />
-        <Route path="ordens-servico/:id" element={<OrderDetailPage />} />
-        {/* Aliases legados → redirecionam para a URL canônica /ordens-servico preservando parâmetros */}
-        <Route path="pedidos" element={<OrderListRedirect />} />
-        <Route path="pedidos/:id" element={<OrderDetailRedirect />} />
-        <Route path="work-orders" element={<OrderListRedirect />} />
-        <Route path="work-orders/:id" element={<OrderDetailRedirect />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<DashboardLayout />}>
+          <Route index element={<CatalogPage />} />
+          <Route path="catalogo" element={<CatalogPage />} />
 
-        {/* Rotas oficiais da Gestão Fabril / Painel Kanban (US-18) */}
-        <Route path="producao" element={<ProductionKanbanPage />} />
-        <Route path="producao/kanban" element={<ProductionKanbanPage />} />
+          <Route path="orcamentos" element={<BudgetsPage />} />
+          <Route path="orcamentos/venda-avulsa" element={<SeparateSalePage />} />
+          {/* Módulo de Venda Avulsa de Partes (US-46) */}
+          <Route path="venda-avulsa" element={<Navigate to="/vendas/avulsa" replace />} />
+          <Route path="vendas/avulsa" element={<PartSaleListPage />} />
+          <Route path="vendas/avulsa/nova" element={<PartSaleFormPage />} />
+          <Route path="vendas/avulsa/:id" element={<PartSaleFormPage />} />
+          <Route path="vendas/partes/nova" element={<Navigate to="/vendas/avulsa/nova" replace />} />
+          <Route path="orcamentos/novo" element={<BudgetNewPage />} />
+          <Route path="orcamentos/:id" element={<BudgetDetailPage />} />
+          <Route path="orcamentos/:id/editar" element={<BudgetEditor />} />
+          <Route path="ordens-servico" element={<OrderListPage />} />
+          <Route path="ordens-servico/:id" element={<OrderDetailPage />} />
+          {/* Aliases legados → redirecionam para a URL canônica /ordens-servico preservando parâmetros */}
+          <Route path="pedidos" element={<OrderListRedirect />} />
+          <Route path="pedidos/:id" element={<OrderDetailRedirect />} />
+          <Route path="work-orders" element={<OrderListRedirect />} />
+          <Route path="work-orders/:id" element={<OrderDetailRedirect />} />
 
-        <Route
-          path="dashboard"
-          element={
-            <PlaceholderPage
-              title="Dashboard Gerencial"
-              icon="dashboard"
-              description="Painel com visão geral dos orçamentos gerados, taxas de conversão e indicadores de desempenho."
-            />
-          }
-        />
-        <Route
-          path="kanban"
-          element={
-            <PlaceholderPage
-              title="Kanban de Orçamentos"
-              icon="view_kanban"
-              description="Fluxo visual para acompanhamento de propostas em elaboração, enviadas, aprovadas e em fabricação."
-            />
-          }
-        />
-        <Route path="estoque" element={<CatalogRedirect />} />
+          {/* Rotas oficiais da Gestão Fabril / Painel Kanban (US-18) */}
+          <Route path="producao" element={<ProductionKanbanPage />} />
+          <Route path="producao/kanban" element={<ProductionKanbanPage />} />
 
-        <Route path="produtos" element={<ProductsPage />} />
-        <Route path="produtos/novo" element={<ProductBuilderPage />} />
-        <Route path="produtos/:id/editar" element={<ProductBuilderPage />} />
+          <Route
+            path="dashboard"
+            element={
+              <PlaceholderPage
+                title="Dashboard Gerencial"
+                icon="dashboard"
+                description="Painel com visão geral dos orçamentos gerados, taxas de conversão e indicadores de desempenho."
+              />
+            }
+          />
+          <Route
+            path="kanban"
+            element={
+              <PlaceholderPage
+                title="Kanban de Orçamentos"
+                icon="view_kanban"
+                description="Fluxo visual para acompanhamento de propostas em elaboração, enviadas, aprovadas e em fabricação."
+              />
+            }
+          />
+          <Route path="estoque" element={<CatalogRedirect />} />
 
-        <Route path="clientes" element={<CustomerHubPage />} />
-        <Route
-          path="financeiro"
-          element={
-            <PlaceholderPage
-              title="Módulo Financeiro"
-              icon="payments"
-              description="Controle de contas a receber, faturamento de projetos, custos de insumos e margens de lucro."
-            />
-          }
-        />
-        <Route
-          path="configuracoes"
-          element={
-            <PlaceholderPage
-              title="Configurações do Sistema"
-              icon="settings"
-              description="Parâmetros gerais do AlumiGest, dados da empresa, permissões de usuários e preferências."
-            />
-          }
-        />
+          <Route path="produtos" element={<ProductsPage />} />
+          <Route path="produtos/novo" element={<ProductBuilderPage />} />
+          <Route path="produtos/:id/editar" element={<ProductBuilderPage />} />
 
-        <Route
-          path="*"
-          element={
-            <PlaceholderPage
-              title="Página em Desenvolvimento"
-              icon="construction"
-              description="Esta funcionalidade está programada para implementação nas próximas etapas do AlumiGest."
-            />
-          }
-        />
+          <Route path="clientes" element={<CustomerHubPage />} />
+          <Route
+            path="financeiro"
+            element={
+              <PlaceholderPage
+                title="Módulo Financeiro"
+                icon="payments"
+                description="Controle de contas a receber, faturamento de projetos, custos de insumos e margens de lucro."
+              />
+            }
+          />
+          <Route
+            path="configuracoes"
+            element={
+              <PlaceholderPage
+                title="Configurações do Sistema"
+                icon="settings"
+                description="Parâmetros gerais do AlumiGest, dados da empresa, permissões de usuários e preferências."
+              />
+            }
+          />
+
+          <Route
+            path="*"
+            element={
+              <PlaceholderPage
+                title="Página em Desenvolvimento"
+                icon="construction"
+                description="Esta funcionalidade está programada para implementação nas próximas etapas do AlumiGest."
+              />
+            }
+          />
+        </Route>
       </Route>
     </Routes>
   );
@@ -157,7 +174,9 @@ function App() {
         containerStyle={{ zIndex: 999999 }}
       />
       <BrowserRouter>
-        <AppRoutes />
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   );

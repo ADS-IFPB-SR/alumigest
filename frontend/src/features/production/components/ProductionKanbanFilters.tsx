@@ -49,7 +49,7 @@ export const ProductionKanbanFilters: React.FC<ProductionKanbanFiltersProps> = (
     return (
         <div
             data-testid="production-kanban-filters"
-            className={`flex flex-col lg:flex-row gap-3 pt-2 ${className}`}
+            className={`flex flex-col lg:flex-row gap-3 ${className}`}
         >
             {/* 1. Campo de Busca Ampla (Código OS, Cliente, Orçamento ou Esquadria) */}
             <div className="relative flex-1">

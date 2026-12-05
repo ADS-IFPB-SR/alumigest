@@ -48,6 +48,12 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
   });
 
   it('TC-46-HP02: Cotação de perfil de alumínio por metro linear', () => {
+    cy.intercept('POST', '**/api/v1/part-sales/calculate-item', (req) => {
+      if (req.body?.quantity === 4 && req.body?.heightMm === 2500) {
+        req.alias = 'calcFinalAluminum';
+      }
+    }).as('calcItem');
+
     cy.visit('/vendas/avulsa/nova');
     cy.get('[data-testid="select-part-category"]').select('Perfil de Alumínio (Metro)');
     cy.get('[data-testid="input-part-description"]').click();
@@ -57,13 +63,22 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
     cy.get('[data-testid="input-aluminum-quantity"]').clear().type('4').blur();
     cy.get('[data-testid="input-aluminum-length"]').clear().type('2500').blur();
 
-    cy.wait(500);
+    cy.wait('@calcFinalAluminum').its('response.statusCode').should('eq', 200);
+    cy.get('[data-testid="panel-calculated-meters"]')
+      .should('be.visible')
+      .and('contain.text', '10.0000 m');
 
     cy.get('[data-testid="btn-add-part-item"]').click();
     cy.get('[data-testid="summary-total-measure"]').invoke('text').should('match', /10[,.]00/);
   });
 
   it('TC-46-HP03: Venda de vidro sob medida faturado pela área real (> 0,25 m²)', () => {
+    cy.intercept('POST', '**/api/v1/part-sales/calculate-item', (req) => {
+      if (req.body?.category === 'GLASS' && req.body?.widthMm === 1000 && req.body?.heightMm === 1000) {
+        req.alias = 'calcGlass1x1';
+      }
+    }).as('calcItem');
+
     cy.visit('/vendas/avulsa/nova');
     cy.get('[data-testid="select-part-category"]').select('Vidro (Cálculo m²)');
     cy.get('[data-testid="input-part-description"]').click();
@@ -71,6 +86,10 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
 
     cy.get('[data-testid="input-glass-width"]').clear().type('1000');
     cy.get('[data-testid="input-glass-height"]').clear().type('1000');
+
+    cy.wait('@calcGlass1x1').its('response.statusCode').should('eq', 200);
+    cy.get('[data-testid="panel-calculated-glass-area"]').contains(/1[,.]00/);
+
     cy.get('[data-testid="btn-add-part-item"]').click();
 
     cy.get('[data-testid="summary-total-measure"]').invoke('text').should('match', /1[,.]00/);
@@ -78,6 +97,12 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
   });
 
   it('TC-46-HP04: Venda de película solar por m² com perda de bobina', () => {
+    cy.intercept('POST', '**/api/v1/part-sales/calculate-item', (req) => {
+      if (req.body?.category === 'FILM' && req.body?.widthMm === 1000 && req.body?.heightMm === 1000) {
+        req.alias = 'calcFilm1x1';
+      }
+    }).as('calcItem');
+
     cy.visit('/vendas/avulsa/nova');
     cy.get('[data-testid="select-part-category"]').select('Película (Cálculo m²)');
     cy.get('[data-testid="input-part-description"]').click();
@@ -85,6 +110,10 @@ describe('US-46: Suíte de Testes E2E (Critérios de Aceitação) - Venda Avulsa
 
     cy.get('input[name="width"], [data-testid="input-film-width"]').last().clear().type('1000');
     cy.get('input[name="height"], [data-testid="input-film-height"]').last().clear().type('1000');
+
+    cy.wait('@calcFilm1x1').its('response.statusCode').should('eq', 200);
+    cy.get('[data-testid="panel-calculated-film-area"]').should('be.visible');
+
     cy.get('[data-testid="btn-add-part-item"]').click();
 
     cy.get('[data-testid="summary-total-measure"]').should('be.visible');
