@@ -143,6 +143,46 @@ class JwtServiceTest {
       assertThat(service.isTokenValid(token)).isTrue();
       assertThat(service.extractExpiration(token)).isAfter(Instant.now());
     }
+
+    @Test
+    @DisplayName("Deve emitir claim iat_ms com precisão de milissegundos e extraí-la exatamente")
+    void shouldEmitAndExtractMillisecondPrecisionIssuedAt() {
+      Instant exactMs = T0.plusMillis(456);
+      JwtService service = serviceAt(exactMs);
+
+      String token = service.generateToken(user);
+
+      assertThat(service.extractIssuedAt(token)).isEqualTo(exactMs);
+    }
+
+    @Test
+    @DisplayName("Deve fazer fallback para a claim padrão iat quando iat_ms estiver ausente")
+    void shouldFallbackToStandardIatWhenIatMsIsAbsent() {
+      SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+      String legacyToken = Jwts.builder()
+          .subject("admin@alumigest.com")
+          .claim(Claims.ISSUED_AT, T0.getEpochSecond())
+          .claim(Claims.EXPIRATION, T0.plusSeconds(3600).getEpochSecond())
+          .signWith(key, Jwts.SIG.HS256)
+          .compact();
+
+      assertThat(serviceAt(T0).extractIssuedAt(legacyToken)).isEqualTo(T0);
+    }
+
+    @Test
+    @DisplayName("Deve lançar InvalidTokenException ao extrair emissão de token sem iat e iat_ms")
+    void shouldRejectTokenWithoutIssuedAtClaims() {
+      SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+      String tokenWithoutIat = Jwts.builder()
+          .subject("admin@alumigest.com")
+          .claim(Claims.EXPIRATION, T0.plusSeconds(3600).getEpochSecond())
+          .signWith(key, Jwts.SIG.HS256)
+          .compact();
+
+      JwtService service = serviceAt(T0);
+      assertThatThrownBy(() -> service.extractIssuedAt(tokenWithoutIat))
+          .isInstanceOf(InvalidTokenException.class);
+    }
   }
 
   @Nested

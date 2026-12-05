@@ -283,6 +283,26 @@ export function AuthProvider({
     resetSession();
   }, [resetSession]);
 
+  const updateSessionToken = useCallback((nextToken: string) => {
+    const trimmedToken = nextToken.trim();
+    if (!trimmedToken) {
+      return;
+    }
+    setSession((prev) => {
+      const activeUser = prev.user ?? getStoredUser();
+      if (activeUser) {
+        saveAuthSession(trimmedToken, activeUser);
+      }
+      return {
+        ...prev,
+        token: trimmedToken,
+        user: activeUser,
+        isLoading: false,
+        isVerified: Boolean(activeUser),
+      };
+    });
+  }, []);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user: session.user,
@@ -291,8 +311,9 @@ export function AuthProvider({
       isLoading: session.isLoading,
       login,
       logout,
+      updateSessionToken,
     }),
-    [session, login, logout]
+    [session, login, logout, updateSessionToken]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

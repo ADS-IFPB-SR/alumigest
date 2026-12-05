@@ -2,26 +2,32 @@ package br.edu.ifpb.alumigest.auth.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import br.edu.ifpb.alumigest.auth.config.JwtProperties;
 import br.edu.ifpb.alumigest.auth.domain.User;
+import br.edu.ifpb.alumigest.auth.dto.ChangePasswordRequestDTO;
 import br.edu.ifpb.alumigest.auth.dto.LoginRequest;
 import br.edu.ifpb.alumigest.auth.exception.InvalidCredentialsException;
 import br.edu.ifpb.alumigest.auth.repository.UserRepository;
 import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.auth.service.JwtService;
+import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -43,6 +49,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -52,6 +59,7 @@ class AuthSecurityIntegrationTest {
 
   private static final String LOGIN_URL = "/api/v1/auth/login";
   private static final String ME_URL = "/api/v1/auth/me";
+  private static final String PASSWORD_URL = "/api/v1/auth/password";
   private static final String TEST_EMAIL = "operador.teste@alumigest.com";
   private static final String TEST_PASSWORD = "AlumiGest@Test2026";
   private static final String INACTIVE_EMAIL = "inativo.teste@alumigest.com";
@@ -320,6 +328,280 @@ class AuthSecurityIntegrationTest {
     void shouldPermitErrorEndpointAnonymously() throws Exception {
       mockMvc.perform(get("/error"))
           .andExpect(status().is(not(401)));
+    }
+  }
+
+  @Nested
+  @DisplayName("PUT /api/v1/auth/password [US-49.1]")
+  class ChangePasswordEndpointTests {
+
+    private static final String NEW_PASSWORD = "NovaSenha@Test2026";
+
+    @Test
+    @DisplayName(
+        "[Partição de Equivalência] Deve alterar a senha (200), revogar JWT antigo (401),"
+            + " retornar novo JWT válido (200), invalidar senha antiga (401) e autenticar com a"
+            + " nova (200)")
+    void shouldChangePasswordAndSwapValidCredentials() throws Exception {
+      String oldToken = performLoginAndExtractToken();
+      String previousHash = activeUser.getPasswordHash();
+      OffsetDateTime beforeChangeUpdatedAt = activeUser.getUpdatedAt();
+
+      ChangePasswordRequestDTO payload = new ChangePasswordRequestDTO(
+          TEST_PASSWORD, NEW_PASSWORD, NEW_PASSWORD);
+
+      MvcResult result = mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + oldToken)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(payload)))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.message").value("Senha alterada com sucesso."))
+          .andExpect(jsonPath("$.updatedAt").isNotEmpty())
+          .andExpect(jsonPath("$.token").isNotEmpty())
+          .andExpect(jsonPath("$.tokenType").value("Bearer"))
+          .andExpect(jsonPath("$.expiresIn").value(jwtProperties.getExpiration().toSeconds()))
+          .andReturn();
+
+      assertThat(result.getRequest().getSession(false)).isNull();
+      JsonNode changeBody = objectMapper.readTree(result.getResponse().getContentAsString());
+      String rotatedToken = changeBody.get("token").asText();
+
+      User updated = userRepository.findByEmailAndIsActiveTrue(TEST_EMAIL)
+          .orElseThrow();
+      assertThat(updated.getPasswordHash()).isNotEqualTo(previousHash);
+      assertThat(passwordEncoder.matches(NEW_PASSWORD, updated.getPasswordHash())).isTrue();
+      assertThat(updated.getUpdatedAt()).isNotNull().isAfter(beforeChangeUpdatedAt);
+
+      // Revogação imediata: JWT emitido antes da troca de senha deve retornar 401
+      mockMvc.perform(get(ME_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + oldToken))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401))
+          .andExpect(jsonPath("$.message").value("Token JWT inválido ou expirado."));
+
+      // Sessão atual continua ativa utilizando o novo JWT retornado
+      mockMvc.perform(get(ME_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + rotatedToken))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.email").value(TEST_EMAIL));
+
+      // CA-2: senha antiga deixa de autenticar
+      mockMvc.perform(post(LOGIN_URL)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new LoginRequest(TEST_EMAIL, TEST_PASSWORD))))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401));
+
+      // CA-2: nova senha passa a autenticar normalmente
+      MvcResult newLoginResult = mockMvc.perform(post(LOGIN_URL)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new LoginRequest(TEST_EMAIL, NEW_PASSWORD))))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.token").isNotEmpty())
+          .andReturn();
+
+      String reloginToken = objectMapper
+          .readTree(newLoginResult.getResponse().getContentAsString())
+          .get("token")
+          .asText();
+      mockMvc.perform(get(ME_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + reloginToken))
+          .andExpect(status().isOk());
+    }
+
+    @Test
+    @DisplayName(
+        "[Análise de Valor Limite] Deve aceitar nova senha nos limites exatos de 8 e 72"
+            + " caracteres e rotacionar o token entre alterações sucessivas")
+    void shouldAcceptNewPasswordAtExactBoundaries8And72() throws Exception {
+      String firstToken = performLoginAndExtractToken();
+      String minValidPassword = "A".repeat(8);
+      String maxValidPassword = "B".repeat(72);
+
+      MvcResult firstChange = mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + firstToken)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new ChangePasswordRequestDTO(
+                      TEST_PASSWORD, minValidPassword, minValidPassword))))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.token").isNotEmpty())
+          .andReturn();
+
+      String rotatedToken = objectMapper
+          .readTree(firstChange.getResponse().getContentAsString())
+          .get("token")
+          .asText();
+
+      // Token antigo não pode ser reutilizado na segunda alteração
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + firstToken)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new ChangePasswordRequestDTO(
+                      minValidPassword, maxValidPassword, maxValidPassword))))
+          .andExpect(status().isUnauthorized());
+
+      // Novo token permite a segunda alteração normalmente
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + rotatedToken)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new ChangePasswordRequestDTO(
+                      minValidPassword, maxValidPassword, maxValidPassword))))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.token").isNotEmpty());
+    }
+
+    @Test
+    @DisplayName(
+        "[Tabela de Decisão] Deve rejeitar senha atual incorreta (400/422) e preservar a"
+            + " senha vigente (CA-1)")
+    void shouldRejectIncorrectCurrentPasswordAndKeepOldPasswordWorking() throws Exception {
+      String token = performLoginAndExtractToken();
+      ChangePasswordRequestDTO payload = new ChangePasswordRequestDTO(
+          "SenhaAtualIncorreta@99", NEW_PASSWORD, NEW_PASSWORD);
+
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(payload)))
+          .andExpect(status().is(anyOf(is(400), is(422))))
+          .andExpect(jsonPath("$.message").value("A senha atual informada está incorreta."))
+          .andExpect(jsonPath("$.path").value(PASSWORD_URL));
+
+      // CA-1: senha atual continua autenticando normalmente
+      mockMvc.perform(post(LOGIN_URL)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(
+                  new LoginRequest(TEST_EMAIL, TEST_PASSWORD))))
+          .andExpect(status().isOk());
+    }
+
+    @Test
+    @DisplayName(
+        "[Tabela de Decisão] Deve rejeitar nova senha igual à senha atual vigente"
+            + " (400/422)")
+    void shouldRejectWhenNewPasswordEqualsCurrentPassword() throws Exception {
+      String token = performLoginAndExtractToken();
+      ChangePasswordRequestDTO payload = new ChangePasswordRequestDTO(
+          TEST_PASSWORD, TEST_PASSWORD, TEST_PASSWORD);
+
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(payload)))
+          .andExpect(status().is(anyOf(is(400), is(422))))
+          .andExpect(jsonPath("$.message")
+              .value("A nova senha deve ser diferente da senha atual."))
+          .andExpect(jsonPath("$.path").value(PASSWORD_URL));
+    }
+
+    private static Stream<Arguments> invalidPasswordPayloads() {
+      String multiByte80 = "á".repeat(40);
+      return Stream.of(
+          Arguments.of(
+              "AVL: nova senha com 7 caracteres (abaixo do mínimo 8)",
+              new ChangePasswordRequestDTO(TEST_PASSWORD, "1234567", "1234567")),
+          Arguments.of(
+              "AVL: nova senha com 73 caracteres (acima do limite BCrypt 72)",
+              new ChangePasswordRequestDTO(TEST_PASSWORD, "A".repeat(73), "A".repeat(73))),
+          Arguments.of(
+              "AVL UTF-8: nova senha com 40 acentos (80 bytes UTF-8)",
+              new ChangePasswordRequestDTO(TEST_PASSWORD, multiByte80, multiByte80)),
+          Arguments.of(
+              "AVL: senha atual com 73 caracteres",
+              new ChangePasswordRequestDTO("C".repeat(73), NEW_PASSWORD, NEW_PASSWORD)),
+          Arguments.of(
+              "AVL UTF-8: senha atual com 40 acentos (80 bytes UTF-8)",
+              new ChangePasswordRequestDTO(multiByte80, NEW_PASSWORD, NEW_PASSWORD)),
+          Arguments.of(
+              "PCE: campos obrigatórios em branco",
+              new ChangePasswordRequestDTO("", "   ", "")),
+          Arguments.of(
+              "Tabela de Decisão: confirmação divergente da nova senha",
+              new ChangePasswordRequestDTO(TEST_PASSWORD, NEW_PASSWORD, "OutraSenha@2026")));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("invalidPasswordPayloads")
+    @DisplayName(
+        "[AVL / PCE] Deve retornar 400 Bad Request para payloads com senha fraca,"
+            + " excedente em bytes UTF-8, em branco ou confirmação divergente")
+    void shouldReturn400ForInvalidChangePasswordPayload(
+        String scenario, ChangePasswordRequestDTO payload) throws Exception {
+      String token = performLoginAndExtractToken();
+
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(objectMapper.writeValueAsString(payload)))
+          .andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.status").value(400))
+          .andExpect(jsonPath("$.validationErrors").isArray());
+    }
+
+    @Test
+    @DisplayName(
+        "[Defesa em Profundidade] Chamada direta a AuthService.changePassword com senha"
+            + " multi-byte > 72 bytes deve lançar BusinessException (422) sem"
+            + " IllegalArgumentException")
+    void shouldRejectDirectServiceChangePasswordWithMultiBytePasswordOver72Bytes() {
+      String multiByte80 = "á".repeat(40);
+      ChangePasswordRequestDTO oversizedNew =
+          new ChangePasswordRequestDTO(TEST_PASSWORD, multiByte80, multiByte80);
+      ChangePasswordRequestDTO oversizedCurrent =
+          new ChangePasswordRequestDTO(multiByte80, NEW_PASSWORD, NEW_PASSWORD);
+
+      assertThatThrownBy(() -> authService.changePassword(TEST_EMAIL, oversizedNew))
+          .isInstanceOf(BusinessException.class)
+          .hasMessageContaining("72 bytes");
+      assertThatThrownBy(() -> authService.changePassword(TEST_EMAIL, oversizedCurrent))
+          .isInstanceOf(BusinessException.class)
+          .hasMessageContaining("72 bytes");
+    }
+
+    @Test
+    @DisplayName(
+        "[Tabela de Decisão] Deve retornar 401 Unauthorized para acesso anônimo, token"
+            + " malformado ou token expirado")
+    void shouldReturn401ForAnonymousOrInvalidToken() throws Exception {
+      String payloadJson = objectMapper.writeValueAsString(
+          new ChangePasswordRequestDTO(TEST_PASSWORD, NEW_PASSWORD, NEW_PASSWORD));
+
+      // Anônimo (sem header Authorization)
+      mockMvc.perform(put(PASSWORD_URL)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(payloadJson))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401))
+          .andExpect(jsonPath("$.error").value("Unauthorized"))
+          .andExpect(jsonPath("$.path").value(PASSWORD_URL));
+
+      // Token malformado
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer token.malformado.invalido")
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(payloadJson))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401));
+
+      // Token expirado
+      JwtProperties pastProps = new JwtProperties();
+      pastProps.setSecret(jwtProperties.getSecret());
+      pastProps.setExpiration(Duration.ofSeconds(1));
+      JwtService pastService = new JwtService(
+          pastProps, Clock.fixed(Instant.now().minus(Duration.ofHours(2)), ZoneOffset.UTC));
+      String expiredToken = pastService.generateToken(activeUser);
+
+      mockMvc.perform(put(PASSWORD_URL)
+              .header(HttpHeaders.AUTHORIZATION, "Bearer " + expiredToken)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(payloadJson))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401));
     }
   }
 }

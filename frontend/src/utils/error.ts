@@ -1,9 +1,15 @@
 import { AxiosError } from 'axios';
 
+export interface ApiValidationError {
+  field: string;
+  message: string;
+}
+
 export interface ApiErrorResponse {
   message?: string;
   error?: string;
   errors?: Record<string, string>;
+  validationErrors?: ReadonlyArray<ApiValidationError>;
   status?: number;
 }
 
@@ -14,6 +20,10 @@ function getStatusFallbackMessage(status?: number): string | undefined {
 }
 
 function extractErrorMessageFromData(data: ApiErrorResponse): string | undefined {
+  const firstValidationMessage = data.validationErrors?.[0]?.message;
+  if (firstValidationMessage) {
+    return firstValidationMessage;
+  }
   if (data.errors && Object.keys(data.errors).length > 0) {
     const firstField = Object.keys(data.errors)[0];
     return data.errors[firstField];

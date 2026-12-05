@@ -8,6 +8,7 @@ export interface AuthContextValue {
   readonly isLoading: boolean;
   readonly login: (credentials: LoginRequest) => Promise<LoginResponse>;
   readonly logout: () => void;
+  readonly updateSessionToken: (token: string) => void;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
