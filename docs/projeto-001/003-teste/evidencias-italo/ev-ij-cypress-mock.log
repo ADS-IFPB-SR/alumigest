@@ -1,0 +1,305 @@
+Vite ready on http://localhost:5173 (PID=2004)
+
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.1                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.15.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          6 found (us13_criterios_aceitacao_mock.cy.ts, us13_fluxo_visual_demonstracao.c │
+  │                 y.ts, us14_2_imutabilidade_esquadrias_pedido.cy.ts, us14_3_blindagem_reajuste_ │
+  │                 catalogo.cy.ts, us17_5_etiquetas_identificacao_termica.cy.ts, us18_painel_kanb │
+  │                 an_producao.cy.ts)                                                             │
+  │ Searched:       C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\ │
+  │                 scratch\alumigest\frontend\cypress\e2e\orders\us13_criterios_aceitacao_mock.cy │
+  │                 .ts, C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea0 │
+  │                 6fef\scratch\alumigest\frontend\cypress\e2e\orders\us13_fluxo_visual_demonstra │
+  │                 cao.cy.ts, C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-29 │
+  │                 3f7ea06fef\scratch\alumigest\frontend\cypress\e2e\orders\us14_2_imutabilidade_ │
+  │                 esquadrias_pedido.cy.ts, C:\Users\italo\.gemini\antigravity\brain\736b047a-319 │
+  │                 a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\e2e\orders\us14_3_ │
+  │                 blindagem_reajuste_catalogo.cy.ts, C:\Users\italo\.gemini\antigravity\brain\73 │
+  │                 6b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\e2e\orde │
+  │                 rs\us17_5_etiquetas_identificacao_termica.cy.ts, C:\Users\italo\.gemini\antigr │
+  │                 avity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cy │
+  │                 press\e2e\orders\us18_painel_kanban_producao.cy.ts                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us13_criterios_aceitacao_mock.cy.ts                                             (1 of 6)
+
+
+  US-13: Aprovar Orçamento e Converter em Ordem de Serviço (Suíte de Critérios de Aceitação)
+    √ Cenário 1: Conversão Bem-Sucedida de Orçamento em Ordem de Serviço (11908ms)
+    √ Cenário 2: Sugestão Automática de Data de Entrega (+15 Dias Corridos) (2427ms)
+    √ Cenário 3: Bloqueio de Conversão Duplicada (Invariante 1-para-1) (4162ms)
+    √ Cenário 4: Bloqueio de Conversão para Orçamentos em Status Inválido (2762ms)
+    √ Cenário 5: Validação de Dados Obrigatórios na Aprovação (2220ms)
+
+
+  5 passing (24s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     23 seconds                                                                       │
+  │ Spec Ran:     us13_criterios_aceitacao_mock.cy.ts                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\videos\us13_criterios_aceitacao_mock.cy.ts.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us13_fluxo_visual_demonstracao.cy.ts                                            (2 of 6)
+
+
+  US-13: Demonstração Visual e Interativa dos 5 Critérios de Aceitação
+    √ Cenário 1: Conversão Bem-Sucedida de Orçamento em Ordem de Serviço (O.S.) (16103ms)
+    √ Cenário 2: Sugestão Automática de Previsão de Entrega (+15 Dias Corridos) (7023ms)
+    √ Cenário 3: Bloqueio de Conversão Duplicada (Invariante 1-para-1) (8048ms)
+    √ Cenário 4: Bloqueio de Conversão para Orçamentos em Status Inválido (8606ms)
+    √ Cenário 5: Validação de Dados Obrigatórios na Aprovação (Zod Schema) (7741ms)
+
+
+  5 passing (48s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     47 seconds                                                                       │
+  │ Spec Ran:     us13_fluxo_visual_demonstracao.cy.ts                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\videos\us13_fluxo_visual_demonstracao.cy.ts.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us14_2_imutabilidade_esquadrias_pedido.cy.ts                                    (3 of 6)
+
+
+  US-14.2 / #431: Testes E2E — Imutabilidade Cadastral e Estrutural das Esquadrias do Pedido
+    √ Cenário 1: Navegar para a tela de detalhes de pedido aprovado e validar ausência de ações mutáveis (3030ms)
+    √ Cenário 2: Validar que todos os campos de medidas, materiais e preços estão em modo somente leitura (Factory Dinâmica) (1857ms)
+    √ Cenário 3: Validar que a única ação de alteração contratual disponível é o Cancelamento (4111ms)
+    √ Cenário 4: Validar blindagem progressiva e bloqueio de cancelamento em status IN_PRODUCTION (1366ms)
+    √ Cenário 5.1: Validar preservação da imutabilidade no status terminal COMPLETED (1332ms)
+    √ Cenário 5.2: Validar preservação da imutabilidade no status terminal CANCELLED com justificativa auditável (1252ms)
+    √ Cenário 6: Validar resiliência e escalabilidade da tabela com múltiplos itens dinâmicos (com e sem options) (1489ms)
+
+
+  7 passing (15s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        7                                                                                │
+  │ Passing:      7                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     15 seconds                                                                       │
+  │ Spec Ran:     us14_2_imutabilidade_esquadrias_pedido.cy.ts                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\videos\us14_2_imutabilidade_esquadrias_pedido.cy.ts.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us14_3_blindagem_reajuste_catalogo.cy.ts                                        (4 of 6)
+
+
+  US-14.3 / #430: Testes E2E — Blindagem contra Reajuste Futuro de Preços no Catálogo
+    √ Cenário 1: Navegação para a ordem de serviço e validação do snapshot financeiro inicial (R$ 3.500,00) (3357ms)
+    √ Cenário 2: Reajuste futuro de +20% no catálogo e blindagem estrita dos valores unitários e totais do pedido (1863ms)
+    √ Cenário 3: Integridade do valor congelado na listagem geral de ordens de serviço (/ordens-servico) (1716ms)
+    √ Cenário 4: Blindagem e consistência no download do comprovante oficial em PDF (2198ms)
+    √ Cenário 5: Mutação de ciclo de vida e garantia de preservação do lock financeiro (1953ms)
+
+
+  5 passing (11s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  5                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     11 seconds                                                                       │
+  │ Spec Ran:     us14_3_blindagem_reajuste_catalogo.cy.ts                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\sc     (1280x720)
+     ratch\alumigest\frontend\cypress\screenshots\us14_3_blindagem_reajuste_catalogo.               
+     cy.ts\cenario1-snapshot-inicial-3500.png                                                       
+  -  C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\sc     (1280x720)
+     ratch\alumigest\frontend\cypress\screenshots\us14_3_blindagem_reajuste_catalogo.               
+     cy.ts\cenario2-blindagem-reajuste-catalogo.png                                                 
+  -  C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\sc     (1280x720)
+     ratch\alumigest\frontend\cypress\screenshots\us14_3_blindagem_reajuste_catalogo.               
+     cy.ts\cenario3-listagem-ordens-servico-3500.png                                                
+  -  C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\sc     (1280x720)
+     ratch\alumigest\frontend\cypress\screenshots\us14_3_blindagem_reajuste_catalogo.               
+     cy.ts\cenario4-download-comprovante-pdf.png                                                    
+  -  C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\sc     (1280x720)
+     ratch\alumigest\frontend\cypress\screenshots\us14_3_blindagem_reajuste_catalogo.               
+     cy.ts\cenario5-mutacao-producao-in-production.png                                              
+
+
+  (Video)
+
+  -  Video output: C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\videos\us14_3_blindagem_reajuste_catalogo.cy.ts.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us17_5_etiquetas_identificacao_termica.cy.ts                                    (5 of 6)
+
+
+  US-17.5: Homologação E2E — Emissão de Etiquetas Térmicas de Identificação (100x60mm)
+    √ Cenário 1: Geração de Etiquetas Térmicas (100x60mm) com Paginação por Exemplar Físico de Peça (2955ms)
+    √ Cenário 2: Tipografia Técnica Limpa de Alto Contraste (Sem Código de Barras) (1637ms)
+    √ Cenário 3: Visualização Prévia Contínua no Modal Frontend com Filtro por Item (2921ms)
+    √ Cenário 4: Download Direto de Arquivo PDF do Backend com Revogação de Blob URL (1757ms)
+    √ Cenário 5: Tratamento de Exceção para O.S. Inexistente (HTTP 404) ou sem Itens (HTTP 422) (2991ms)
+    √ Cenário Bônus: Bloqueio e Ocultação das Ações de Etiquetas para Pedidos Cancelados (1332ms)
+
+
+  6 passing (14s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     14 seconds                                                                       │
+  │ Spec Ran:     us17_5_etiquetas_identificacao_termica.cy.ts                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\videos\us17_5_etiquetas_identificacao_termica.cy.ts.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us18_painel_kanban_producao.cy.ts                                               (6 of 6)
+
+
+  US-18: Acompanhar Produção via Painel Kanban de Pedidos de Venda (Suíte E2E)
+    √ Cenário 1 [US-18.6]: Navegação via menu lateral e acesso à rota /producao (2668ms)
+    √ Cenário 2 [US-18.4 & US-18.5]: Renderização do Quadro Kanban, 3 Colunas e KPIs Executivos (1541ms)
+    √ Cenário 3 [US-18.3]: Exibição de Alertas de Prazo e Detalhes no Card (2075ms)
+    √ Cenário 4 [US-18.5]: Filtros em Tempo Real (Busca, Prazo e Reset) (3396ms)
+    √ Cenário 5 [US-18.1 & US-18.2]: Transição de Etapa via Drag-and-Drop com Otimismo e Chamada de API (1709ms)
+    √ Cenário 6 [US-18.2]: Resiliência e Rollback Otimista em Caso de Falha de Rede (1756ms)
+    √ Cenário 7 [US-18.5]: Ações da Página (Impressão PCP e Nova Ordem de Serviço) (1820ms)
+    √ Cenário 8 [Bug #498]: Drag-and-drop de pedido na mesma coluna é no-op e não dispara requisição nem erro (1680ms)
+
+
+  8 passing (18s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        8                                                                                │
+  │ Passing:      8                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     17 seconds                                                                       │
+  │ Spec Ran:     us18_painel_kanban_producao.cy.ts                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\frontend\cypress\videos\us18_painel_kanban_producao.cy.ts.mp4
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  us13_criterios_aceitacao_mock.cy.ts      00:23        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  us13_fluxo_visual_demonstracao.cy.t      00:47        5        5        -        -        - │
+  │    s                                                                                           │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  us14_2_imutabilidade_esquadrias_ped      00:15        7        7        -        -        - │
+  │    ido.cy.ts                                                                                   │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  us14_3_blindagem_reajuste_catalogo.      00:11        5        5        -        -        - │
+  │    cy.ts                                                                                       │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  us17_5_etiquetas_identificacao_term      00:14        6        6        -        -        - │
+  │    ica.cy.ts                                                                                   │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  us18_painel_kanban_producao.cy.ts        00:17        8        8        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    √  All specs passed!                        02:10       36       36        -        -        -  
+
+Cypress exit code: 0

@@ -1,0 +1,623 @@
+Running 59 FE files
+
+ RUN  v5.0.0 C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend
+
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > não deve renderizar nada quando isOpen for false 44ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > Cenário 1: deve gerar paginação exata considerando dedução de folhas (2 janelas x 2 folhas + 1 porta x 1 folha = 5 etiquetas) 210ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > Cenário 2: deve exibir layout técnico com medidas nominais, especificações e contêiner isolado de impressão 104ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > Cenário 3: deve permitir conferência e ajuste manual da quantidade de folhas por esquadria 132ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > Cenário 4: deve permitir alternar filtros rápidos por item e acionar botões de impressão e download 167ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > [BUG #487]: deve repassar o itemId correspondente ao clicar em Imprimir com filtro de item ativo 129ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [US-17] Visualização Prévia, Conferência e Impressão Térmica (#492, #493) > deve desabilitar o botão "Imprimir" quando isDownloadingPdf for true 73ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [BUG #486] Paridade com o resolvedor do backend > não gera etiqueta nem botão de filtro para item com quantidade zero 48ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [BUG #486] Paridade com o resolvedor do backend > ordena as etiquetas e os filtros pelo campo ordem do item 59ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [BUG #486] Paridade com o resolvedor do backend > exibe o ambiente do templateConfig na linha LOCAL / OBS 50ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [BUG #510] Numeração única de itens com ordem duplicada > exibe filtros rápidos com rótulos incrementais e únicos por item 62ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 1. [Particionamento de Equivalência] > EP-01: deve carregar e agrupar pedidos com status fabris válidos nas 3 colunas canônicas 119ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 1. [Particionamento de Equivalência] > EP-02: deve descartar do agrupamento fabril ordens com status fora do ciclo produtivo (CREATED, CANCELLED) 74ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — [BUG #510] Numeração única de itens com ordem duplicada > exibe o badge do segundo item como Item 02 nas etiquetas 74ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — Modo Venda Avulsa (PartSale) [US-46] > deve renderizar modal de etiquetas de venda avulsa com dimensões e especificações contextuais 66ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — Modo Venda Avulsa (PartSale) [US-46] > deve exibir botão de impressão com rótulo dinâmico "Imprimir (N)" e "Imprimir Filtradas (N)" no modo partSale 71ms
+ ✓ src/__tests__/features/orders/ThermalLabelModal.test.tsx > ThermalLabelModal — Modo Venda Avulsa (PartSale) [US-46] > deve repassar o activeItemId correspondente em onDownloadPdf ao imprimir com filtro ativo 53ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve exibir indicador de carregamento quando isLoading for true 104ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve exibir mensagem de erro quando isError for true 36ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 1. [Particionamento de Equivalência] > EP-03: deve exibir toast de sucesso ao atualizar etapa com sucesso 133ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve renderizar a tabela com os pedidos retornados com dados formatados 156ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve exibir estado vazio quando não houver pedidos 23ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 1. [Particionamento de Equivalência] > EP-04: deve exibir toast de erro customizado quando a API rejeitar a mutação 127ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 1. [Particionamento de Equivalência] > EP-05: deve ignorar (no-op) e não disparar mutação nem toast ao tentar mover pedido para o mesmo status [Bug #498] 60ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 2. [Análise de Valor Limite] > BVA-01: deve utilizar a referência estável EMPTY_ORDERS quando data for undefined (estado inicial/loading) 7ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 2. [Análise de Valor Limite] > BVA-02: deve inicializar todas as 3 colunas do agrupador como arrays vazios quando a API retornar lista vazia ([]) 71ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 2. [Análise de Valor Limite] > BVA-03: deve operar corretamente no limite de exatamente 1 ordem no quadro fabril 78ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 2. [Análise de Valor Limite] > BVA-04: não deve alterar ordens existentes ao tentar mover um orderId inexistente no cache 78ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 3. [Tabela de Decisão] > DT-01: Estado Carregamento (Loading=true, Error=false) -> orders vazio e isLoading=true 8ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 3. [Tabela de Decisão] > DT-02: Estado Erro na Carga (Loading=false, Error=true) -> error preenchido e isError=true 67ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 3. [Tabela de Decisão] > DT-03: Estado Sucesso na Carga (Loading=false, Error=false) -> orders e groupedOrders preenchidos 64ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve renderizar a tela com cabeçalho, badge unificado, guia de operação, filtros e botão Novo Material 173ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve ativar o filtro de compra quando initialOnlyNeedsPurchase for true 48ms
+ ✓ src/__tests__/pages/ProductBuilderPage.test.tsx > ProductBuilderPage (Página Construtora de Esquadria / Produto) > Modo Criação (/produtos/novo) > deve renderizar a página em modo de criação com campos vazios e botão desabilitado 421ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve atualizar busca com debounce ao digitar no campo de pesquisa 566ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve aplicar filtros de status e de canal ao selecionar opções 77ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve propagar os checkboxes entre as abas e persistir Ocultar Alerta de Estoque em localStorage 90ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve renderizar as abas do catálogo e permitir alternar entre elas 38ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 3. [Tabela de Decisão] > DT-04: Falha na mutação com context.previousOrders definido -> restaura o cache anterior 157ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve atualizar o tamanho da página ao selecionar nova quantidade por página 45ms
+ ✓ src/__tests__/features/catalog/components/CatalogStockTabs.test.tsx > Abas do Catálogo com Saldos e Badges de Estoque (US-22.1) > [Partição de Equivalência] GlassTab deve exibir colunas Físico, Reservado, Disponível e badges em claro e escuro 276ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir modal de tipo e fechar ao clicar em Fechar 64ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 3. [Tabela de Decisão] > DT-05: Falha na mutação quando context ou previousOrders for indefinido -> lida sem quebras com fallback de mensagem 159ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 3. [Tabela de Decisão] > DT-06: Execução via updateStatusAsync -> resolve a Promise em sucesso ou rejeita em erro 59ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve renderizar janela de paginação deslizante e reticências quando totalPages for maior que 7 99ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir o modal de formulário de Perfil ao selecionar Perfil 126ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve exibir indicador de carregamento quando isLoading for true 148ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve exibir mensagem de erro quando isError for true 27ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve exibir estado vazio e botão de Nova Venda quando não houver dados 34ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve navegar para próxima página ao clicar no botão Próximo 118ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir o modal de formulário de Ferragem ao selecionar Ferragem 94ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir o modal de formulário de Película ao selecionar Película 63ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir o modal de edição diretamente pela ação da aba 27ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-01: deve realizar a transição canônica WAITING_PRODUCTION -> IN_PRODUCTION 152ms
+ ✓ src/__tests__/pages/ProductBuilderPage.test.tsx > ProductBuilderPage (Página Construtora de Esquadria / Produto) > Modo Criação (/produtos/novo) > deve preencher o formulário, selecionar modelo e disparar createProduct com payload correto 613ms
+ ✓ src/__tests__/pages/ProductBuilderPage.test.tsx > ProductBuilderPage (Página Construtora de Esquadria / Produto) > Modo Edição (/produtos/editar/:id) > deve carregar os dados existentes do produto e disparar updateProduct ao salvar 510ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve renderizar tabela de vendas com colunas, valores e badges corretos 125ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve exibir destaque (highlight) e aviso quando recentId estiver presente na URL 59ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir modal de detalhes e permitir fechar 35ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir modal de edição ao clicar em Editar dentro do modal de detalhes 59ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve ajustar a janela deslizante exibindo reticências no início e fim quando page > 4 (CA-4 da #412) 136ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > OrderListPage — [US-13.4] Listagem Paginada de Pedidos de Venda > deve renderizar reticências com chaves distintas sem aviso de chave duplicada no console (#443 / BUG-046) 143ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > getVisiblePages (função pura de paginação) > deve retornar todas as páginas sem reticências quando totalPages <= 7 2ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > getVisiblePages (função pura de paginação) > deve exibir reticências ao final quando estiver nas primeiras páginas (início) 1ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > getVisiblePages (função pura de paginação) > deve exibir reticências no início e no fim para páginas intermediárias (meio - page > 4) 0ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > getVisiblePages (função pura de paginação) > deve exibir reticências apenas no início quando estiver nas últimas páginas (fim) 1ms
+ ✓ src/__tests__/pages/OrderListPage.test.tsx > getVisiblePages (função pura de paginação) > deve retornar chaves distintas ellipsis-start e ellipsis-end para reticências nos dois lados (#443) 2ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-02: deve realizar a transição canônica IN_PRODUCTION -> COMPLETED 170ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve abrir modal de detalhes da venda ao clicar no código ou no botão Ver 167ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve repassar searchQuery e filterStatus para as abas 76ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve exibir alerta não bloqueante e acionar refetch quando a consulta de estoque falhar 37ms
+ ✓ src/__tests__/features/catalog/components/CatalogView.test.tsx > CatalogView Component [Joseph Nichollas + US-22.1] > deve abrir a KardexDrawer pelo catálogo preservando filtros ativos e fechar ao clicar em X ou Esc 175ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-03: deve permitir a transição reversa COMPLETED -> IN_PRODUCTION 153ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve abrir e fechar modal de PDF ao clicar no botão de documento 134ms
+ ✓ src/__tests__/features/catalog/components/CatalogStockTabs.test.tsx > Abas do Catálogo com Saldos e Badges de Estoque (US-22.1) > [Tabela de Decisão] ProfileTab deve filtrar apenas necessidade de compra e ordenar maior déficit primeiro 105ms
+ ✓ src/__tests__/features/catalog/components/CatalogStockTabs.test.tsx > Abas do Catálogo com Saldos e Badges de Estoque (US-22.1) > [Tabela de Decisão] HardwareTab deve ocultar coluna Alerta Estoque, badge mobile e legenda quando hideStockAlert=true 75ms
+ ✓ src/__tests__/features/catalog/components/CatalogStockTabs.test.tsx > Abas do Catálogo com Saldos e Badges de Estoque (US-22.1) > [Estado Vazio] FilmTab deve exibir estado vazio quando filtro de compras não encontrar itens 10ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve abrir e fechar modal de etiquetas térmicas Elgin L42 148ms
+ ✓ src/__tests__/features/catalog/components/CatalogStockTabs.test.tsx > Abas do Catálogo com Saldos e Badges de Estoque (US-22.1) > [Paginação e Grande Volume] GlassTab deve paginar 25 materiais (10/20/50), manter exportação e resetar página ao filtrar 638ms
+ ✓ src/__tests__/features/catalog/components/CatalogStockTabs.test.tsx > Abas do Catálogo com Saldos e Badges de Estoque (US-22.1) > [Ação Extrato Kardex] deve acionar onOpenKardex no botão desktop e mobile sem alterar paginação 30ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-04: Ciclo Completo de Mutação Otimista: cancelamento, atualização otimista síncrona, rollback em erro e invalidação final 210ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve abrir diálogo de confirmação de cancelamento e disparar mutação com sucesso 104ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve filtrar por status ao selecionar opção no dropdown 43ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-05: Ciclo de Mutação Otimista bem-sucedida com invalidação em onSettled 154ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-06: refetchKanban deve disparar refetch da query principal 62ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-07: isUpdating deve refletir o estado de pendência da mutação em andamento 192ms
+ ✓ src/__tests__/features/production/useProductionKanban.test.tsx > useProductionKanban Hook — [US-18.2 / #502] > 4. [Transição de Estados e Mutação Otimista] > ST-08: deve exibir toast específico e invalidar queries de estoque ao concluir O.S. (COMPLETED) 145ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve aplicar debounce de 500ms na busca textual 577ms
+stderr | src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve exibir toast de erro quando o download do PDF oficial falhar
+Erro ao baixar PDF da venda avulsa: Error: Erro 500
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/pages/PartSaleListPage.test.tsx:441:30
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:1628:35
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:26
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3319:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3314:10)
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3299:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3257:10)
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3876:64
+
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve baixar o PDF A4 oficial pelo modal da listagem e exibir feedback de sucesso 170ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve exibir toast de erro quando o download do PDF oficial falhar 205ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve chamar partSaleApi.downloadLabelsPdf ao clicar em Imprimir no modal de etiquetas térmicas 193ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve chamar partSaleApi.downloadLabelsPdf com itemId filtrado ao imprimir etiqueta individual 189ms
+ ✓ src/__tests__/pages/PartSaleListPage.test.tsx > PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de Partes > deve desabilitar o botão de emissão de etiquetas térmicas em vendas canceladas 47ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Sanitização de texto (sanitizeWhatsAppText) > deve remover emojis de 4 bytes suscetíveis a corrupção e substituí-los por marcadores universais 8ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Sanitização de texto (sanitizeWhatsAppText) > deve retornar string vazia caso receba valor falsy 1ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 1: Tabela de Decisão (Decision Table Testing) > R01: [DRAFT + Fone Presente + Checkbox Marcado + WhatsApp] -> aciona openWhatsAppChat, altera para SENT e fecha modal 157ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 1: Tabela de Decisão (Decision Table Testing) > R02: [DRAFT + Sem Fone + Checkbox Marcado + WhatsApp] -> aciona openWhatsAppChat geral, altera para SENT e fecha modal 44ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 1: Tabela de Decisão (Decision Table Testing) > R03: [DRAFT + Checkbox Desmarcado + WhatsApp] -> abre WhatsApp mas NÃO altera status 44ms
+ ✓ src/__tests__/features/catalog/TemplateSelector.test.tsx > TemplateSelector (Seletor de Modelos de Esquadria) > deve renderizar inicialmente todos os 10 modelos de esquadria e suas abas de filtro 400ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 1: Tabela de Decisão (Decision Table Testing) > R04: [Status SENT] -> Checkbox NÃO é exibido, exibe badge informativo e envio não dispara mutação duplicada 34ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 1: Tabela de Decisão (Decision Table Testing) > R05: [DRAFT + Checkbox Marcado + Ação Copiar] -> copia para clipboard, altera para SENT e mantém modal aberto 49ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 2: Particionamento de Equivalência e Análise de Valor Limite > CE-01 (Válido c/ máscara): deve repassar telefone para openWhatsAppChat 25ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 2: Particionamento de Equivalência e Análise de Valor Limite > CE-02 (Válido puro 11 dígitos): deve repassar telefone para openWhatsAppChat 20ms
+ ✓ src/__tests__/features/catalog/TemplateSelector.test.tsx > TemplateSelector (Seletor de Modelos de Esquadria) > deve filtrar os modelos exibidos ao clicar na aba de categoria 401ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 2: Particionamento de Equivalência e Análise de Valor Limite > CE-03 (Válido já com DDI 55): deve repassar telefone para openWhatsAppChat 19ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 2: Particionamento de Equivalência e Análise de Valor Limite > CE-04 (Inválido / Nulo / Curto): deve renderizar banner informativo para telefone ausente ou curto 21ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 2: Particionamento de Equivalência e Análise de Valor Limite > BVA-01 (Valor Limite 0 - Texto Vazio): deve desabilitar botões de ação se o texto for completamente apagado 31ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 2: Particionamento de Equivalência e Análise de Valor Limite > BVA-02 (Valor Limite 1 - Texto de 1 char): deve habilitar botões com pelo menos 1 caractere 42ms
+ ✓ src/__tests__/features/catalog/TemplateSelector.test.tsx > TemplateSelector (Seletor de Modelos de Esquadria) > deve chamar setTemplateType ao clicar no card de um modelo 153ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 3: Transição de Estados (State Transition Testing) > deve transicionar de [Inicial] -> [Modificado] -> [Restaurado] com botão Restaurar Original 48ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 3: Transição de Estados (State Transition Testing) > deve transicionar o estado do botão de cópia: Copiar Texto -> Copiado! -> Copiar Texto após timeout 86ms
+ ✓ src/__tests__/features/catalog/TemplateSelector.test.tsx > TemplateSelector (Seletor de Modelos de Esquadria) > deve indicar visualmente o modelo selecionado no card e no cabeçalho 202ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 4: Robustez e Contingência (Error Guessing / Fallback) > deve acionar fallback com select() no textarea e instrução de Ctrl+C quando clipboard.writeText rejeitar 66ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 4: Robustez e Contingência (Error Guessing / Fallback) > deve lidar graciosamente com ausência total de navigator.clipboard (browsers antigos ou contextos inseguros) 29ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 4: Robustez e Contingência (Error Guessing / Fallback) > deve exibir mensagem de erro amigável e permitir tentar novamente se a API falhar 17ms
+ ✓ src/__tests__/features/budgets/WhatsAppSummaryModal.test.tsx > WhatsAppSummaryModal - Suíte de Testes Formais > Técnica 4: Robustez e Contingência (Error Guessing / Fallback) > deve exibir spinner durante o carregamento inicial 6ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useGlasses deve consultar e retornar lista de vidros 111ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useCreateGlass deve exibir toast de erro em caso de falha
+Erro ao cadastrar vidro: { response: { data: { message: 'Nome já existente' } } }
+
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useUpdateGlass deve exibir toast de erro em caso de falha
+Erro ao atualizar vidro: Error: Update failed
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:164:63
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:1628:35
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:26
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3319:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3314:10)
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3299:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3257:10)
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3876:64
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useGlasses deve agregar todas as páginas quando totalPages > 1 (grande volume de estoque) 88ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useCreateGlass deve cadastrar com sucesso, exibir toast e invalidar cache 16ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useCreateGlass deve exibir toast de erro em caso de falha 9ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useUpdateGlass deve atualizar com sucesso 11ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Glasses > useUpdateGlass deve exibir toast de erro em caso de falha 15ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Profiles > useCreateProfile deve tratar erro
+Erro ao cadastrar perfil: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:207:65
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:1628:35
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:26
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3319:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3314:10)
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3299:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3257:10)
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3876:64
+
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Profiles > useUpdateProfile deve atualizar perfil com sucesso e tratar erro
+Erro ao atualizar perfil: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:235:65
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Profiles > useProfiles deve buscar lista de perfis 64ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Profiles > useCreateProfile deve cadastrar perfil 10ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Profiles > useCreateProfile deve tratar erro 8ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Hardwares > useCreateHardware deve cadastrar ferragem com sucesso e tratar erro
+Erro ao cadastrar ferragem: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:270:66
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Profiles > useUpdateProfile deve atualizar perfil com sucesso e tratar erro 8ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Hardwares > useUpdateHardware deve atualizar ferragem com sucesso e tratar erro
+Erro ao atualizar ferragem: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:292:66
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Films > useCreateFilm deve cadastrar película e tratar erro
+Erro ao cadastrar película: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:327:62
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Hardwares > useHardwares deve buscar ferragens 91ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Hardwares > useCreateHardware deve cadastrar ferragem com sucesso e tratar erro 10ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Films > useUpdateFilm deve atualizar película e tratar erro
+Erro ao atualizar película: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:349:62
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Hardwares > useUpdateHardware deve atualizar ferragem com sucesso e tratar erro 9ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Films > useFilms deve buscar películas 88ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Films > useCreateFilm deve cadastrar película e tratar erro 11ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Films > useUpdateFilm deve atualizar película e tratar erro 7ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useMaterialsSummary deve buscar resumo de materiais 77ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useMaterialFamilies deve buscar famílias com ou sem groupCode 77ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useCreateProduct deve cadastrar produto e tratar erro
+Erro ao cadastrar produto: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:411:65
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useUpdateProduct deve atualizar produto e tratar erro
+Erro ao atualizar produto: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:433:65
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useProducts e useProductById devem buscar produtos corretamente 186ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useCreateProduct deve cadastrar produto e tratar erro 19ms
+stderr | src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useInactivateProduct deve inativar produto e tratar erro
+Erro ao inativar produto: Error: Erro
+    at C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/src/__tests__/features/catalog/hooks/useCatalog.test.tsx:455:69
+    at file:///C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/alumigest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:20
+
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useUpdateProduct deve atualizar produto e tratar erro 37ms
+ ✓ src/__tests__/features/catalog/hooks/useCatalog.test.tsx > useCatalog Hooks [Joseph Nichollas] > Materials Summary, Families and Products > useInactivateProduct deve inativar produto e tratar erro 11ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto Order completo > deve renderizar dados básicos, código da OS, orçamento e cliente 161ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto Order completo > deve renderizar a lista discriminada de itens e somatório de peças 43ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto Order completo > deve exibir o total real de peças físicas e não a quantidade de linhas quando há item com múltiplas unidades (BUG #500) 60ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto Order completo > não deve exibir badge de prazo quando o status for NORMAL 20ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto OrderSummary (resumido) > deve renderizar o pacote consolidado de esquadrias e badge no plural 39ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto OrderSummary (resumido) > deve exibir o total de peças no resumo e na badge para pedido com 10 unidades físicas (BUG #500) 27ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto OrderSummary (resumido) > deve utilizar singular "esquadria" e "PEÇA" quando a quantidade for 1 41ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Renderização com objeto OrderSummary (resumido) > deve exibir badge de "Prazo Crítico" quando o prazo for de até 3 dias 37ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Alertas de Prazo > deve exibir badge "Atrasado" em vermelho quando o prazo estiver vencido 25ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Alertas de Prazo > não deve exibir badge "Atrasado" para pedidos concluídos (COMPLETED), mesmo com data vencida 25ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Interações e Acessibilidade > deve disparar onClickDetails com o ID correto ao clicar no botão de detalhes 85ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Interações e Acessibilidade > deve possuir atributo draggable e manipular classes no dragstart e dragend 35ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Casos de borda (Robustez defensiva) > deve renderizar sem quebrar quando não houver orcamentoCodigo 13ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Casos de borda (Robustez defensiva) > deve lidar com lista de items vazia em Order sem quebrar 23ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Casos de borda (Robustez defensiva) > deve utilizar fallback de quantidade 1 quando item não possuir quantidade definida 10ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Botão de avanço rápido de etapa touch/mobile (BUG-504) > deve renderizar botão "Iniciar Produção" e chamar onMoveOrder com IN_PRODUCTION ao clicar quando status for WAITING_PRODUCTION 25ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Botão de avanço rápido de etapa touch/mobile (BUG-504) > deve renderizar botão "Finalizar" e chamar onMoveOrder com COMPLETED ao clicar quando status for IN_PRODUCTION 19ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Botão de avanço rápido de etapa touch/mobile (BUG-504) > NÃO deve renderizar o botão de avanço quando status for COMPLETED (etapa final) 14ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Botão de avanço rápido de etapa touch/mobile (BUG-504) > NÃO deve renderizar o botão de avanço quando onMoveOrder não for fornecido (retrocompatibilidade desktop) 42ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Botão de avanço rápido de etapa touch/mobile (BUG-504) > deve parar a propagação do evento ao clicar no botão de avanço rápido 12ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Indicador Visual Make-to-Order de Estoque (US-21.4) > deve renderizar a tag 🔴 "Falta Insumo / Comprar" quando a O.S. tiver insumos com saldo negativo (NEED_PURCHASE) 13ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Indicador Visual Make-to-Order de Estoque (US-21.4) > deve exibir o tooltip com a lista de insumos faltantes e déficits ao passar o mouse 44ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Indicador Visual Make-to-Order de Estoque (US-21.4) > deve renderizar a tag 🟢 "Insumos Disponíveis" quando todos os insumos estiverem fisicamente disponíveis (IN_STOCK) 13ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Indicador Visual Make-to-Order de Estoque (US-21.4) > deve renderizar a tag 🟠 "Ponto de Pedido" quando os insumos estiverem em ORDER_POINT 12ms
+ ✓ src/__tests__/features/production/OrderProductionCard.test.tsx > OrderProductionCard Component > Indicador Visual Make-to-Order de Estoque (US-21.4) > NÃO deve renderizar badge de estoque quando stockAlert for undefined (carregamento ou sem dados) 15ms
+ ✓ src/__tests__/features/catalog/components/ProfileFormModal.test.tsx > ProfileFormModal Component > não deve renderizar nada quando isOpen for false 48ms
+ ✓ src/__tests__/features/catalog/components/ProfileFormModal.test.tsx > ProfileFormModal Component > deve renderizar modal de criação com título Cadastro de Perfil de Alumínio 138ms
+ ✓ src/__tests__/features/catalog/components/ProfileFormModal.test.tsx > ProfileFormModal Component > deve renderizar modal de edição quando initialData for fornecido via fixture 108ms
+ ✓ src/__tests__/features/catalog/components/ProfileFormModal.test.tsx > ProfileFormModal Component > deve fechar o modal ao clicar em Cancelar 75ms
+ ✓ src/__tests__/features/catalog/components/ProfileFormModal.test.tsx > ProfileFormModal Component > Técnica: Transição e Submissão - deve validar e disparar createMaterialWithStock ao salvar novo perfil 121ms
+ ✓ src/__tests__/features/catalog/components/ProfileFormModal.test.tsx > ProfileFormModal Component > Técnica: Transição e Submissão - deve disparar updateProfile ao atualizar dados na edição 67ms
+ ✓ src/__tests__/features/part-sales/PartSalePage.test.tsx > PartSalePage [US-46.1] - Integrated Flow Tests > deve renderizar a tela de Venda Avulsa conforme o protótipo 221ms
+ ✓ src/__tests__/features/part-sales/PartSalePage.test.tsx > PartSalePage [US-46.1] - Integrated Flow Tests > deve permitir adicionar item de ferragem e atualizar resumo 206ms
+ ✓ src/__tests__/features/part-sales/PartSalePage.test.tsx > PartSalePage [US-46.1] - Integrated Flow Tests > deve chamar create API ao aprovar a venda com itens 160ms
+ ✓ src/__tests__/features/catalog/components/FilmFormModal.test.tsx > FilmFormModal Component > não deve renderizar nada quando isOpen for false 49ms
+ ✓ src/__tests__/features/catalog/components/FilmFormModal.test.tsx > FilmFormModal Component > deve renderizar modal de criação com título Cadastro de Película 127ms
+ ✓ src/__tests__/features/catalog/components/FilmFormModal.test.tsx > FilmFormModal Component > deve renderizar modal de edição quando initialData for fornecido via fixture 117ms
+ ✓ src/__tests__/features/catalog/components/FilmFormModal.test.tsx > FilmFormModal Component > deve fechar o modal ao clicar em Cancelar 84ms
+ ✓ src/__tests__/features/catalog/components/FilmFormModal.test.tsx > FilmFormModal Component > Técnica: Transição e Submissão - deve validar e disparar createMaterialWithStock ao salvar formulário de cadastro 120ms
+ ✓ src/__tests__/features/catalog/components/FilmFormModal.test.tsx > FilmFormModal Component > Técnica: Transição e Submissão - deve disparar updateFilm ao atualizar dados na edição 75ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve exibir mensagem de nenhum modelo selecionado quando templateType for null 83ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve desabilitar o botão de salvar se faltar nome, template ou categorias 290ms
+ ✓ src/__tests__/features/budgets/ProductPickerModal.test.tsx > ProductPickerModal (Modal de Seleção de Esquadria Pré-Cadastrada) > não deve renderizar nada quando isOpen for false 45ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve habilitar o botão de salvar quando todos os dados estiverem válidos e disparar onSave 101ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve exibir os badges de insumos requeridos 43ms
+ ✓ src/__tests__/features/budgets/ProductPickerModal.test.tsx > ProductPickerModal (Modal de Seleção de Esquadria Pré-Cadastrada) > deve renderizar os produtos ativos quando isOpen for true 170ms
+ ✓ src/__tests__/features/budgets/ProductPickerModal.test.tsx > ProductPickerModal (Modal de Seleção de Esquadria Pré-Cadastrada) > deve fechar o modal ao pressionar a tecla Escape ou clicar no backdrop 89ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve exibir o texto "Atualizar Esquadria" quando isEditing for true 72ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve exibir estado de salvamento quando isPending for true 55ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve permitir trocar cor de alumínio e cor de vidro 65ms
+ ✓ src/__tests__/features/catalog/ProductCostSummary.test.tsx > ProductCostSummary (Painel Lateral do Builder) > deve exibir detalhes de furação e opções quando configurados 95ms
+ ✓ src/__tests__/features/budgets/ProductPickerModal.test.tsx > ProductPickerModal (Modal de Seleção de Esquadria Pré-Cadastrada) > deve filtrar os produtos pelo campo de busca por nome 100ms
+ ✓ src/__tests__/features/budgets/ProductPickerModal.test.tsx > ProductPickerModal (Modal de Seleção de Esquadria Pré-Cadastrada) > deve filtrar os produtos ao alternar entre as abas de categoria 185ms
+ ✓ src/__tests__/features/budgets/ProductPickerModal.test.tsx > ProductPickerModal (Modal de Seleção de Esquadria Pré-Cadastrada) > deve disparar onSelectProduct com o id do produto ao clicar no card da esquadria 95ms
+ ✓ src/__tests__/features/catalog/components/GlassFormModal.test.tsx > GlassFormModal Component > não deve renderizar nada quando isOpen for false 48ms
+ ✓ src/__tests__/features/catalog/components/GlassFormModal.test.tsx > GlassFormModal Component > deve renderizar formulário de novo vidro no modo criação 314ms
+ ✓ src/__tests__/features/catalog/components/HardwareFormModal.test.tsx > HardwareFormModal Component > não deve renderizar nada quando isOpen for false 57ms
+ ✓ src/__tests__/features/catalog/components/GlassFormModal.test.tsx > GlassFormModal Component > deve renderizar no modo edição quando initialData for fornecido via fixture 129ms
+ ✓ src/__tests__/features/catalog/components/GlassFormModal.test.tsx > GlassFormModal Component > deve disparar onClose ao clicar em Cancelar 95ms
+ ✓ src/__tests__/features/catalog/components/GlassFormModal.test.tsx > GlassFormModal Component > Técnica: Transição e Submissão - deve validar e disparar createMaterialWithStock ao salvar cadastro de vidro 149ms
+ ✓ src/__tests__/features/catalog/components/HardwareFormModal.test.tsx > HardwareFormModal Component > deve renderizar modal de criação com título Cadastro de Ferragem / Acessório 198ms
+ ✓ src/__tests__/features/catalog/components/GlassFormModal.test.tsx > GlassFormModal Component > Técnica: Transição e Submissão - deve disparar updateGlass ao atualizar dados na edição 101ms
+ ✓ src/__tests__/features/catalog/components/HardwareFormModal.test.tsx > HardwareFormModal Component > deve renderizar modal de edição quando initialData for fornecido via fixture 128ms
+ ✓ src/__tests__/features/catalog/components/HardwareFormModal.test.tsx > HardwareFormModal Component > deve fechar o modal ao clicar em Cancelar 59ms
+ ✓ src/__tests__/features/catalog/components/HardwareFormModal.test.tsx > HardwareFormModal Component > Técnica: Transição e Submissão - deve validar e disparar createMaterialWithStock ao salvar nova ferragem 144ms
+ ✓ src/__tests__/features/catalog/components/HardwareFormModal.test.tsx > HardwareFormModal Component > Técnica: Transição e Submissão - deve disparar updateHardware ao atualizar dados na edição 81ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Partição de Equivalência] Renderização e Estrutura > não deve renderizar no DOM quando isOpen for false 54ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Partição de Equivalência] Renderização e Estrutura > deve renderizar o modal com os dados da ordem de serviço quando isOpen for true 110ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Análise de Valor Limite] Validação da Justificativa (Mínimo 10 caracteres) > deve rejeitar justificativa com 9 caracteres (fronteira inferior inválida) e não disparar onConfirm 73ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Análise de Valor Limite] Validação da Justificativa (Mínimo 10 caracteres) > deve aceitar justificativa com 10 caracteres (fronteira válida mínima) e chamar onConfirm 98ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve fechar o modal e resetar o formulário via tecla Escape quando isSubmitting for false 24ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > [BUG-044] NÃO deve fechar nem resetar o modal ao pressionar Escape quando isSubmitting for true 19ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve ignorar clique no backdrop escurecido quando isSubmitting for true 23ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve ignorar clique no botão "X" de fechar quando isSubmitting for true 21ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve desabilitar textarea, botões de ação e exibir feedback visual durante submissão 33ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve fechar normalmente e resetar formulário ao clicar no botão "Voltar" quando isSubmitting for false 41ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve ignorar outras teclas que não sejam Escape (ex: Enter) 15ms
+ ✓ src/__tests__/features/orders/CancelOrderModal.test.tsx > CancelOrderModal — [US-15.1 / BUG-044] Modal de Cancelamento de Pedido > [Transição de Estados & BUG-044] Comportamento da tecla Escape e Fechamento > deve bloquear o scroll do body quando aberto e restaurar ao desmontar 12ms
+ ✓ src/__tests__/features/part-sales/CustomerSearchSelector.test.tsx > CustomerSearchSelector Component > deve renderizar o cliente balcão padrão inicialmente 68ms
+ ✓ src/__tests__/features/part-sales/CustomerSearchSelector.test.tsx > CustomerSearchSelector Component > deve abrir o dropdown ao focar no campo de busca e mostrar a opção de Cliente Balcão 76ms
+ ✓ src/__tests__/features/part-sales/CustomerSearchSelector.test.tsx > CustomerSearchSelector Component > deve buscar clientes ao digitar no input e permitir selecionar um cliente cadastrado 364ms
+ ✓ src/__tests__/features/part-sales/CustomerSearchSelector.test.tsx > CustomerSearchSelector Component > deve permitir voltar ao Cliente Balcão quando um cliente cadastrado está selecionado 43ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve renderizar o container SVG com dimensões e aria-label 156ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve exibir as cotas técnicas milimétricas de largura e altura 70ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve renderizar folha FIXA e MÓVEL para portas de correr de 2 folhas (SLIDING_DOOR_2F) 45ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve renderizar painel fixo de vidro (FIXED_PANEL) com Spider Glass 47ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve renderizar a cota milimétrica do puxador quando configurado como PIECE 35ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve inverter a disposição da folha móvel quando openingDirection for RIGHT_TO_LEFT 59ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve renderizar o puxador tubular inox deitado (HORIZONTAL) com selo 2L 28ms
+ ✓ src/__tests__/features/budgets/WindowSvgPreview.test.tsx > WindowSvgPreview (Studio CAD) > deve renderizar o perfil puxador deitado (HORIZONTAL) com cobertura TOTAL (FULL) 36ms
+stderr | src/__tests__/features/part-sales/usePartSales.test.tsx > usePartSales Hooks [US-46.1] - Integration QA Tests > useCalculatePartItem deve invocar calculateItem e exibir toast de erro em caso de falha
+Erro ao calcular item de venda: { response: { data: { message: 'Categoria inválida' } } }
+
+ ✓ src/__tests__/features/part-sales/usePartSales.test.tsx > usePartSales Hooks [US-46.1] - Integration QA Tests > usePartSalesList deve carregar a lista de vendas avulsas 104ms
+ ✓ src/__tests__/features/part-sales/usePartSales.test.tsx > usePartSales Hooks [US-46.1] - Integration QA Tests > usePartSale deve buscar uma venda específica por ID quando id estiver presente 74ms
+ ✓ src/__tests__/features/part-sales/usePartSales.test.tsx > usePartSales Hooks [US-46.1] - Integration QA Tests > useCalculatePartItem deve invocar calculateItem e exibir toast de erro em caso de falha 77ms
+ ✓ src/__tests__/features/stock/KardexDrawer.test.tsx > KardexDrawer — Gaveta Lateral de Extrato Kardex (US-22.2) > [Partição de Equivalência] não deve renderizar quando fechada ou sem material 30ms
+ ✓ src/__tests__/features/part-sales/usePartSales.test.tsx > usePartSales Hooks [US-46.1] - Integration QA Tests > useCreatePartSale deve criar venda, exibir toast de sucesso e invalidar query 85ms
+ ✓ src/__tests__/features/part-sales/usePartSales.test.tsx > usePartSales Hooks [US-46.1] - Integration QA Tests > useUpdatePartSaleStatus deve atualizar status e exibir toast de sucesso 86ms
+ ✓ src/__tests__/features/stock/KardexDrawer.test.tsx > KardexDrawer — Gaveta Lateral de Extrato Kardex (US-22.2) > [Tabela de Decisão] deve exibir cabeçalho com os 3 saldos, ponto de pedido e timeline completa com ícones semânticos 153ms
+ ✓ src/__tests__/features/stock/KardexDrawer.test.tsx > KardexDrawer — Gaveta Lateral de Extrato Kardex (US-22.2) > [Estado de Carregamento / Erro / Vazio] deve renderizar loading, erro com retry e estado vazio 55ms
+ ✓ src/__tests__/features/stock/KardexDrawer.test.tsx > KardexDrawer — Gaveta Lateral de Extrato Kardex (US-22.2) > [Acessibilidade] deve fechar ao clicar em X, Fechar Extrato, backdrop ou pressionar Escape (e manter aberta ao clicar dentro) 22ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Partição de Equivalência] deve renderizar o input de busca e carregar materiais do catálogo 69ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Partição de Equivalência] deve abrir dropdown e exibir o nome do material e família sem preço no item da lista 72ms
+ ✓ src/__tests__/features/part-sales/PartSaleMaterialForm.test.tsx > PartSaleMaterialForm [US-46.1 / US-46.3] - UI & Interaction Tests > deve iniciar com categoria Ferragem selecionada e campos de hardware visíveis 93ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Análise de Valor Limite] deve filtrar opções dinamicamente ao digitar cor ou espessura 70ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Transição de Estados] deve disparar onChange com o objeto do material ao clicar em uma opção 65ms
+ ✓ src/__tests__/features/part-sales/PartSaleMaterialForm.test.tsx > PartSaleMaterialForm [US-46.1 / US-46.3] - UI & Interaction Tests > deve exibir campos especialistas de Vidro quando o usuário seleciona Vidro 92ms
+ ✓ src/__tests__/features/part-sales/PartSaleMaterialForm.test.tsx > PartSaleMaterialForm [US-46.1 / US-46.3] - UI & Interaction Tests > deve exibir campos especialistas de Película quando o usuário seleciona Película 51ms
+ ✓ src/__tests__/features/part-sales/PartSaleMaterialForm.test.tsx > PartSaleMaterialForm [US-46.1 / US-46.3] - UI & Interaction Tests > deve exibir campos especialistas de Perfil de Alumínio quando selecionado 45ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Transição de Estados] deve permitir limpar o material selecionado ao clicar no botão X 44ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Tabela de Decisão] deve exibir alerta visual e mensagem de erro quando a prop error for fornecida 12ms
+ ✓ src/__tests__/features/part-sales/MaterialAutocomplete.test.tsx > MaterialAutocomplete Component [US-46.5 - Issue #551] > [Análise de Valor Limite] deve exibir mensagem de nenhum material quando busca for inexistente 43ms
+ ✓ src/__tests__/features/part-sales/PartSaleMaterialForm.test.tsx > PartSaleMaterialForm [US-46.1 / US-46.3] - UI & Interaction Tests > deve inserir item de ferragem por unidade ao preencher e submeter o formulário 49ms
+ ✓ src/__tests__/features/part-sales/PartSaleMaterialForm.test.tsx > PartSaleMaterialForm [US-46.1 / US-46.3] - UI & Interaction Tests > deve vincular ID do catálogo real ao selecionar Vidro do catálogo (evitando 404) 64ms
+ ✓ src/__tests__/features/catalog/TemplateOptionSchemaEditor.test.tsx > TemplateOptionSchemaEditor > não deve renderizar nada quando templateType for null 27ms
+ ✓ src/__tests__/features/catalog/TemplateOptionSchemaEditor.test.tsx > TemplateOptionSchemaEditor > deve disparar setOptionSchema inicializando as regras aplicáveis ao selecionar um template 44ms
+ ✓ src/__tests__/features/catalog/TemplateOptionSchemaEditor.test.tsx > TemplateOptionSchemaEditor > deve renderizar a seção de puxadores e permitir alternar o switch de restrição 59ms
+ ✓ src/__tests__/features/catalog/TemplateOptionSchemaEditor.test.tsx > TemplateOptionSchemaEditor > deve expandir as opções ao clicar no botão de expandir da seção 48ms
+ ✓ src/__tests__/features/catalog/TemplateOptionSchemaEditor.test.tsx > TemplateOptionSchemaEditor > deve renderizar as seções de paleta de cores de alumínio e vidro 26ms
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCustomers Query > deve buscar clientes com parâmetros fornecidos 117ms
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCustomer Query (Single) > deve buscar cliente por ID quando fornecido 83ms
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCustomer Query (Single) > não deve executar a query quando id for indefinido (enabled: false) 5ms
+stderr | src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCreateCustomer Mutation > deve disparar toast de erro com a mensagem do backend em caso de falha
+Erro ao cadastrar cliente: { response: { data: { message: 'Documento já cadastrado.' } } }
+
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCustomerOrders Query [US-47.4] > deve buscar ordens do cliente pelo ID 88ms
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCustomerOrders Query [US-47.4] > não deve executar a query de ordens se cliente não estiver definido 4ms
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCreateCustomer Mutation > deve criar cliente, disparar toast de sucesso e invalidar query de clientes 11ms
+ ✓ src/__tests__/features/customers/hooks/useCustomers.test.tsx > useCustomers Hooks > useCreateCustomer Mutation > deve disparar toast de erro com a mensagem do backend em caso de falha 7ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve renderizar cabeçalhos e linhas com os dados fornecidos 102ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve exportar CSV corretamente com exportValue e accessor padrão 76ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > não deve disparar exportação quando a lista de dados estiver vazia 13ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve aplicar rowTestId e rowTestAttributes nas linhas 29ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve disparar onEdit ao clicar no botão de edição 62ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve disparar onViewDetails ao clicar no botão de detalhes 48ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve disparar onDelete ao clicar no botão de excluir 30ms
+ ✓ src/__tests__/components/ui/Table.test.tsx > Table Component [Joseph Nichollas] > deve renderizar o botão apenas com ícone de Extrato Kardex e disparar onOpenKardex ao clicar 23ms
+ ✓ src/__tests__/features/catalog/CategoryRequirementsSelector.test.tsx > CategoryRequirementsSelector (Seletor de Insumos Requeridos) > deve renderizar as 4 categorias de insumos com seus respectivos botões 121ms
+ ✓ src/__tests__/features/catalog/CategoryRequirementsSelector.test.tsx > CategoryRequirementsSelector (Seletor de Insumos Requeridos) > deve marcar o botão com aria-pressed="true" para categorias selecionadas e exibir contador 27ms
+ ✓ src/__tests__/features/catalog/CategoryRequirementsSelector.test.tsx > CategoryRequirementsSelector (Seletor de Insumos Requeridos) > deve chamar setSelectedCategories adicionando categoria quando uma não selecionada for clicada 63ms
+ ✓ src/__tests__/features/catalog/CategoryRequirementsSelector.test.tsx > CategoryRequirementsSelector (Seletor de Insumos Requeridos) > deve chamar setSelectedCategories removendo categoria quando uma já selecionada for clicada 24ms
+ ✓ src/__tests__/features/catalog/CategoryRequirementsSelector.test.tsx > CategoryRequirementsSelector (Seletor de Insumos Requeridos) > deve exibir badge "Sugerido" e caixa informativa de configuração padrão quando templateType for fornecido 33ms
+ ✓ src/__tests__/features/catalog/CategoryRequirementsSelector.test.tsx > CategoryRequirementsSelector (Seletor de Insumos Requeridos) > deve atualizar as sugestões dinamicamente de forma controlada quando templateType for alterado 29ms
+ ✓ src/__tests__/features/part-sales/PartSaleSummaryCard.test.tsx > PartSaleSummaryCard [US-46.1] - Calculations & Action Handlers > deve calcular corretamente total de peças, subtotal bruto e valor total 136ms
+ ✓ src/__tests__/features/part-sales/PartSaleSummaryCard.test.tsx > PartSaleSummaryCard [US-46.1] - Calculations & Action Handlers > deve disparar onApproveSale e onSaveDraft ao clicar nos botões 78ms
+ ✓ src/__tests__/features/catalog/components/MaterialPickerModal.test.tsx > MaterialPickerModal Component > não deve renderizar quando isOpen for false 33ms
+ ✓ src/__tests__/features/catalog/components/MaterialPickerModal.test.tsx > MaterialPickerModal Component > deve listar materiais disponíveis 48ms
+ ✓ src/__tests__/features/catalog/components/MaterialPickerModal.test.tsx > MaterialPickerModal Component > Técnica: Transição e Filtro - deve filtrar lista com base no termo de busca 33ms
+ ✓ src/__tests__/features/catalog/components/MaterialPickerModal.test.tsx > MaterialPickerModal Component > deve disparar onSelect ao clicar em um material disponível 21ms
+ ✓ src/__tests__/features/catalog/components/MaterialPickerModal.test.tsx > MaterialPickerModal Component > não deve permitir selecionar material já adicionado 26ms
+ ✓ src/__tests__/components/ui/Modal.test.tsx > Modal Component > não deve renderizar nada quando isOpen for false 34ms
+ ✓ src/__tests__/components/ui/Modal.test.tsx > Modal Component > deve renderizar título, corpo e rodapé quando isOpen for true 56ms
+ ✓ src/__tests__/features/production/ProductionKanbanMetrics.test.tsx > ProductionKanbanMetrics Component (US-18.5 / Correção BUG-01) > deve renderizar os 4 cards de métricas executivas 82ms
+ ✓ src/__tests__/components/ui/Modal.test.tsx > Modal Component > deve invocar onClose ao clicar no botão fechar (X) 45ms
+ ✓ src/__tests__/components/ui/Modal.test.tsx > Modal Component > deve invocar onClose ao pressionar a tecla Escape 11ms
+ ✓ src/__tests__/components/ui/Modal.test.tsx > Modal Component > deve invocar onClose ao clicar no backdrop 10ms
+ ✓ src/__tests__/features/production/ProductionKanbanMetrics.test.tsx > ProductionKanbanMetrics Component (US-18.5 / Correção BUG-01) > deve ignorar pedidos COMPLETED no cálculo de ordens urgentes e atrasadas (BUG-01) 20ms
+ ✓ src/__tests__/features/production/ProductionKanbanMetrics.test.tsx > ProductionKanbanMetrics Component (US-18.5 / Correção BUG-01) > deve calcular corretamente a taxa de pontualidade quando houver ordem ativa atrasada 20ms
+ ✓ src/__tests__/features/production/ProductionKanbanMetrics.test.tsx > ProductionKanbanMetrics Component (US-18.5 / Correção BUG-01) > deve retornar 100.0% de pontualidade para lista vazia 25ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > deve inicializar com dimensões padrão de 1600 x 2150 mm e template inicial 37ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > deve atualizar largura e altura no estado através de setState 7ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > deve alternar as opções de puxador via handlers dedicados 7ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > deve atualizar a configuração de furação e quantidade de furos 10ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > deve navegar entre as etapas do wizard com validação 5ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > [Transição de Estados] deve transitar puxador para NONE quando a ferragem for removida (#335) 8ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > [Transição de Estados] deve adicionar ferragem à lista ao selecionar puxador que a exige após ter sido removida (#335) 7ms
+ ✓ src/__tests__/features/budgets/hooks/useWindowBuilderState.test.ts > useWindowBuilderState (Hook do Studio CAD) > [Análise de Valor Limite] deve permitir quantidade 0 de ferragem com flexibilidade (#335) 7ms
+ ✓ src/__tests__/components/ui/Tabs.test.tsx > Tabs Component > deve renderizar abas e exibir o conteúdo da primeira aba por padrão 82ms
+ ✓ src/__tests__/components/ui/Tabs.test.tsx > Tabs Component > Técnica: Transição de Estados - deve alternar para a segunda aba ao clicar nela 118ms
+ ✓ src/__tests__/components/ui/Tabs.test.tsx > Tabs Component > deve inicializar com o defaultIndex customizado 11ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > deve iniciar no Passo 1 com estado limpo 33ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Avanço do Passo 1 ➔ 2] > deve avançar para o Passo 2 quando dimensões e quantidade forem válidas 7ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Avanço do Passo 1 ➔ 2] > [Técnica: Análise do Valor Limite - Dimensão Zero/Inválida] deve bloquear avanço se largura for inválida 5ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Avanço do Passo 1 ➔ 2] > [Técnica: Análise do Valor Limite - Quantidade Menor que 1] deve bloquear avanço se quantidade for zero 8ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Avanço do Passo 2 ➔ 3] > deve bloquear avanço para o Passo 3 se houver material obrigatório não selecionado 6ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Avanço do Passo 2 ➔ 3] > deve avançar para o Passo 3 quando todos os materiais obrigatórios estiverem preenchidos 5ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Recuo e Limite Inferior] > deve recuar corretamente do Passo 3 para o Passo 2 6ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Recuo e Limite Inferior] > não deve recuar abaixo do Passo 1 3ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Navegação Direta (handleGoToStep)] > deve permitir saltar para trás livremente sem validar etapas intermediárias 5ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > [Técnica: Transição de Estados - Navegação Direta (handleGoToStep)] > deve impedir avanço direto para o Passo 4 se o Passo 1 possuir erros 3ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > Validação Geral Pré-Submissão (validateAllBeforeSubmit) e Reset > deve retornar false e navegar para o Passo 1 quando template for nulo 5ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderNavigation.test.ts > useBuilderNavigation — Testes de Transição de Estados do Wizard > Validação Geral Pré-Submissão (validateAllBeforeSubmit) e Reset > deve resetar a navegação de volta para o Passo 1 5ms
+ ✓ src/__tests__/features/catalog/components/StatusToggle.test.tsx > StatusToggle Component > deve renderizar com título e descrição padrões 65ms
+ ✓ src/__tests__/features/catalog/components/StatusToggle.test.tsx > StatusToggle Component > Técnica: Transição de Estados - deve disparar onChange invertendo o valor booleano 68ms
+ ✓ src/__tests__/features/budgets/hooks/useHandleBuilder.test.ts > useHandleBuilder Hook > Técnica: Tabela de Decisão - Regras de Puxador e Orientação Automática > deve inicializar com BAR_TUBULAR e valores default 34ms
+ ✓ src/__tests__/features/budgets/hooks/useHandleBuilder.test.ts > useHandleBuilder Hook > Técnica: Tabela de Decisão - Regras de Puxador e Orientação Automática > Regra: Posição TOP ou BOTTOM força orientação HORIZONTAL para maçanetas/fechos 10ms
+ ✓ src/__tests__/features/budgets/hooks/useHandleBuilder.test.ts > useHandleBuilder Hook > Técnica: Tabela de Decisão - Regras de Puxador e Orientação Automática > Regra: PROFILE_HANDLE com cobertura PIECE preserva pieceLengthCm 11ms
+ ✓ src/__tests__/features/budgets/hooks/useHandleBuilder.test.ts > useHandleBuilder Hook > Técnica: Tabela de Decisão - Regras de Puxador e Orientação Automática > Regra: Seleção de tipo que não é PROFILE_HANDLE remove coverage e pieceLengthCm 10ms
+ ✓ src/__tests__/features/budgets/hooks/useHandleBuilder.test.ts > useHandleBuilder Hook > Técnica: Tabela de Decisão - Regras de Puxador e Orientação Automática > Regra: Se posição atual não for permitida para novo tipo, usa defaultHandlePosition 10ms
+ ✓ src/__tests__/features/budgets/hooks/useHandleBuilder.test.ts > useHandleBuilder Hook > Técnica: Particionamento em Classes de Equivalência - Lados de Instalação > deve alternar entre ONE_SIDE e BOTH_SIDES 11ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Técnica: Análise do Valor Limite (BVA) - Nome Completo > Limite Inferior Inválido: nome com 2 caracteres deve falhar 15ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Técnica: Análise do Valor Limite (BVA) - Nome Completo > Limite Inferior Válido: nome com exatamente 3 caracteres deve passar 2ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Técnica: Análise do Valor Limite (BVA) - Nome Completo > Nome com caracteres especiais inválidos deve falhar 2ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Técnica: Análise do Valor Limite (BVA) - Nome Completo > Deve aceitar Razão Social / Nome de Pessoa Jurídica com algarismos e símbolos comerciais 2ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de CPF/CNPJ > CPF/CNPJ vazio deve falhar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de CPF/CNPJ > CPF/CNPJ em formato inválido deve falhar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de CPF/CNPJ > CPF válido com ou sem pontuação deve passar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de CPF/CNPJ > CNPJ válido com ou sem pontuação deve passar 7ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de Telefone > Telefone vazio deve falhar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de Telefone > Telefone com menos de 8 dígitos ou letras deve falhar 2ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de Telefone > Telefone com formato válido deve passar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Regra de Negócio: Obrigatoriedade de Telefone > Telefone com espaço no nono dígito ou com código do país deve passar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Controle de Entradas: Município (Cidade) > Cidade com caracteres especiais deve falhar 2ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Controle de Entradas: Município (Cidade) > Cidade vazia ou não informada deve passar (campo opcional de endereço) 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Controle de Entradas: Município (Cidade) > Cidade com caracteres válidos (acentos, hífens, apóstrofos) deve passar 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > customerSchema Validation > Validação Completa > deve aceitar payload completo com todos os campos de endereço preenchidos corretamente 1ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > editCustomerSchema Validation > deve validar com sucesso payload mínimo válido contendo documento e personType 3ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > editCustomerSchema Validation > deve falhar se documento for vazio no payload de edição 3ms
+ ✓ src/__tests__/features/customers/schemas/customerSchema.test.ts > editCustomerSchema Validation > deve validar com sucesso payload de edição para Pessoa Jurídica com CNPJ 3ms
+ ✓ src/__tests__/features/budgets/StatusBadge.test.tsx > StatusBadge > deve renderizar o badge de EXPIRED com texto e ícone warning 68ms
+ ✓ src/__tests__/features/budgets/StatusBadge.test.tsx > StatusBadge > deve ocultar o ícone quando showIcon for false 13ms
+ ✓ src/__tests__/features/budgets/StatusBadge.test.tsx > StatusBadge > deve renderizar status padrão DRAFT e classes customizadas 9ms
+ ✓ src/__tests__/features/budgets/StatusBadge.test.tsx > StatusBadge > deve renderizar com fallback para DRAFT quando receber status desconhecido 7ms
+ ✓ src/__tests__/features/budgets/hooks/useDebounce.test.ts > useDebounce (Hook de Temporização) > [Técnica: Análise do Valor Limite - Valor Inicial] deve retornar o valor inicial imediatamente 34ms
+ ✓ src/__tests__/features/budgets/hooks/useDebounce.test.ts > useDebounce (Hook de Temporização) > [Técnica: Temporização / Fake Timers] deve atualizar o valor somente após o tempo de delay expirar 9ms
+ ✓ src/__tests__/features/budgets/hooks/useDebounce.test.ts > useDebounce (Hook de Temporização) > [Técnica: Classes de Equivalência - Disparos Rápidos Sucessivos] deve descartar valores intermediários 9ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Particionamento em Classes de Equivalência - isHandleOrLockMaterial > deve identificar insumo como puxador ou fecho baseado em requirementId 3ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Particionamento em Classes de Equivalência - isHandleOrLockMaterial > deve identificar puxador por label ou nome (case insensitive) 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão - getMovingLeavesCount > deve retornar 2 folhas móveis para portas de 4 folhas de correr e giro duplo 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão - getMovingLeavesCount > deve retornar 1 folha móvel para tipologias padrão ou nulas 0ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão e BVA - syncHandleMaterialSelections > Regra 1: Tipo NONE zera quantidade e preço do puxador 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão e BVA - syncHandleMaterialSelections > Regra 2: Medida em Metros (M) com cobertura FULL e face única (ONE_SIDE) 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão e BVA - syncHandleMaterialSelections > Regra 3: Medida em Metros (M) com cobertura FULL, dois lados (BOTH_SIDES) e 4 folhas (2 móveis) 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão e BVA - syncHandleMaterialSelections > Regra 4: Medida em Metros (M) com cobertura PIECE (pedaço especificado em cm) 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão e BVA - syncHandleMaterialSelections > Regra 5: Medida em PAR com 1 folha móvel vs 2 folhas móveis 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Técnica: Tabela de Decisão e BVA - syncHandleMaterialSelections > Regra 6: Medida em UNIDADE (UN) avulsa (ONE_SIDE = 1, BOTH_SIDES = 2) 1ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Hook useMaterialSync > deve localizar materiais no catálogo por ID 27ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Hook useMaterialSync > buildSelectionsForTemplate > deve montar seleções a partir de targetTemplate.items 7ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Hook useMaterialSync > buildSelectionsForTemplate > deve montar seleções a partir de categoryRequirements com cores combinadas 5ms
+ ✓ src/__tests__/features/budgets/hooks/useMaterialSync.test.ts > useMaterialSync and Material Helpers > Hook useMaterialSync > buildSelectionsForTemplate > deve gerar seleções de fallback quando template não tiver items nem categoryRequirements 7ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Análise do Valor Limite (BVA) - getDefaultHoleDistances > deve retornar array vazio se a quantidade de furos for zero ou negativa (Limite Inferior) 5ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Análise do Valor Limite (BVA) - getDefaultHoleDistances > deve calcular distância equidistante para 1 furo (centro) 1ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Análise do Valor Limite (BVA) - getDefaultHoleDistances > deve calcular distâncias equidistantes para múltiplos furos 1ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Transição de Estados - useDrillingBuilder > deve inicializar com configuração padrão de 2 furos equidistantes 24ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Transição de Estados - useDrillingBuilder > deve atualizar distâncias ao alterar quantidade de furos preservando furos anteriores 5ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Transição de Estados - useDrillingBuilder > deve alterar o tipo de divisão para CUSTOM_DISTANCE e sincronizar inputs 17ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Transição de Estados - useDrillingBuilder > deve permitir atualizar a distância de um furo individualmente 6ms
+ ✓ src/__tests__/features/budgets/hooks/useDrillingBuilder.test.ts > useDrillingBuilder Hook > Técnica: Transição de Estados - useDrillingBuilder > deve inicializar configuração externa via initDrilling 4ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderCatalog.test.ts > useBuilderCatalog — Testes de Integração com o Catálogo > [Técnica: Classes de Equivalência - Filtro Ativos/Inativos] deve listar apenas templates de esquadrias ativos 35ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderCatalog.test.ts > useBuilderCatalog — Testes de Integração com o Catálogo > [Técnica: Tabela de Decisão - Extração de Cores Dinâmicas] deve combinar cores base com as do catálogo 12ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderCatalog.test.ts > useBuilderCatalog — Testes de Integração com o Catálogo > [Técnica: Tabela de Decisão - Puxadores de Perfil] deve filtrar apenas perfis marcados como isHandle ou com nome puxador 6ms
+ ✓ src/__tests__/features/budgets/hooks/useBuilderCatalog.test.ts > useBuilderCatalog — Testes de Integração com o Catálogo > [Técnica: Tabela de Decisão - Ferragens de Fechamento/Puxador] deve identificar puxadores, fechos concha e fechaduras 7ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Partição de Equivalência] deve formatar unidades e quantidades amigáveis em singular e plural 50ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Partição de Equivalência] deve resolver NO_BALANCE para material sem registro ou com físico=0 e reservado=0 6ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Análise de Valor Limite] deve manter ORDER_POINT quando físico=0, disponível=0 e mínimo>0 1ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Tabela de Decisão] deve identificar necessidade de compra apenas para NEED_PURCHASE e ORDER_POINT 2ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Ordenação] deve ordenar por criticidade e maior déficit no topo 4ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Fallback] deve calcular displayStatus localmente quando alertStatus vier omitido 2ms
+ ✓ src/__tests__/features/stock/stockPresentation.test.ts > stockPresentation — Utilitários de Apresentação de Estoque (US-22.1) > [Kardex US-22.2] deve mapear metadados semânticos, formatar data/moeda/variação e calcular disponível 18ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > calculateItem deve chamar POST /part-sales/calculate-item com o payload 7ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > create deve chamar POST /part-sales e retornar a venda criada 2ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > getById deve chamar GET /part-sales/{id} 1ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > list deve chamar GET /part-sales sem query params quando nenhum param for passado 1ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > list deve formatar query parameters de paginação, busca e status corretamente 1ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > updateStatus deve chamar PATCH /part-sales/{id}/status com o novo status 2ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > downloadPdf e downloadPdfPreview [US-46.4] > downloadPdf deve chamar GET /part-sales/{id}/pdf com responseType blob e disparar download com filename do header 10ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > downloadPdf e downloadPdfPreview [US-46.4] > downloadPdf deve ler Content-Disposition via headers.get (AxiosHeaders) e sem code 3ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > downloadPdf e downloadPdfPreview [US-46.4] > downloadPdf deve usar fallback sanitizado quando header Content-Disposition estiver ausente 4ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > downloadPdf e downloadPdfPreview [US-46.4] > downloadPdfPreview deve chamar POST /part-sales/export-pdf com responseType blob e disparar download 3ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > downloadPdf e downloadPdfPreview [US-46.4] > downloadLabelsPdf deve chamar GET /part-sales/{id}/labels-pdf com responseType blob e disparar download 3ms
+ ✓ src/__tests__/features/part-sales/partSaleApi.test.ts > partSaleApi [US-46.1] - API Service Tests > downloadPdf e downloadPdfPreview [US-46.4] > downloadLabelsPdf deve anexar query param ?itemId={itemId} quando itemId for informado 3ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > deve possuir baseURL configurado para /api/v1 9ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Response Interceptor - Desenvelopamento de ApiResponse > deve desenvelopar response.data quando contiver wrapper data 9ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Response Interceptor - Desenvelopamento de ApiResponse > não deve desenvelopar quando responseType for blob 7ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Response Interceptor - Desenvelopamento de ApiResponse > não deve alterar response quando data não possuir wrapper 2ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Response Interceptor - Desenvelopamento de ApiResponse > deve extrair a mensagem JSON de um erro retornado encapsulado como Blob 16ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Response Interceptor - Desenvelopamento de ApiResponse > deve extrair o JSON de erro mesmo quando o Blob tiver type vazio ou octet-stream (BUG-485) 3ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Response Interceptor - Desenvelopamento de ApiResponse > deve manter o Blob intacto se o payload não for um JSON válido 3ms
+ ✓ src/__tests__/lib/api.test.ts > Axios api Instance and Interceptors > Request Interceptor > deve repassar o config inalterado 3ms
+ ✓ src/__tests__/features/orders/formatDate.test.ts > formatDate > deve formatar data no formato YYYY-MM-DD sem deslocamento de fuso horário 4ms
+ ✓ src/__tests__/features/orders/formatDate.test.ts > formatDate > deve retornar traço para valores nulos, vazios ou indefinidos 1ms
+ ✓ src/__tests__/features/orders/formatDate.test.ts > formatDate > deve formatar datas ISO com horário corretamente 37ms
+ ✓ src/__tests__/features/orders/formatDate.test.ts > formatDate > deve retornar a string original se for uma data inválida 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto Percentual > deve aceitar desconto percentual entre 0% e 100% 7ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto Percentual > deve aceitar desconto percentual de exatamente 0% e 100% 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto Percentual > deve rejeitar desconto percentual maior que 100% 4ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto Percentual > deve rejeitar desconto percentual negativo 2ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto por Valor Fixo > deve aceitar desconto em valor fixo positivo 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto por Valor Fixo > deve rejeitar desconto em valor fixo negativo 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Desconto por Valor Fixo > deve rejeitar valor fixo superior ao subtotal quando teto é informado via createDiscountSchema 4ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Condições de Pagamento e Observações > deve aceitar todas as 4 opções oficiais de condições de pagamento 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Condições de Pagamento e Observações > deve rejeitar condição de pagamento inválida 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Condições de Pagamento e Observações > deve aceitar observações de pagamento opcionais ou com até 500 caracteres 2ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação de Condições de Pagamento e Observações > deve rejeitar observações de pagamento com mais de 500 caracteres 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação da Data de Validade da Proposta (validUntil) > deve aceitar quando validUntil não for preenchida (opcional) 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação da Data de Validade da Proposta (validUntil) > deve aceitar validUntil no futuro ou na data de hoje 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Validação da Data de Validade da Proposta (validUntil) > deve rejeitar validUntil no passado 1ms
+ ✓ src/__tests__/features/budgets/discountSchema.test.ts > discountSchema (Validação Zod de Descontos e Condições Comerciais) > Exportações e Enums > deve exportar os enums do Zod para uso desacoplado 2ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Glasses Endpoints > getGlasses deve invocar /catalog/glasses?size=100 e suportar page opcional 6ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Glasses Endpoints > createGlass deve postar dados em /catalog/glasses 3ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Glasses Endpoints > updateGlass deve fazer put em /catalog/glasses/:id 2ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Profiles Endpoints > getProfiles deve invocar /catalog/aluminum-profiles?size=100 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Profiles Endpoints > createProfile deve postar em /catalog/aluminum-profiles 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Profiles Endpoints > updateProfile deve fazer put em /catalog/aluminum-profiles/:id 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Hardwares Endpoints > getHardwares deve invocar /catalog/hardware?size=100 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Hardwares Endpoints > createHardware deve postar em /catalog/hardware 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Hardwares Endpoints > updateHardware deve fazer put em /catalog/hardware/:id 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Films Endpoints > getFilms deve invocar /catalog/films?size=100 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Films Endpoints > createFilm deve postar em /catalog/films 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Films Endpoints > updateFilm deve fazer put em /catalog/films/:id 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > getMaterialsSummary deve chamar /catalog/materials?size=1000 2ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > getProducts deve chamar /catalog/products?size=100 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > getProductById deve chamar /catalog/products/:id 2ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > createProduct deve chamar post em /catalog/products 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > updateProduct deve chamar put em /catalog/products/:id 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > inactivateProduct deve chamar delete em /catalog/products/:id 1ms
+ ✓ src/__tests__/features/catalog/services/catalogApi.test.ts > catalogApi Service > Materials Summary, Products & Families > getMaterialFamilies deve passar query param groupCode quando fornecido e desempacotar data aninhado 2ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > isMobileDevice > deve identificar Android, iPhone e iPad como dispositivos móveis 6ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > isMobileDevice > deve identificar navegadores desktop do Windows e Mac tradicional como não-móveis 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > cleanPhoneNumber > deve extrair apenas dígitos de telefone com máscara brasileira 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > cleanPhoneNumber > deve remover DDI 55 quando já fornecido para evitar duplicação 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > cleanPhoneNumber > deve retornar string vazia para telefone nulo ou indefinido 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > buildCommercialPdfMessage > deve gerar mensagem estruturada contendo o link direto para o PDF e assinatura padrão 2ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > buildCommercialPdfMessage > deve utilizar a razão social customizada quando fornecida via parâmetro ou VITE_COMPANY_NAME 2ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > buildCommercialPdfMessage > em ambiente localhost deve usar wildcard nip.io para ativar link clicável no WhatsApp 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > openWhatsAppChat > no Mobile: deve redirecionar para api.whatsapp.com com telefone e texto 2ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > openWhatsAppChat > no Desktop: deve abrir diretamente o WhatsApp Web com foco na aba reutilizável whatsapp_web_window 4ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > shareCommercialPdfLink > deve disparar abertura no WhatsApp com link direto do PDF e executar onSuccess sem forçar download local 2ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > shareCommercialPdfLink > deve funcionar mesmo para cliente sem telefone, abrindo seleção de contato com o link 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > getWhatsAppDirectUrl (US-10.10) > deve gerar link com protocolo api.whatsapp.com/send e telefone normalizado com DDI 55 1ms
+ ✓ src/__tests__/features/budgets/whatsappHelper.test.ts > whatsappHelper - Suíte de Testes Formais (Mobile & Desktop) > getWhatsAppDirectUrl (US-10.10) > deve gerar link sem parâmetro phone quando o cliente não tiver telefone informado 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Partição de Equivalência (EP) - Entradas vazias ou inválidas > deve retornar "NORMAL" quando a data for nula 10ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Partição de Equivalência (EP) - Entradas vazias ou inválidas > deve retornar "NORMAL" quando a data for undefined 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Partição de Equivalência (EP) - Entradas vazias ou inválidas > deve retornar "NORMAL" quando a data for string vazia 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Partição de Equivalência (EP) - Entradas vazias ou inválidas > deve retornar "NORMAL" quando a string de data for inválida 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "LATE" quando a data for ontem (-1 dia) 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "LATE" quando a data estiver muito no passado (-10 dias) 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "CRITICAL" quando a data for exatamente hoje (0 dias restantes) 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "CRITICAL" quando a data for amanhã (+1 dia) 2ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "CRITICAL" quando a data for daqui a 2 dias (+2 dias) 2ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "CRITICAL" na fronteira máxima de prazo crítico (+3 dias) 2ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "NORMAL" na fronteira imediata superior ao prazo crítico (+4 dias) 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Análise de Valor Limite (BVA) & Transições de Status > deve retornar "NORMAL" para prazos futuros distantes (+15 dias) 1ms
+ ✓ src/__tests__/features/production/deadlineUtils.test.ts > deadlineUtils - getDeadlineStatus > Suporte a formatos ISO com horário > deve processar corretamente formato ISO completo 1ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Análise do Valor Limite (BVA) - Regra de Margem de Preço (basePriceRefinement) > Limite Inferior: Custo R$ 0,00 deve falhar com erro de preço de custo 16ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Análise do Valor Limite (BVA) - Regra de Margem de Preço (basePriceRefinement) > Limite Inferior: Venda R$ 0,00 deve falhar com erro de preço de venda 2ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Análise do Valor Limite (BVA) - Regra de Margem de Preço (basePriceRefinement) > Limite Crítico: Preço de Venda IGUAL ao Preço de Custo deve falhar (Margem Zero) 1ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Análise do Valor Limite (BVA) - Regra de Margem de Preço (basePriceRefinement) > Limite Crítico: Preço de Venda Menor que Preço de Custo deve falhar (Prejuízo) 1ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Análise do Valor Limite (BVA) - Regra de Margem de Preço (basePriceRefinement) > Limite Superior Válido: Preço de Venda imediatamente maior que o Custo deve passar 4ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Particionamento em Classes de Equivalência (EP) - Validações Específicas > GlassSchema: deve transformar texto em UPPERCASE e aceitar campos válidos 2ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Particionamento em Classes de Equivalência (EP) - Validações Específicas > ProfileSchema: deve validar obrigatoriedade de campos específicos de perfis de alumínio 3ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Particionamento em Classes de Equivalência (EP) - Validações Específicas > HardwareSchema: deve exigir unidade de medida e descrição 3ms
+ ✓ src/__tests__/features/catalog/schemas/catalogSchemas.test.ts > Catalog Zod Schemas Validation > Técnica: Particionamento em Classes de Equivalência (EP) - Validações Específicas > FilmSchema: deve exigir filmType e dimensões da bobina 5ms
+ ✓ src/__tests__/features/part-sales/partSaleSchema.test.ts > PartSale Zod Schemas [US-46.1] - Formal QA Tests > partSaleItemSchema > deve validar com sucesso item de ferragem por unidade sem dimensões 8ms
+ ✓ src/__tests__/features/part-sales/partSaleSchema.test.ts > PartSale Zod Schemas [US-46.1] - Formal QA Tests > partSaleItemSchema > deve rejeitar item com quantidade zero ou negativa 4ms
+ ✓ src/__tests__/features/part-sales/partSaleSchema.test.ts > PartSale Zod Schemas [US-46.1] - Formal QA Tests > partSaleItemSchema > deve rejeitar item com preço unitário negativo 1ms
+ ✓ src/__tests__/features/part-sales/partSaleSchema.test.ts > PartSale Zod Schemas [US-46.1] - Formal QA Tests > partSaleItemSchema > deve exigir altura e largura se o material for vidro ou película 1ms
+ ✓ src/__tests__/features/part-sales/partSaleSchema.test.ts > PartSale Zod Schemas [US-46.1] - Formal QA Tests > partSaleFormSchema > deve validar venda com itens e desconto válido 2ms
+ ✓ src/__tests__/features/part-sales/partSaleSchema.test.ts > PartSale Zod Schemas [US-46.1] - Formal QA Tests > partSaleFormSchema > deve rejeitar venda sem itens 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve extrair folhas corretamente de padrão "X Folhas" 4ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve extrair folhas de abreviações como "XF" ou "X fls" 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve extrair folhas de padrões "X Planos" 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve utilizar templateType como fallback quando a descrição for genérica 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve retornar 1 como fallback seguro para descrições sem menção a folhas ou templates desconhecidos 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve rejeitar valores de fronteira inválidos como 0 folhas e adotar fallback 1 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - extractLeavesCount > deve priorizar a descrição "1 Folha" sobre templateType divergente 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - formatLabelBadge > deve formatar badge para esquadria com múltiplas folhas 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - formatLabelBadge > deve formatar badge para múltiplos itens e múltiplas esquadrias 1ms
+ ✓ src/__tests__/features/orders/leafDeduction.test.ts > leafDeduction - formatLabelBadge > deve formatar badge com termo "Peça" quando houver apenas 1 folha 1ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > [Partição de Equivalência] deve validar com sucesso dados válidos de conversão 14ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > [BUG-043] deve aceitar o canal de aprovação OUTRO 1ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > [Partição de Equivalência] deve rejeitar canal de aprovação inválido 3ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > [Análise de Valor Limite] deve rejeitar data vazia e aceitar data válida 2ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > [Análise de Valor Limite] deve rejeitar data retroativa (anterior a hoje) 1ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > [Análise de Valor Limite] deve aceitar data de hoje como data mínima permitida 4ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > convertOrderSchema e orderConvertSchema (US-13.3) > deve calcular corretamente data padrão de +15 dias corridos 1ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > cancelOrderSchema > [Análise de Valor Limite] deve rejeitar justificativa com 9 caracteres (fronteira inferior inválida) 1ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > cancelOrderSchema > [Análise de Valor Limite] deve aceitar justificativa com exatamente 10 caracteres (fronteira inferior válida) 1ms
+ ✓ src/__tests__/features/orders/orderSchema.test.ts > Orders Schemas — Testes Formais de QA > cancelOrderSchema > [Partição de Equivalência] deve rejeitar justificativa em branco ou vazia 1ms
+ ✓ src/__tests__/features/customers/services/customersApi.test.ts > customersApi Service > Técnica: Análise do Valor Limite (BVA) e EP - Parâmetro de Busca > Limite Inferior: busca com menos de 2 caracteres NÃO deve ser enviada nos query params 5ms
+ ✓ src/__tests__/features/customers/services/customersApi.test.ts > customersApi Service > Técnica: Análise do Valor Limite (BVA) e EP - Parâmetro de Busca > Limite Válido: busca com 2 ou mais caracteres deve ser incluída com trim() 1ms
+ ✓ src/__tests__/features/customers/services/customersApi.test.ts > customersApi Service > Técnica: Análise do Valor Limite (BVA) e EP - Parâmetro de Busca > deve usar valores de paginação customizados quando fornecidos 3ms
+ ✓ src/__tests__/features/customers/services/customersApi.test.ts > customersApi Service > createCustomer & getCustomerById > createCustomer deve disparar POST para /api/clientes 1ms
+ ✓ src/__tests__/features/customers/services/customersApi.test.ts > customersApi Service > createCustomer & getCustomerById > getCustomerById deve disparar GET para /api/clientes/:id 1ms
+ ✓ src/__tests__/features/customers/services/customersApi.test.ts > customersApi Service > createCustomer & getCustomerById > getCustomerOrders deve disparar GET para /clientes/:id/orders usando baseURL padrão da API 1ms
+ ✓ src/__tests__/features/catalog/utils/filters.test.ts > filterByStatus Utility > Técnica: Tabela de Decisão - Filtro de Status Ativo/Inativo > Regra 1: Filtro ALL deve retornar true para ativos e inativos 2ms
+ ✓ src/__tests__/features/catalog/utils/filters.test.ts > filterByStatus Utility > Técnica: Tabela de Decisão - Filtro de Status Ativo/Inativo > Regra 2: Filtro ACTIVE deve retornar true para ativos e false para inativos 1ms
+ ✓ src/__tests__/features/catalog/utils/filters.test.ts > filterByStatus Utility > Técnica: Tabela de Decisão - Filtro de Status Ativo/Inativo > Regra 3: Filtro INACTIVE deve retornar false para ativos e true para inativos 0ms
+ ✓ src/__tests__/features/catalog/utils/filters.test.ts > filterByStatus Utility > Técnica: Tabela de Decisão - Filtro de Status Ativo/Inativo > Regra 4: Item com active undefined tratado como inativo 0ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 1: AxiosError com mapa de erros de validação (data.errors) deve retornar o primeiro erro 3ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 2: AxiosError com mensagem explícita no payload (data.message) 1ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 3: AxiosError com campo error no payload (data.error) 1ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 4: AxiosError sem data com status 404 deve retornar mensagem padrão amigável 1ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 5: AxiosError sem data com status 500 deve retornar mensagem de erro interno 1ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 6: AxiosError sem resposta ou status não mapeado usa defaultMessage 1ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 7: Instância padrão de Error do JS retorna a mensagem do erro 0ms
+ ✓ src/__tests__/utils/error.test.ts > parseApiError Utility > Técnica: Tabela de Decisão - Tratamento de Tipos de Erro e Payloads > Regra 8: Valor desconhecido (string, objeto aleatório, null) retorna defaultMessage 0ms
+
+ Test Files  59 passed (59)
+      Tests  520 passed (520)
+   Start at  10:48:04
+   Duration  57.94s (environment 58%, setup 21%, import 10%, tests 7%, transform 2%, worker 1%)
+
+Environment  happy-dom was created 59 times · 207.38s total, 58% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/italo/.gemini/antigravity/brain/736b047a-319a-4fe7-82aa-293f7ea06fef/scratch/vitest_italo.json

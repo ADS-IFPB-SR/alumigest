@@ -1,0 +1,4463 @@
+Running 40 BE classes
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< br.edu.ifpb:alumigest >------------------------
+[INFO] Building AlumiGest Backend 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ alumigest ---
+[INFO] argLine set to -javaagent:C:\\Users\\italo\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\italo\\.gemini\\antigravity\\brain\\736b047a-319a-4fe7-82aa-293f7ea06fef\\scratch\\alumigest\\backend\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ alumigest ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 28 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ alumigest ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ alumigest ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ alumigest ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ alumigest ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.edu.ifpb.alumigest.budgets.calculator.FilmQuantityCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.calculator.FilmQuantityCalculatorTest$CalculateTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.567 s -- in br.edu.ifpb.alumigest.budgets.calculator.FilmQuantityCalculatorTest$CalculateTests
+[INFO] Running br.edu.ifpb.alumigest.budgets.calculator.FilmQuantityCalculatorTest$CategoryTypeTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in br.edu.ifpb.alumigest.budgets.calculator.FilmQuantityCalculatorTest$CategoryTypeTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.705 s -- in br.edu.ifpb.alumigest.budgets.calculator.FilmQuantityCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.calculator.HardwareQuantityCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.calculator.HardwareQuantityCalculatorTest$CalculateTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in br.edu.ifpb.alumigest.budgets.calculator.HardwareQuantityCalculatorTest$CalculateTests
+[INFO] Running br.edu.ifpb.alumigest.budgets.calculator.HardwareQuantityCalculatorTest$CategoryTypeTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in br.edu.ifpb.alumigest.budgets.calculator.HardwareQuantityCalculatorTest$CategoryTypeTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in br.edu.ifpb.alumigest.budgets.calculator.HardwareQuantityCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.domain.BudgetTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.155 s -- in br.edu.ifpb.alumigest.budgets.domain.BudgetTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest$MapperTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.054 s -- in br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest$MapperTests
+[INFO] Running br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest$ExpirationDomainRuleTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest$ExpirationDomainRuleTests
+[INFO] Running br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest$JsonSerializationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.273 s -- in br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest$JsonSerializationTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.395 s -- in br.edu.ifpb.alumigest.budgets.dto.BudgetSummaryResponseDTOTest
+[INFO] Running br.edu.ifpb.alumigest.budgets.dto.DiscountRequestTest
+10:48:30.724 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.2.Final
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.055 s -- in br.edu.ifpb.alumigest.budgets.dto.DiscountRequestTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$InactivateTests
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+10:48:36.676 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:36.676 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:36.698 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 18 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.025 s -- in br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$InactivateTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$UpdatePriceTests
+10:48:37.225 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:37.228 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:37.228 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+10:48:37.998 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:37.999 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:37.999 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.987 s -- in br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$UpdatePriceTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$ListActiveTests
+10:48:38.205 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:38.205 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:38.205 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$ListActiveTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$CreateTests
+10:48:38.360 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:38.360 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:38.360 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+10:48:38.578 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:38.578 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:38.578 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.355 s -- in br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest$CreateTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.516 s -- in br.edu.ifpb.alumigest.catalog.controller.FilmControllerTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$DeleteTests
+10:48:38.831 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:38.831 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:38.831 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.181 s -- in br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$DeleteTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$UpdatePriceTests
+10:48:38.898 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:38.898 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:38.898 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$UpdatePriceTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$FindByIdTests
+10:48:39.048 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.048 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.048 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+10:48:39.159 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.159 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.160 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$FindByIdTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$FindAllTests
+10:48:39.239 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.239 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.241 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+10:48:39.338 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.339 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.339 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+10:48:39.437 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.439 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.439 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+10:48:39.522 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.522 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.523 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.367 s -- in br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$FindAllTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$CreateTests
+10:48:39.596 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.596 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.597 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+10:48:39.735 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+10:48:39.735 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+10:48:39.736 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.276 s -- in br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest$CreateTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.177 s -- in br.edu.ifpb.alumigest.catalog.controller.HardwareControllerTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.FilmMapperTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.FilmMapperTest$ToResponseTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in br.edu.ifpb.alumigest.catalog.mapper.FilmMapperTest$ToResponseTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.FilmMapperTest$ToEntityTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in br.edu.ifpb.alumigest.catalog.mapper.FilmMapperTest$ToEntityTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in br.edu.ifpb.alumigest.catalog.mapper.FilmMapperTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest$AttributesJsonTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest$AttributesJsonTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest$ToResponseTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest$ToResponseTests
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest$ToEntityTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest$ToEntityTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in br.edu.ifpb.alumigest.catalog.mapper.HardwareMapperTest
+[INFO] Running br.edu.ifpb.alumigest.catalog.mapper.ProductMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in br.edu.ifpb.alumigest.catalog.mapper.ProductMapperTest
+[INFO] Running br.edu.ifpb.alumigest.common.exception.GlobalExceptionHandlerTest
+10:48:40.498 [main] WARN br.edu.ifpb.alumigest.common.exception.GlobalExceptionHandler -- Viola��o de integridade na requisi��o /api/v1/test: Duplicidade de chave
+10:48:40.533 [main] WARN br.edu.ifpb.alumigest.common.exception.GlobalExceptionHandler -- Erro de leitura/desserializa��o JSON na requisi��o /api/v1/test: JSON parse error
+10:48:40.539 [main] ERROR br.edu.ifpb.alumigest.common.exception.GlobalExceptionHandler -- Exce��o n�o tratada na requisi��o /api/v1/test: 
+java.lang.RuntimeException: Erro inesperado
+	at br.edu.ifpb.alumigest.common.exception.GlobalExceptionHandlerTest.handleGeneralException_ShouldReturn500(GlobalExceptionHandlerTest.java:110)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:767)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$8(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.527 s -- in br.edu.ifpb.alumigest.common.exception.GlobalExceptionHandlerTest
+[INFO] Running br.edu.ifpb.alumigest.orders.controller.OrderCancellationTransactionIntegrationTest
+10:48:40.699 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.edu.ifpb.alumigest.orders.controller.OrderCancellationTransactionIntegrationTest]: OrderCancellationTransactionIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:48:41.211 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.edu.ifpb.alumigest.AlumiGestApplication for test class br.edu.ifpb.alumigest.orders.controller.OrderCancellationTransactionIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-04T10:48:42.945-03:00  INFO 6420 --- [alumigest-backend] [           main] erCancellationTransactionIntegrationTest : Starting OrderCancellationTransactionIntegrationTest using Java 21.0.11 with PID 6420 (started by italo in C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\backend)
+2026-12-04T10:48:42.945-03:00 DEBUG 6420 --- [alumigest-backend] [           main] erCancellationTransactionIntegrationTest : Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-12-04T10:48:42.945-03:00  INFO 6420 --- [alumigest-backend] [           main] erCancellationTransactionIntegrationTest : The following 1 profile is active: "test"
+2026-12-04T10:48:52.402-03:00  WARN 6420 --- [alumigest-backend] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+Hibernate: 
+    drop table if exists tb_budget_item_options cascade 
+Hibernate: 
+    drop table if exists tb_budget_items cascade 
+Hibernate: 
+    drop table if exists tb_budgets cascade 
+Hibernate: 
+    drop table if exists tb_clients cascade 
+Hibernate: 
+    drop table if exists tb_material_groups cascade 
+Hibernate: 
+    drop table if exists tb_materials cascade 
+Hibernate: 
+    drop table if exists tb_order_item_options cascade 
+Hibernate: 
+    drop table if exists tb_order_items cascade 
+Hibernate: 
+    drop table if exists tb_orders cascade 
+Hibernate: 
+    drop table if exists tb_part_sale_items cascade 
+Hibernate: 
+    drop table if exists tb_part_sales cascade 
+Hibernate: 
+    drop table if exists tb_products cascade 
+Hibernate: 
+    drop table if exists tb_stock_items cascade 
+Hibernate: 
+    drop table if exists tb_stock_movements cascade 
+Hibernate: 
+    create table tb_budget_item_options (
+        quantity numeric(10,2) not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        budget_item_id uuid not null,
+        id uuid not null,
+        material_id uuid not null,
+        unit_measure varchar(20) not null,
+        selected_color varchar(50),
+        selected_type varchar(100),
+        material_name varchar(150) not null,
+        category_type enum ('FILM','GLASS','HARDWARE','PROFILE','ROLLERS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_budget_items (
+        height_mm numeric(8,2) not null,
+        labor_cost numeric(12,2) not null,
+        quantity integer not null,
+        subtotal numeric(12,2) not null,
+        width_mm numeric(8,2) not null,
+        budget_id uuid not null,
+        id uuid not null,
+        product_id uuid not null,
+        template_type varchar(50),
+        product_name varchar(150) not null,
+        notes TEXT,
+        drilling_config jsonb,
+        handle_config jsonb,
+        template_config jsonb,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_budgets (
+        discount_percent numeric(5,2),
+        discount_value numeric(12,2),
+        subtotal numeric(12,2) not null,
+        total numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        valid_until timestamp(6) with time zone not null,
+        client_id uuid not null,
+        id uuid not null,
+        code varchar(50) not null unique,
+        notes TEXT,
+        payment_notes TEXT,
+        payment_condition enum ('A_COMBINAR','A_VISTA_PIX','CARTAO_12X','ENTRADA_50_SALDO_ENTREGA'),
+        status enum ('APPROVED','CANCELLED','DRAFT','EXPIRED','REJECTED','SENT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_clients (
+        is_active boolean not null,
+        state varchar(2),
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        zip_code varchar(10),
+        id uuid not null,
+        document_number varchar(20),
+        number varchar(20),
+        phone varchar(20),
+        city varchar(100),
+        complement varchar(100),
+        email varchar(100),
+        neighborhood varchar(100),
+        full_name varchar(150) not null,
+        street varchar(150),
+        notes TEXT,
+        person_type enum ('FISICA','JURIDICA') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_material_groups (
+        is_active boolean not null,
+        is_system_default boolean not null,
+        created_at timestamp(6) with time zone not null,
+        id uuid not null,
+        code varchar(50) not null unique,
+        name varchar(100) not null,
+        description TEXT,
+        calculation_type enum ('LINEAR_METER','PAIR','SQUARE_METER','UNIT','WEIGHT_KG') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_materials (
+        cost_price numeric(12,2) not null,
+        is_active boolean not null,
+        is_handle boolean not null,
+        max_height_mm numeric(10,2),
+        max_width_mm numeric(10,2),
+        sale_price numeric(12,2) not null,
+        standard_length_m numeric(6,2),
+        thickness_mm numeric(6,2),
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        ncm_code varchar(10),
+        group_id uuid not null,
+        id uuid not null,
+        color_finish varchar(50),
+        family_code varchar(50),
+        sku_code varchar(50),
+        commercial_reference varchar(100),
+        name varchar(150) not null,
+        attributes_json json,
+        unit_measure enum ('BARRA_3M','BARRA_6M','KG','LITRO','M2','METRO','PAR','UN') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_order_item_options (
+        quantity numeric(10,2) not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        id uuid not null,
+        material_id uuid,
+        order_item_id uuid not null,
+        unit_measure varchar(20) not null,
+        category_type varchar(50) not null,
+        selected_color varchar(50),
+        selected_type varchar(100),
+        material_name varchar(150) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_order_items (
+        altura_mm integer not null,
+        largura_mm integer not null,
+        ordem integer not null,
+        quantidade integer not null,
+        valor_total numeric(12,2) not null,
+        valor_unitario numeric(12,2) not null,
+        id uuid not null,
+        order_id uuid not null,
+        product_id uuid,
+        orientacao_abertura varchar(30),
+        cor_aluminio varchar(50),
+        tipo_vidro varchar(100),
+        descricao varchar(300) not null,
+        ferragens TEXT,
+        drilling_config jsonb,
+        handle_config jsonb,
+        template_config jsonb,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_orders (
+        ativo boolean not null,
+        data_aprovacao date not null,
+        data_conclusao date,
+        data_previsao_entrega date not null,
+        taxa_frete numeric(12,2) not null,
+        taxa_instalacao numeric(12,2) not null,
+        valor_bruto numeric(12,2) not null,
+        valor_desconto numeric(12,2) not null,
+        valor_liquido numeric(12,2) not null,
+        valor_mao_de_obra numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        cliente_id uuid,
+        id uuid not null,
+        orcamento_id uuid not null,
+        cliente_telefone varchar(20),
+        codigo varchar(20) not null unique,
+        condicao_pagamento varchar(30),
+        cliente_nome varchar(200) not null,
+        cliente_endereco TEXT,
+        justificativa_cancelamento TEXT,
+        observacoes TEXT,
+        observacoes_pagamento TEXT,
+        canal_aprovacao enum ('EMAIL','OUTRO','PRESENCIAL','TELEFONE','WHATSAPP') not null,
+        status enum ('CANCELLED','COMPLETED','CREATED','IN_PRODUCTION','WAITING_PRODUCTION') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_part_sale_items (
+        calculated_unit_measure numeric(10,4) not null,
+        height_mm integer,
+        loss_factor numeric(6,4),
+        quantity integer not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        width_mm integer,
+        id uuid not null,
+        material_id uuid not null,
+        part_sale_id uuid not null,
+        material_type enum ('FILM','GLASS','HARDWARE','PROFILE','ROLLERS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_part_sales (
+        discount_amount numeric(12,2),
+        subtotal_amount numeric(12,2) not null,
+        total_amount numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        client_id uuid not null,
+        id uuid not null,
+        code varchar(30) not null unique,
+        status enum ('APPROVED','CANCELLED','DRAFT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_products (
+        is_active boolean not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        id uuid not null,
+        name varchar(150) not null,
+        category_requirements jsonb,
+        template_config jsonb,
+        template_type enum ('AWNING_WINDOW_1F','AWNING_WINDOW_1F_INV','DRAWER','DRAWER_FRONT','FIXED_GLASS_FACADE','FIXED_PANEL','FRONT_DRAWER','GLASS_BOX_CORNER','GLASS_BOX_FRONTAL','MAXIM_AR_WINDOW','PIVOTING_DOOR','SLIDING','SLIDING_DOOR_1F','SLIDING_DOOR_2F','SLIDING_DOOR_3F','SLIDING_DOOR_4F','SLIDING_WINDOW_2F','SLIDING_WINDOW_4F','SWING','SWING_DOOR_1F','SWING_DOOR_2F','TILT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_stock_items (
+        available_quantity numeric(14,4) not null,
+        minimum_stock numeric(14,4) not null,
+        physical_quantity numeric(14,4) not null,
+        reserved_quantity numeric(14,4) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        id uuid not null,
+        material_id uuid not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_stock_movements (
+        new_physical_quantity numeric(14,4) not null,
+        new_reserved_quantity numeric(14,4) not null,
+        previous_physical_quantity numeric(14,4) not null,
+        previous_reserved_quantity numeric(14,4) not null,
+        quantity numeric(14,4) not null,
+        unit_cost numeric(12,2),
+        created_at timestamp(6) with time zone not null,
+        id uuid not null,
+        material_id uuid not null,
+        order_id uuid,
+        stock_item_id uuid not null,
+        reference_document varchar(100),
+        registered_by varchar(150),
+        supplier varchar(150),
+        reason TEXT,
+        type enum ('MANUAL_ADJUSTMENT','PRODUCTION_OUTFLOW','PRODUCTION_RESERVATION','PURCHASE_ENTRY','RESERVATION_CANCELLATION','SCRAP_LOSS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists tb_budget_item_options 
+       add constraint FKsq8ax6ur82pku20wv8ky8cvf 
+       foreign key (budget_item_id) 
+       references tb_budget_items
+Hibernate: 
+    alter table if exists tb_budget_item_options 
+       add constraint FKgq8ux1ey82da2lhlqgmv0nmve 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_budget_items 
+       add constraint FK7berato6cl607uu2cf6bfbbwv 
+       foreign key (budget_id) 
+       references tb_budgets
+Hibernate: 
+    alter table if exists tb_budget_items 
+       add constraint FK9qhvwk1fvr6how0sn5s0buu8s 
+       foreign key (product_id) 
+       references tb_products
+Hibernate: 
+    alter table if exists tb_budgets 
+       add constraint FKkh25lgc517d4fe14bakpfnrq8 
+       foreign key (client_id) 
+       references tb_clients
+Hibernate: 
+    alter table if exists tb_materials 
+       add constraint FKrq3r6v7epb5yl9oej4f6e7nbi 
+       foreign key (group_id) 
+       references tb_material_groups
+Hibernate: 
+    alter table if exists tb_order_item_options 
+       add constraint FK6880b6blbjuacofjxkjtyyx3g 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_order_item_options 
+       add constraint FKou9x0q8embra9neascupraljv 
+       foreign key (order_item_id) 
+       references tb_order_items
+Hibernate: 
+    alter table if exists tb_order_items 
+       add constraint FKr9uuphipacrs0n0qi7vyxba4q 
+       foreign key (order_id) 
+       references tb_orders
+Hibernate: 
+    alter table if exists tb_order_items 
+       add constraint FKsfeg5hsfxv6v5vlcham57bibu 
+       foreign key (product_id) 
+       references tb_products
+Hibernate: 
+    alter table if exists tb_orders 
+       add constraint FKhxfuod6b0biwx550mj0kr92y6 
+       foreign key (cliente_id) 
+       references tb_clients
+Hibernate: 
+    alter table if exists tb_part_sale_items 
+       add constraint FKgaxc9tmlrbf1ht3l8o10udldt 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_part_sale_items 
+       add constraint FK8j3hi0apvdo98aca379c1qd23 
+       foreign key (part_sale_id) 
+       references tb_part_sales
+Hibernate: 
+    alter table if exists tb_stock_items 
+       add constraint FKn8co7603s97eg3bpqwpaliom5 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_stock_movements 
+       add constraint FK7wl1mv2hl867m2ohp4tmebhya 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_stock_movements 
+       add constraint FKolsqpkww1chp3pky2biklxia4 
+       foreign key (stock_item_id) 
+       references tb_stock_items
+2026-12-04T10:49:06.358-03:00  INFO 6420 --- [alumigest-backend] [           main] erCancellationTransactionIntegrationTest : Started OrderCancellationTransactionIntegrationTest in 24.737 seconds (process running for 42.794)
+2026-12-04T10:49:06.358-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.alumigest.common.TestDataSeeder    : Iniciando TestDataSeeder para ambiente de teste...
+2026-12-04T10:49:06.389-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.alumigest.common.TestDataSeeder    : Populando grupos nativos de materiais...
+2026-12-04T10:49:06.405-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.alumigest.common.TestDataSeeder    : Populando cat�logo de materiais padr�o...
+2026-12-04T10:49:06.420-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.alumigest.common.TestDataSeeder    : Populando produtos/templates de esquadrias...
+2026-12-04T10:49:06.441-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.alumigest.common.TestDataSeeder    : Populando clientes padr�o para testes de or�amento...
+2026-12-04T10:49:06.442-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.alumigest.common.TestDataSeeder    : TestDataSeeder conclu�do com sucesso!
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_clients c1_0 
+            on c1_0.id=o1_0.cliente_id 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.id=?
+Hibernate: 
+    update
+        tb_orders 
+    set
+        ativo=?,
+        canal_aprovacao=?,
+        cliente_id=?,
+        cliente_endereco=?,
+        cliente_nome=?,
+        cliente_telefone=?,
+        codigo=?,
+        condicao_pagamento=?,
+        data_aprovacao=?,
+        data_conclusao=?,
+        data_previsao_entrega=?,
+        justificativa_cancelamento=?,
+        observacoes=?,
+        observacoes_pagamento=?,
+        orcamento_id=?,
+        status=?,
+        taxa_frete=?,
+        taxa_instalacao=?,
+        updated_at=?,
+        valor_bruto=?,
+        valor_desconto=?,
+        valor_liquido=?,
+        valor_mao_de_obra=? 
+    where
+        id=?
+2026-12-04T10:49:06.799-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.s.s.StockOrderEventListener      : Estornando reservas de estoque para O.S. cancelada: 06c80cf7-49b5-4d8f-b39b-4408c0c7c4f6
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_clients c1_0 
+            on c1_0.id=o1_0.cliente_id 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        sm1_0.id,
+        sm1_0.created_at,
+        sm1_0.material_id,
+        sm1_0.new_physical_quantity,
+        sm1_0.new_reserved_quantity,
+        sm1_0.order_id,
+        sm1_0.previous_physical_quantity,
+        sm1_0.previous_reserved_quantity,
+        sm1_0.quantity,
+        sm1_0.reason,
+        sm1_0.reference_document,
+        sm1_0.registered_by,
+        sm1_0.stock_item_id,
+        sm1_0.supplier,
+        sm1_0.type,
+        sm1_0.unit_cost 
+    from
+        tb_stock_movements sm1_0 
+    where
+        sm1_0.order_id=? 
+    order by
+        sm1_0.created_at
+2026-12-04T10:49:06.830-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.stock.service.StockService       : Nenhuma reserva pendente (RESERVATION_CANCELLATION) para a O.S. OS-TX-b0daa579.
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+2026-12-04T10:49:06.830-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.budgets.service.BudgetService    : Or�amento ID 3c88a82b-3a1d-4a73-9e5e-714681be3ab5 n�o encontrado ao processar cancelamento de OS vinculada.
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario 
+    from
+        tb_order_items i1_0 
+    where
+        i1_0.order_id=?
+Hibernate: 
+    delete 
+    from
+        tb_orders 
+    where
+        id=?
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_budgets
+        (client_id, code, created_at, discount_percent, discount_value, notes, payment_condition, payment_notes, status, subtotal, total, updated_at, valid_until, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_clients c1_0 
+            on c1_0.id=o1_0.cliente_id 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.id=?
+Hibernate: 
+    update
+        tb_orders 
+    set
+        ativo=?,
+        canal_aprovacao=?,
+        cliente_id=?,
+        cliente_endereco=?,
+        cliente_nome=?,
+        cliente_telefone=?,
+        codigo=?,
+        condicao_pagamento=?,
+        data_aprovacao=?,
+        data_conclusao=?,
+        data_previsao_entrega=?,
+        justificativa_cancelamento=?,
+        observacoes=?,
+        observacoes_pagamento=?,
+        orcamento_id=?,
+        status=?,
+        taxa_frete=?,
+        taxa_instalacao=?,
+        updated_at=?,
+        valor_bruto=?,
+        valor_desconto=?,
+        valor_liquido=?,
+        valor_mao_de_obra=? 
+    where
+        id=?
+2026-12-04T10:49:06.932-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.s.s.StockOrderEventListener      : Estornando reservas de estoque para O.S. cancelada: 196f80ec-287a-450e-9417-6e097ad0b554
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_clients c1_0 
+            on c1_0.id=o1_0.cliente_id 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        sm1_0.id,
+        sm1_0.created_at,
+        sm1_0.material_id,
+        sm1_0.new_physical_quantity,
+        sm1_0.new_reserved_quantity,
+        sm1_0.order_id,
+        sm1_0.previous_physical_quantity,
+        sm1_0.previous_reserved_quantity,
+        sm1_0.quantity,
+        sm1_0.reason,
+        sm1_0.reference_document,
+        sm1_0.registered_by,
+        sm1_0.stock_item_id,
+        sm1_0.supplier,
+        sm1_0.type,
+        sm1_0.unit_cost 
+    from
+        tb_stock_movements sm1_0 
+    where
+        sm1_0.order_id=? 
+    order by
+        sm1_0.created_at
+2026-12-04T10:49:06.940-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.stock.service.StockService       : Nenhuma reserva pendente (RESERVATION_CANCELLATION) para a O.S. OS-TX-80b8a486.
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.orcamento_id=? 
+    order by
+        o1_0.created_at desc,
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc,
+        o1_0.id desc 
+    fetch
+        first ? rows only
+2026-12-04T10:49:06.958-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.b.s.BudgetOrderEventListener     : Or�amento ID 159035a5-4f94-4727-9c5f-206179a5efc9 reaberto para DRAFT ap�s cancelamento da OS.
+Hibernate: 
+    update
+        tb_budgets 
+    set
+        client_id=?,
+        code=?,
+        discount_percent=?,
+        discount_value=?,
+        notes=?,
+        payment_condition=?,
+        payment_notes=?,
+        status=?,
+        subtotal=?,
+        total=?,
+        updated_at=?,
+        valid_until=? 
+    where
+        id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario 
+    from
+        tb_order_items i1_0 
+    where
+        i1_0.order_id=?
+Hibernate: 
+    delete 
+    from
+        tb_orders 
+    where
+        id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        i1_0.budget_id,
+        i1_0.id,
+        i1_0.drilling_config,
+        i1_0.handle_config,
+        i1_0.height_mm,
+        i1_0.labor_cost,
+        i1_0.notes,
+        i1_0.product_id,
+        i1_0.product_name,
+        i1_0.quantity,
+        i1_0.subtotal,
+        i1_0.template_config,
+        i1_0.template_type,
+        i1_0.width_mm 
+    from
+        tb_budget_items i1_0 
+    where
+        i1_0.budget_id=?
+Hibernate: 
+    delete 
+    from
+        tb_budgets 
+    where
+        id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    delete 
+    from
+        tb_clients 
+    where
+        id=?
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_budgets
+        (client_id, code, created_at, discount_percent, discount_value, notes, payment_condition, payment_notes, status, subtotal, total, updated_at, valid_until, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_clients c1_0 
+            on c1_0.id=o1_0.cliente_id 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.id=?
+Hibernate: 
+    update
+        tb_orders 
+    set
+        ativo=?,
+        canal_aprovacao=?,
+        cliente_id=?,
+        cliente_endereco=?,
+        cliente_nome=?,
+        cliente_telefone=?,
+        codigo=?,
+        condicao_pagamento=?,
+        data_aprovacao=?,
+        data_conclusao=?,
+        data_previsao_entrega=?,
+        justificativa_cancelamento=?,
+        observacoes=?,
+        observacoes_pagamento=?,
+        orcamento_id=?,
+        status=?,
+        taxa_frete=?,
+        taxa_instalacao=?,
+        updated_at=?,
+        valor_bruto=?,
+        valor_desconto=?,
+        valor_liquido=?,
+        valor_mao_de_obra=? 
+    where
+        id=?
+2026-12-04T10:49:07.020-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.s.s.StockOrderEventListener      : Estornando reservas de estoque para O.S. cancelada: 12fa853b-89ab-463b-b4c8-9a2c919d7214
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_clients c1_0 
+            on c1_0.id=o1_0.cliente_id 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        sm1_0.id,
+        sm1_0.created_at,
+        sm1_0.material_id,
+        sm1_0.new_physical_quantity,
+        sm1_0.new_reserved_quantity,
+        sm1_0.order_id,
+        sm1_0.previous_physical_quantity,
+        sm1_0.previous_reserved_quantity,
+        sm1_0.quantity,
+        sm1_0.reason,
+        sm1_0.reference_document,
+        sm1_0.registered_by,
+        sm1_0.stock_item_id,
+        sm1_0.supplier,
+        sm1_0.type,
+        sm1_0.unit_cost 
+    from
+        tb_stock_movements sm1_0 
+    where
+        sm1_0.order_id=? 
+    order by
+        sm1_0.created_at
+2026-12-04T10:49:07.024-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.stock.service.StockService       : Nenhuma reserva pendente (RESERVATION_CANCELLATION) para a O.S. OS-TX-55bed937.
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+2026-12-04T10:49:07.030-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.budgets.service.BudgetService    : Or�amento ID 4ca905e9-9fbe-4bc7-a391-a2b03b9fe27b n�o foi reaberto ap�s cancelamento da OS pois est� em status DRAFT.
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario 
+    from
+        tb_order_items i1_0 
+    where
+        i1_0.order_id=?
+Hibernate: 
+    delete 
+    from
+        tb_orders 
+    where
+        id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.client_id,
+        b1_0.code,
+        b1_0.created_at,
+        b1_0.discount_percent,
+        b1_0.discount_value,
+        b1_0.notes,
+        b1_0.payment_condition,
+        b1_0.payment_notes,
+        b1_0.status,
+        b1_0.subtotal,
+        b1_0.total,
+        b1_0.updated_at,
+        b1_0.valid_until 
+    from
+        tb_budgets b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        i1_0.budget_id,
+        i1_0.id,
+        i1_0.drilling_config,
+        i1_0.handle_config,
+        i1_0.height_mm,
+        i1_0.labor_cost,
+        i1_0.notes,
+        i1_0.product_id,
+        i1_0.product_name,
+        i1_0.quantity,
+        i1_0.subtotal,
+        i1_0.template_config,
+        i1_0.template_type,
+        i1_0.width_mm 
+    from
+        tb_budget_items i1_0 
+    where
+        i1_0.budget_id=?
+Hibernate: 
+    delete 
+    from
+        tb_budgets 
+    where
+        id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    delete 
+    from
+        tb_clients 
+    where
+        id=?
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.50 s -- in br.edu.ifpb.alumigest.orders.controller.OrderCancellationTransactionIntegrationTest
+[INFO] Running br.edu.ifpb.alumigest.orders.domain.ApprovalChannelTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in br.edu.ifpb.alumigest.orders.domain.ApprovalChannelTest
+[INFO] Running br.edu.ifpb.alumigest.orders.domain.OrderItemTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in br.edu.ifpb.alumigest.orders.domain.OrderItemTest
+[INFO] Running br.edu.ifpb.alumigest.orders.domain.OrderStatusTest
+[INFO] Running br.edu.ifpb.alumigest.orders.domain.OrderStatusTest$FromStringTests
+[INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in br.edu.ifpb.alumigest.orders.domain.OrderStatusTest$FromStringTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s -- in br.edu.ifpb.alumigest.orders.domain.OrderStatusTest
+[INFO] Running br.edu.ifpb.alumigest.orders.domain.OrderTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in br.edu.ifpb.alumigest.orders.domain.OrderTest
+[INFO] Running br.edu.ifpb.alumigest.orders.mapper.OrderMapperTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in br.edu.ifpb.alumigest.orders.mapper.OrderMapperTest
+[INFO] Running br.edu.ifpb.alumigest.orders.repository.OrderItemRepositoryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-04T10:49:07.492-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.o.r.OrderItemRepositoryTest      : Starting OrderItemRepositoryTest using Java 21.0.11 with PID 6420 (started by italo in C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\backend)
+2026-12-04T10:49:07.492-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.o.r.OrderItemRepositoryTest      : Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-12-04T10:49:07.492-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.o.r.OrderItemRepositoryTest      : The following 1 profile is active: "test"
+2026-12-04T10:49:08.150-03:00  WARN 6420 --- [alumigest-backend] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+Hibernate: 
+    drop table if exists tb_budget_item_options cascade 
+Hibernate: 
+    drop table if exists tb_budget_items cascade 
+Hibernate: 
+    drop table if exists tb_budgets cascade 
+Hibernate: 
+    drop table if exists tb_clients cascade 
+Hibernate: 
+    drop table if exists tb_material_groups cascade 
+Hibernate: 
+    drop table if exists tb_materials cascade 
+Hibernate: 
+    drop table if exists tb_order_item_options cascade 
+Hibernate: 
+    drop table if exists tb_order_items cascade 
+Hibernate: 
+    drop table if exists tb_orders cascade 
+Hibernate: 
+    drop table if exists tb_part_sale_items cascade 
+Hibernate: 
+    drop table if exists tb_part_sales cascade 
+Hibernate: 
+    drop table if exists tb_products cascade 
+Hibernate: 
+    drop table if exists tb_stock_items cascade 
+Hibernate: 
+    drop table if exists tb_stock_movements cascade 
+Hibernate: 
+    create table tb_budget_item_options (
+        quantity numeric(10,2) not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        budget_item_id uuid not null,
+        id uuid not null,
+        material_id uuid not null,
+        unit_measure varchar(20) not null,
+        selected_color varchar(50),
+        selected_type varchar(100),
+        material_name varchar(150) not null,
+        category_type enum ('FILM','GLASS','HARDWARE','PROFILE','ROLLERS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_budget_items (
+        height_mm numeric(8,2) not null,
+        labor_cost numeric(12,2) not null,
+        quantity integer not null,
+        subtotal numeric(12,2) not null,
+        width_mm numeric(8,2) not null,
+        budget_id uuid not null,
+        id uuid not null,
+        product_id uuid not null,
+        template_type varchar(50),
+        product_name varchar(150) not null,
+        notes TEXT,
+        drilling_config jsonb,
+        handle_config jsonb,
+        template_config jsonb,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_budgets (
+        discount_percent numeric(5,2),
+        discount_value numeric(12,2),
+        subtotal numeric(12,2) not null,
+        total numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        valid_until timestamp(6) with time zone not null,
+        client_id uuid not null,
+        id uuid not null,
+        code varchar(50) not null unique,
+        notes TEXT,
+        payment_notes TEXT,
+        payment_condition enum ('A_COMBINAR','A_VISTA_PIX','CARTAO_12X','ENTRADA_50_SALDO_ENTREGA'),
+        status enum ('APPROVED','CANCELLED','DRAFT','EXPIRED','REJECTED','SENT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_clients (
+        is_active boolean not null,
+        state varchar(2),
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        zip_code varchar(10),
+        id uuid not null,
+        document_number varchar(20),
+        number varchar(20),
+        phone varchar(20),
+        city varchar(100),
+        complement varchar(100),
+        email varchar(100),
+        neighborhood varchar(100),
+        full_name varchar(150) not null,
+        street varchar(150),
+        notes TEXT,
+        person_type enum ('FISICA','JURIDICA') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_material_groups (
+        is_active boolean not null,
+        is_system_default boolean not null,
+        created_at timestamp(6) with time zone not null,
+        id uuid not null,
+        code varchar(50) not null unique,
+        name varchar(100) not null,
+        description TEXT,
+        calculation_type enum ('LINEAR_METER','PAIR','SQUARE_METER','UNIT','WEIGHT_KG') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_materials (
+        cost_price numeric(12,2) not null,
+        is_active boolean not null,
+        is_handle boolean not null,
+        max_height_mm numeric(10,2),
+        max_width_mm numeric(10,2),
+        sale_price numeric(12,2) not null,
+        standard_length_m numeric(6,2),
+        thickness_mm numeric(6,2),
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        ncm_code varchar(10),
+        group_id uuid not null,
+        id uuid not null,
+        color_finish varchar(50),
+        family_code varchar(50),
+        sku_code varchar(50),
+        commercial_reference varchar(100),
+        name varchar(150) not null,
+        attributes_json json,
+        unit_measure enum ('BARRA_3M','BARRA_6M','KG','LITRO','M2','METRO','PAR','UN') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_order_item_options (
+        quantity numeric(10,2) not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        id uuid not null,
+        material_id uuid,
+        order_item_id uuid not null,
+        unit_measure varchar(20) not null,
+        category_type varchar(50) not null,
+        selected_color varchar(50),
+        selected_type varchar(100),
+        material_name varchar(150) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_order_items (
+        altura_mm integer not null,
+        largura_mm integer not null,
+        ordem integer not null,
+        quantidade integer not null,
+        valor_total numeric(12,2) not null,
+        valor_unitario numeric(12,2) not null,
+        id uuid not null,
+        order_id uuid not null,
+        product_id uuid,
+        orientacao_abertura varchar(30),
+        cor_aluminio varchar(50),
+        tipo_vidro varchar(100),
+        descricao varchar(300) not null,
+        ferragens TEXT,
+        drilling_config jsonb,
+        handle_config jsonb,
+        template_config jsonb,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_orders (
+        ativo boolean not null,
+        data_aprovacao date not null,
+        data_conclusao date,
+        data_previsao_entrega date not null,
+        taxa_frete numeric(12,2) not null,
+        taxa_instalacao numeric(12,2) not null,
+        valor_bruto numeric(12,2) not null,
+        valor_desconto numeric(12,2) not null,
+        valor_liquido numeric(12,2) not null,
+        valor_mao_de_obra numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        cliente_id uuid,
+        id uuid not null,
+        orcamento_id uuid not null,
+        cliente_telefone varchar(20),
+        codigo varchar(20) not null unique,
+        condicao_pagamento varchar(30),
+        cliente_nome varchar(200) not null,
+        cliente_endereco TEXT,
+        justificativa_cancelamento TEXT,
+        observacoes TEXT,
+        observacoes_pagamento TEXT,
+        canal_aprovacao enum ('EMAIL','OUTRO','PRESENCIAL','TELEFONE','WHATSAPP') not null,
+        status enum ('CANCELLED','COMPLETED','CREATED','IN_PRODUCTION','WAITING_PRODUCTION') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_part_sale_items (
+        calculated_unit_measure numeric(10,4) not null,
+        height_mm integer,
+        loss_factor numeric(6,4),
+        quantity integer not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        width_mm integer,
+        id uuid not null,
+        material_id uuid not null,
+        part_sale_id uuid not null,
+        material_type enum ('FILM','GLASS','HARDWARE','PROFILE','ROLLERS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_part_sales (
+        discount_amount numeric(12,2),
+        subtotal_amount numeric(12,2) not null,
+        total_amount numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        client_id uuid not null,
+        id uuid not null,
+        code varchar(30) not null unique,
+        status enum ('APPROVED','CANCELLED','DRAFT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_products (
+        is_active boolean not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        id uuid not null,
+        name varchar(150) not null,
+        category_requirements jsonb,
+        template_config jsonb,
+        template_type enum ('AWNING_WINDOW_1F','AWNING_WINDOW_1F_INV','DRAWER','DRAWER_FRONT','FIXED_GLASS_FACADE','FIXED_PANEL','FRONT_DRAWER','GLASS_BOX_CORNER','GLASS_BOX_FRONTAL','MAXIM_AR_WINDOW','PIVOTING_DOOR','SLIDING','SLIDING_DOOR_1F','SLIDING_DOOR_2F','SLIDING_DOOR_3F','SLIDING_DOOR_4F','SLIDING_WINDOW_2F','SLIDING_WINDOW_4F','SWING','SWING_DOOR_1F','SWING_DOOR_2F','TILT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_stock_items (
+        available_quantity numeric(14,4) not null,
+        minimum_stock numeric(14,4) not null,
+        physical_quantity numeric(14,4) not null,
+        reserved_quantity numeric(14,4) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        id uuid not null,
+        material_id uuid not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_stock_movements (
+        new_physical_quantity numeric(14,4) not null,
+        new_reserved_quantity numeric(14,4) not null,
+        previous_physical_quantity numeric(14,4) not null,
+        previous_reserved_quantity numeric(14,4) not null,
+        quantity numeric(14,4) not null,
+        unit_cost numeric(12,2),
+        created_at timestamp(6) with time zone not null,
+        id uuid not null,
+        material_id uuid not null,
+        order_id uuid,
+        stock_item_id uuid not null,
+        reference_document varchar(100),
+        registered_by varchar(150),
+        supplier varchar(150),
+        reason TEXT,
+        type enum ('MANUAL_ADJUSTMENT','PRODUCTION_OUTFLOW','PRODUCTION_RESERVATION','PURCHASE_ENTRY','RESERVATION_CANCELLATION','SCRAP_LOSS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists tb_budget_item_options 
+       add constraint FKsq8ax6ur82pku20wv8ky8cvf 
+       foreign key (budget_item_id) 
+       references tb_budget_items
+Hibernate: 
+    alter table if exists tb_budget_item_options 
+       add constraint FKgq8ux1ey82da2lhlqgmv0nmve 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_budget_items 
+       add constraint FK7berato6cl607uu2cf6bfbbwv 
+       foreign key (budget_id) 
+       references tb_budgets
+Hibernate: 
+    alter table if exists tb_budget_items 
+       add constraint FK9qhvwk1fvr6how0sn5s0buu8s 
+       foreign key (product_id) 
+       references tb_products
+Hibernate: 
+    alter table if exists tb_budgets 
+       add constraint FKkh25lgc517d4fe14bakpfnrq8 
+       foreign key (client_id) 
+       references tb_clients
+Hibernate: 
+    alter table if exists tb_materials 
+       add constraint FKrq3r6v7epb5yl9oej4f6e7nbi 
+       foreign key (group_id) 
+       references tb_material_groups
+Hibernate: 
+    alter table if exists tb_order_item_options 
+       add constraint FK6880b6blbjuacofjxkjtyyx3g 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_order_item_options 
+       add constraint FKou9x0q8embra9neascupraljv 
+       foreign key (order_item_id) 
+       references tb_order_items
+Hibernate: 
+    alter table if exists tb_order_items 
+       add constraint FKr9uuphipacrs0n0qi7vyxba4q 
+       foreign key (order_id) 
+       references tb_orders
+Hibernate: 
+    alter table if exists tb_order_items 
+       add constraint FKsfeg5hsfxv6v5vlcham57bibu 
+       foreign key (product_id) 
+       references tb_products
+Hibernate: 
+    alter table if exists tb_orders 
+       add constraint FKhxfuod6b0biwx550mj0kr92y6 
+       foreign key (cliente_id) 
+       references tb_clients
+Hibernate: 
+    alter table if exists tb_part_sale_items 
+       add constraint FKgaxc9tmlrbf1ht3l8o10udldt 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_part_sale_items 
+       add constraint FK8j3hi0apvdo98aca379c1qd23 
+       foreign key (part_sale_id) 
+       references tb_part_sales
+Hibernate: 
+    alter table if exists tb_stock_items 
+       add constraint FKn8co7603s97eg3bpqwpaliom5 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_stock_movements 
+       add constraint FK7wl1mv2hl867m2ohp4tmebhya 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_stock_movements 
+       add constraint FKolsqpkww1chp3pky2biklxia4 
+       foreign key (stock_item_id) 
+       references tb_stock_items
+2026-12-04T10:49:09.490-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.o.r.OrderItemRepositoryTest      : Started OrderItemRepositoryTest in 2.041 seconds (process running for 45.924)
+Hibernate: 
+    select
+        oi1_0.id,
+        oi1_0.altura_mm,
+        oi1_0.cor_aluminio,
+        oi1_0.descricao,
+        oi1_0.drilling_config,
+        oi1_0.ferragens,
+        oi1_0.handle_config,
+        oi1_0.largura_mm,
+        oi1_0.ordem,
+        oi1_0.order_id,
+        oi1_0.orientacao_abertura,
+        oi1_0.product_id,
+        oi1_0.quantidade,
+        oi1_0.template_config,
+        oi1_0.tipo_vidro,
+        oi1_0.valor_total,
+        oi1_0.valor_unitario 
+    from
+        tb_order_items oi1_0
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_order_items
+        (altura_mm, cor_aluminio, descricao, drilling_config, ferragens, handle_config, largura_mm, ordem, order_id, orientacao_abertura, product_id, quantidade, template_config, tipo_vidro, valor_total, valor_unitario, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_order_items
+        (altura_mm, cor_aluminio, descricao, drilling_config, ferragens, handle_config, largura_mm, ordem, order_id, orientacao_abertura, product_id, quantidade, template_config, tipo_vidro, valor_total, valor_unitario, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        oi1_0.id,
+        oi1_0.altura_mm,
+        oi1_0.cor_aluminio,
+        oi1_0.descricao,
+        oi1_0.drilling_config,
+        oi1_0.ferragens,
+        oi1_0.handle_config,
+        oi1_0.largura_mm,
+        oi1_0.ordem,
+        oi1_0.order_id,
+        oi1_0.orientacao_abertura,
+        oi1_0.product_id,
+        oi1_0.quantidade,
+        oi1_0.template_config,
+        oi1_0.tipo_vidro,
+        oi1_0.valor_total,
+        oi1_0.valor_unitario 
+    from
+        tb_order_items oi1_0 
+    join
+        tb_orders o1_0 
+            on o1_0.id=oi1_0.order_id 
+    where
+        o1_0.id=? 
+    order by
+        oi1_0.ordem
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.162 s -- in br.edu.ifpb.alumigest.orders.repository.OrderItemRepositoryTest
+[INFO] Running br.edu.ifpb.alumigest.orders.repository.OrderRepositoryTest
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_order_items
+        (altura_mm, cor_aluminio, descricao, drilling_config, ferragens, handle_config, largura_mm, ordem, order_id, orientacao_abertura, product_id, quantidade, template_config, tipo_vidro, valor_total, valor_unitario, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        distinct o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        i1_0.order_id,
+        i1_0.id,
+        i1_0.altura_mm,
+        i1_0.cor_aluminio,
+        i1_0.descricao,
+        i1_0.drilling_config,
+        i1_0.ferragens,
+        i1_0.handle_config,
+        i1_0.largura_mm,
+        i1_0.ordem,
+        i1_0.orientacao_abertura,
+        i1_0.product_id,
+        i1_0.quantidade,
+        i1_0.template_config,
+        i1_0.tipo_vidro,
+        i1_0.valor_total,
+        i1_0.valor_unitario,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    left join
+        tb_order_items i1_0 
+            on o1_0.id=i1_0.order_id 
+    where
+        o1_0.cliente_id=? 
+    order by
+        o1_0.created_at desc
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        (
+            ? is null 
+            or o1_0.status=?
+        ) 
+        and (
+            ? is null 
+            or o1_0.canal_aprovacao=?
+        ) 
+        and (
+            cast(? as varchar) is null 
+            or ?='' 
+            or lower(o1_0.codigo) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or lower(o1_0.cliente_nome) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or o1_0.orcamento_id in (select
+                b1_0.id 
+            from
+                tb_budgets b1_0 
+            where
+                lower(b1_0.code) like lower(('%'||cast(? as varchar)||'%')) escape '')
+        ) 
+        and o1_0.ativo=true 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        (
+            ? is null 
+            or o1_0.status=?
+        ) 
+        and (
+            ? is null 
+            or o1_0.canal_aprovacao=?
+        ) 
+        and (
+            cast(? as varchar) is null 
+            or ?='' 
+            or lower(o1_0.codigo) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or lower(o1_0.cliente_nome) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or o1_0.orcamento_id in (select
+                b1_0.id 
+            from
+                tb_budgets b1_0 
+            where
+                lower(b1_0.code) like lower(('%'||cast(? as varchar)||'%')) escape '')
+        ) 
+        and o1_0.ativo=true 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        (
+            ? is null 
+            or o1_0.status=?
+        ) 
+        and (
+            ? is null 
+            or o1_0.canal_aprovacao=?
+        ) 
+        and (
+            cast(? as varchar) is null 
+            or ?='' 
+            or lower(o1_0.codigo) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or lower(o1_0.cliente_nome) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or o1_0.orcamento_id in (select
+                b1_0.id 
+            from
+                tb_budgets b1_0 
+            where
+                lower(b1_0.code) like lower(('%'||cast(? as varchar)||'%')) escape '')
+        ) 
+        and o1_0.ativo=true 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        (
+            ? is null 
+            or o1_0.status=?
+        ) 
+        and (
+            ? is null 
+            or o1_0.canal_aprovacao=?
+        ) 
+        and (
+            cast(? as varchar) is null 
+            or ?='' 
+            or lower(o1_0.codigo) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or lower(o1_0.cliente_nome) like lower(('%'||cast(? as varchar)||'%')) escape '' 
+            or o1_0.orcamento_id in (select
+                b1_0.id 
+            from
+                tb_budgets b1_0 
+            where
+                lower(b1_0.code) like lower(('%'||cast(? as varchar)||'%')) escape '')
+        ) 
+        and o1_0.ativo=true 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-04T10:49:09.922-03:00  WARN 6420 --- [alumigest-backend] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-12-04T10:49:09.923-03:00 ERROR 6420 --- [alumigest-backend] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_9 ON PUBLIC.TB_ORDERS(CODIGO NULLS FIRST) VALUES ( /* 14 */ 'OS-2026-0001' )"; SQL statement:
+insert into tb_orders (ativo,canal_aprovacao,cliente_id,cliente_endereco,cliente_nome,cliente_telefone,codigo,condicao_pagamento,created_at,data_aprovacao,data_conclusao,data_previsao_entrega,justificativa_cancelamento,observacoes,observacoes_pagamento,orcamento_id,status,taxa_frete,taxa_instalacao,updated_at,valor_bruto,valor_desconto,valor_liquido,valor_mao_de_obra,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) [23505-232]
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_order_items
+        (altura_mm, cor_aluminio, descricao, drilling_config, ferragens, handle_config, largura_mm, ordem, order_id, orientacao_abertura, product_id, quantidade, template_config, tipo_vidro, valor_total, valor_unitario, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.orcamento_id=? 
+        and o1_0.status<>? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.city,
+        c1_0.complement,
+        c1_0.created_at,
+        c1_0.document_number,
+        c1_0.email,
+        c1_0.full_name,
+        c1_0.is_active,
+        c1_0.neighborhood,
+        c1_0.notes,
+        c1_0.number,
+        c1_0.person_type,
+        c1_0.phone,
+        c1_0.state,
+        c1_0.street,
+        c1_0.updated_at,
+        c1_0.zip_code 
+    from
+        tb_clients c1_0
+Hibernate: 
+    insert 
+    into
+        tb_clients
+        (city, complement, created_at, document_number, email, full_name, is_active, neighborhood, notes, number, person_type, phone, state, street, updated_at, zip_code, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        tb_orders
+        (ativo, canal_aprovacao, cliente_id, cliente_endereco, cliente_nome, cliente_telefone, codigo, condicao_pagamento, created_at, data_aprovacao, data_conclusao, data_previsao_entrega, justificativa_cancelamento, observacoes, observacoes_pagamento, orcamento_id, status, taxa_frete, taxa_instalacao, updated_at, valor_bruto, valor_desconto, valor_liquido, valor_mao_de_obra, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.orcamento_id=? 
+    order by
+        o1_0.created_at desc,
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc,
+        o1_0.id desc 
+    fetch
+        first ? rows only
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in br.edu.ifpb.alumigest.orders.repository.OrderRepositoryTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest$ExcecoesERobustezTestes
+2026-12-04T10:49:10.213-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 1 p�ginas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest$ExcecoesERobustezTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest$LimitesTestes
+2026-12-04T10:49:10.252-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 1 p�ginas
+2026-12-04T10:49:10.312-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 12 p�ginas
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest$LimitesTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest$GeracaoValidaTestes
+2026-12-04T10:49:10.345-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 7 p�ginas
+2026-12-04T10:49:10.365-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 1 p�ginas
+2026-12-04T10:49:10.393-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 7 p�ginas
+2026-12-04T10:49:10.416-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.orders.service.LabelPdfService   : PDF de etiquetas t�rmicas gerado com sucesso: 3 p�ginas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest$GeracaoValidaTestes
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.362 s -- in br.edu.ifpb.alumigest.orders.service.LabelPdfServiceTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderCodeGeneratorConcurrencyIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-04T10:49:10.582-03:00  INFO 6420 --- [alumigest-backend] [           main] rCodeGeneratorConcurrencyIntegrationTest : Starting OrderCodeGeneratorConcurrencyIntegrationTest using Java 21.0.11 with PID 6420 (started by italo in C:\Users\italo\.gemini\antigravity\brain\736b047a-319a-4fe7-82aa-293f7ea06fef\scratch\alumigest\backend)
+2026-12-04T10:49:10.582-03:00 DEBUG 6420 --- [alumigest-backend] [           main] rCodeGeneratorConcurrencyIntegrationTest : Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-12-04T10:49:10.582-03:00  INFO 6420 --- [alumigest-backend] [           main] rCodeGeneratorConcurrencyIntegrationTest : The following 1 profile is active: "test"
+2026-12-04T10:49:11.191-03:00  WARN 6420 --- [alumigest-backend] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+Hibernate: 
+    drop table if exists tb_budget_item_options cascade 
+Hibernate: 
+    drop table if exists tb_budget_items cascade 
+Hibernate: 
+    drop table if exists tb_budgets cascade 
+Hibernate: 
+    drop table if exists tb_clients cascade 
+Hibernate: 
+    drop table if exists tb_material_groups cascade 
+Hibernate: 
+    drop table if exists tb_materials cascade 
+Hibernate: 
+    drop table if exists tb_order_item_options cascade 
+Hibernate: 
+    drop table if exists tb_order_items cascade 
+Hibernate: 
+    drop table if exists tb_orders cascade 
+Hibernate: 
+    drop table if exists tb_part_sale_items cascade 
+Hibernate: 
+    drop table if exists tb_part_sales cascade 
+Hibernate: 
+    drop table if exists tb_products cascade 
+Hibernate: 
+    drop table if exists tb_stock_items cascade 
+Hibernate: 
+    drop table if exists tb_stock_movements cascade 
+Hibernate: 
+    create table tb_budget_item_options (
+        quantity numeric(10,2) not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        budget_item_id uuid not null,
+        id uuid not null,
+        material_id uuid not null,
+        unit_measure varchar(20) not null,
+        selected_color varchar(50),
+        selected_type varchar(100),
+        material_name varchar(150) not null,
+        category_type enum ('FILM','GLASS','HARDWARE','PROFILE','ROLLERS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_budget_items (
+        height_mm numeric(8,2) not null,
+        labor_cost numeric(12,2) not null,
+        quantity integer not null,
+        subtotal numeric(12,2) not null,
+        width_mm numeric(8,2) not null,
+        budget_id uuid not null,
+        id uuid not null,
+        product_id uuid not null,
+        template_type varchar(50),
+        product_name varchar(150) not null,
+        notes TEXT,
+        drilling_config jsonb,
+        handle_config jsonb,
+        template_config jsonb,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_budgets (
+        discount_percent numeric(5,2),
+        discount_value numeric(12,2),
+        subtotal numeric(12,2) not null,
+        total numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        valid_until timestamp(6) with time zone not null,
+        client_id uuid not null,
+        id uuid not null,
+        code varchar(50) not null unique,
+        notes TEXT,
+        payment_notes TEXT,
+        payment_condition enum ('A_COMBINAR','A_VISTA_PIX','CARTAO_12X','ENTRADA_50_SALDO_ENTREGA'),
+        status enum ('APPROVED','CANCELLED','DRAFT','EXPIRED','REJECTED','SENT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_clients (
+        is_active boolean not null,
+        state varchar(2),
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        zip_code varchar(10),
+        id uuid not null,
+        document_number varchar(20),
+        number varchar(20),
+        phone varchar(20),
+        city varchar(100),
+        complement varchar(100),
+        email varchar(100),
+        neighborhood varchar(100),
+        full_name varchar(150) not null,
+        street varchar(150),
+        notes TEXT,
+        person_type enum ('FISICA','JURIDICA') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_material_groups (
+        is_active boolean not null,
+        is_system_default boolean not null,
+        created_at timestamp(6) with time zone not null,
+        id uuid not null,
+        code varchar(50) not null unique,
+        name varchar(100) not null,
+        description TEXT,
+        calculation_type enum ('LINEAR_METER','PAIR','SQUARE_METER','UNIT','WEIGHT_KG') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_materials (
+        cost_price numeric(12,2) not null,
+        is_active boolean not null,
+        is_handle boolean not null,
+        max_height_mm numeric(10,2),
+        max_width_mm numeric(10,2),
+        sale_price numeric(12,2) not null,
+        standard_length_m numeric(6,2),
+        thickness_mm numeric(6,2),
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        ncm_code varchar(10),
+        group_id uuid not null,
+        id uuid not null,
+        color_finish varchar(50),
+        family_code varchar(50),
+        sku_code varchar(50),
+        commercial_reference varchar(100),
+        name varchar(150) not null,
+        attributes_json json,
+        unit_measure enum ('BARRA_3M','BARRA_6M','KG','LITRO','M2','METRO','PAR','UN') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_order_item_options (
+        quantity numeric(10,2) not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        id uuid not null,
+        material_id uuid,
+        order_item_id uuid not null,
+        unit_measure varchar(20) not null,
+        category_type varchar(50) not null,
+        selected_color varchar(50),
+        selected_type varchar(100),
+        material_name varchar(150) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_order_items (
+        altura_mm integer not null,
+        largura_mm integer not null,
+        ordem integer not null,
+        quantidade integer not null,
+        valor_total numeric(12,2) not null,
+        valor_unitario numeric(12,2) not null,
+        id uuid not null,
+        order_id uuid not null,
+        product_id uuid,
+        orientacao_abertura varchar(30),
+        cor_aluminio varchar(50),
+        tipo_vidro varchar(100),
+        descricao varchar(300) not null,
+        ferragens TEXT,
+        drilling_config jsonb,
+        handle_config jsonb,
+        template_config jsonb,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_orders (
+        ativo boolean not null,
+        data_aprovacao date not null,
+        data_conclusao date,
+        data_previsao_entrega date not null,
+        taxa_frete numeric(12,2) not null,
+        taxa_instalacao numeric(12,2) not null,
+        valor_bruto numeric(12,2) not null,
+        valor_desconto numeric(12,2) not null,
+        valor_liquido numeric(12,2) not null,
+        valor_mao_de_obra numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        cliente_id uuid,
+        id uuid not null,
+        orcamento_id uuid not null,
+        cliente_telefone varchar(20),
+        codigo varchar(20) not null unique,
+        condicao_pagamento varchar(30),
+        cliente_nome varchar(200) not null,
+        cliente_endereco TEXT,
+        justificativa_cancelamento TEXT,
+        observacoes TEXT,
+        observacoes_pagamento TEXT,
+        canal_aprovacao enum ('EMAIL','OUTRO','PRESENCIAL','TELEFONE','WHATSAPP') not null,
+        status enum ('CANCELLED','COMPLETED','CREATED','IN_PRODUCTION','WAITING_PRODUCTION') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_part_sale_items (
+        calculated_unit_measure numeric(10,4) not null,
+        height_mm integer,
+        loss_factor numeric(6,4),
+        quantity integer not null,
+        total_price numeric(12,2) not null,
+        unit_price numeric(12,2) not null,
+        width_mm integer,
+        id uuid not null,
+        material_id uuid not null,
+        part_sale_id uuid not null,
+        material_type enum ('FILM','GLASS','HARDWARE','PROFILE','ROLLERS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_part_sales (
+        discount_amount numeric(12,2),
+        subtotal_amount numeric(12,2) not null,
+        total_amount numeric(12,2) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        client_id uuid not null,
+        id uuid not null,
+        code varchar(30) not null unique,
+        status enum ('APPROVED','CANCELLED','DRAFT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_products (
+        is_active boolean not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        id uuid not null,
+        name varchar(150) not null,
+        category_requirements jsonb,
+        template_config jsonb,
+        template_type enum ('AWNING_WINDOW_1F','AWNING_WINDOW_1F_INV','DRAWER','DRAWER_FRONT','FIXED_GLASS_FACADE','FIXED_PANEL','FRONT_DRAWER','GLASS_BOX_CORNER','GLASS_BOX_FRONTAL','MAXIM_AR_WINDOW','PIVOTING_DOOR','SLIDING','SLIDING_DOOR_1F','SLIDING_DOOR_2F','SLIDING_DOOR_3F','SLIDING_DOOR_4F','SLIDING_WINDOW_2F','SLIDING_WINDOW_4F','SWING','SWING_DOOR_1F','SWING_DOOR_2F','TILT') not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_stock_items (
+        available_quantity numeric(14,4) not null,
+        minimum_stock numeric(14,4) not null,
+        physical_quantity numeric(14,4) not null,
+        reserved_quantity numeric(14,4) not null,
+        created_at timestamp(6) with time zone not null,
+        updated_at timestamp(6) with time zone not null,
+        id uuid not null,
+        material_id uuid not null unique,
+        primary key (id)
+    )
+Hibernate: 
+    create table tb_stock_movements (
+        new_physical_quantity numeric(14,4) not null,
+        new_reserved_quantity numeric(14,4) not null,
+        previous_physical_quantity numeric(14,4) not null,
+        previous_reserved_quantity numeric(14,4) not null,
+        quantity numeric(14,4) not null,
+        unit_cost numeric(12,2),
+        created_at timestamp(6) with time zone not null,
+        id uuid not null,
+        material_id uuid not null,
+        order_id uuid,
+        stock_item_id uuid not null,
+        reference_document varchar(100),
+        registered_by varchar(150),
+        supplier varchar(150),
+        reason TEXT,
+        type enum ('MANUAL_ADJUSTMENT','PRODUCTION_OUTFLOW','PRODUCTION_RESERVATION','PURCHASE_ENTRY','RESERVATION_CANCELLATION','SCRAP_LOSS') not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists tb_budget_item_options 
+       add constraint FKsq8ax6ur82pku20wv8ky8cvf 
+       foreign key (budget_item_id) 
+       references tb_budget_items
+Hibernate: 
+    alter table if exists tb_budget_item_options 
+       add constraint FKgq8ux1ey82da2lhlqgmv0nmve 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_budget_items 
+       add constraint FK7berato6cl607uu2cf6bfbbwv 
+       foreign key (budget_id) 
+       references tb_budgets
+Hibernate: 
+    alter table if exists tb_budget_items 
+       add constraint FK9qhvwk1fvr6how0sn5s0buu8s 
+       foreign key (product_id) 
+       references tb_products
+Hibernate: 
+    alter table if exists tb_budgets 
+       add constraint FKkh25lgc517d4fe14bakpfnrq8 
+       foreign key (client_id) 
+       references tb_clients
+Hibernate: 
+    alter table if exists tb_materials 
+       add constraint FKrq3r6v7epb5yl9oej4f6e7nbi 
+       foreign key (group_id) 
+       references tb_material_groups
+Hibernate: 
+    alter table if exists tb_order_item_options 
+       add constraint FK6880b6blbjuacofjxkjtyyx3g 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_order_item_options 
+       add constraint FKou9x0q8embra9neascupraljv 
+       foreign key (order_item_id) 
+       references tb_order_items
+Hibernate: 
+    alter table if exists tb_order_items 
+       add constraint FKr9uuphipacrs0n0qi7vyxba4q 
+       foreign key (order_id) 
+       references tb_orders
+Hibernate: 
+    alter table if exists tb_order_items 
+       add constraint FKsfeg5hsfxv6v5vlcham57bibu 
+       foreign key (product_id) 
+       references tb_products
+Hibernate: 
+    alter table if exists tb_orders 
+       add constraint FKhxfuod6b0biwx550mj0kr92y6 
+       foreign key (cliente_id) 
+       references tb_clients
+Hibernate: 
+    alter table if exists tb_part_sale_items 
+       add constraint FKgaxc9tmlrbf1ht3l8o10udldt 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_part_sale_items 
+       add constraint FK8j3hi0apvdo98aca379c1qd23 
+       foreign key (part_sale_id) 
+       references tb_part_sales
+Hibernate: 
+    alter table if exists tb_stock_items 
+       add constraint FKn8co7603s97eg3bpqwpaliom5 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_stock_movements 
+       add constraint FK7wl1mv2hl867m2ohp4tmebhya 
+       foreign key (material_id) 
+       references tb_materials
+Hibernate: 
+    alter table if exists tb_stock_movements 
+       add constraint FKolsqpkww1chp3pky2biklxia4 
+       foreign key (stock_item_id) 
+       references tb_stock_items
+2026-12-04T10:49:12.351-03:00  INFO 6420 --- [alumigest-backend] [           main] rCodeGeneratorConcurrencyIntegrationTest : Started OrderCodeGeneratorConcurrencyIntegrationTest in 1.832 seconds (process running for 48.784)
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.codigo 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.ativo,
+        o1_0.canal_aprovacao,
+        o1_0.cliente_id,
+        o1_0.cliente_endereco,
+        o1_0.cliente_nome,
+        o1_0.cliente_telefone,
+        o1_0.codigo,
+        o1_0.condicao_pagamento,
+        o1_0.created_at,
+        o1_0.data_aprovacao,
+        o1_0.data_conclusao,
+        o1_0.data_previsao_entrega,
+        o1_0.justificativa_cancelamento,
+        o1_0.observacoes,
+        o1_0.observacoes_pagamento,
+        o1_0.orcamento_id,
+        o1_0.status,
+        o1_0.taxa_frete,
+        o1_0.taxa_instalacao,
+        o1_0.updated_at,
+        o1_0.valor_bruto,
+        o1_0.valor_desconto,
+        o1_0.valor_liquido,
+        o1_0.valor_mao_de_obra 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo like (?||'%') escape '' 
+    order by
+        character_length(o1_0.codigo) desc,
+        o1_0.codigo desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        o1_0.id 
+    from
+        tb_orders o1_0 
+    where
+        o1_0.codigo=? 
+    fetch
+        first ? rows only
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.073 s -- in br.edu.ifpb.alumigest.orders.service.OrderCodeGeneratorConcurrencyIntegrationTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderCodeGeneratorTest
+2026-12-04T10:49:12.695-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.o.service.OrderCodeGenerator     : C�digo malformado com sufixo n�o num�rico ignorado no sequenciador: 'OS-2026-ZZZZ' com prefixo 'OS-2026-'.
+2026-12-04T10:49:12.696-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.o.service.OrderCodeGenerator     : C�digo malformado com sufixo n�o num�rico ignorado no sequenciador: 'OS-2026-INVALIDO' com prefixo 'OS-2026-'.
+2026-12-04T10:49:12.703-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.o.service.OrderCodeGenerator     : C�digo malformado com sufixo n�o num�rico ignorado no sequenciador: 'OS-2026-XYZ' com prefixo 'OS-2026-'.
+2026-12-04T10:49:12.712-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.o.service.OrderCodeGenerator     : C�digo malformado com sufixo n�o num�rico ignorado no sequenciador: 'OS-2026-XXYZ' com prefixo 'OS-2026-'.
+2026-12-04T10:49:12.718-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.o.service.OrderCodeGenerator     : C�digo malformado com sufixo n�o num�rico ignorado no sequenciador: 'OS-2026-ABC' com prefixo 'OS-2026-'.
+2026-12-04T10:49:12.718-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.o.service.OrderCodeGenerator     : C�digo malformado com sufixo n�o num�rico ignorado no sequenciador: 'OS-2026-XYZ' com prefixo 'OS-2026-'.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s -- in br.edu.ifpb.alumigest.orders.service.OrderCodeGeneratorTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderItemSnapshotResolverTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in br.edu.ifpb.alumigest.orders.service.OrderItemSnapshotResolverTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderLabelServiceTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderLabelServiceTest$BplbLabelsTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.161 s -- in br.edu.ifpb.alumigest.orders.service.OrderLabelServiceTest$BplbLabelsTests
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderLabelServiceTest$PdfLabelsTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in br.edu.ifpb.alumigest.orders.service.OrderLabelServiceTest$PdfLabelsTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.199 s -- in br.edu.ifpb.alumigest.orders.service.OrderLabelServiceTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.OrderSnapshotLockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in br.edu.ifpb.alumigest.orders.service.OrderSnapshotLockTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$FiltragemDeItensTestes
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$FiltragemDeItensTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$DeducaoFolhasTestes
+2026-12-04T10:49:13.128-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.o.s.p.ThermalLabelDataResolver   : N�o foi poss�vel extrair templateType do templateConfig: Unrecognized token 'invalid': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 8]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$DeducaoFolhasTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ValidacoesTestes
+2026-12-04T10:49:13.146-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.o.s.p.ThermalLabelDataResolver   : Ignorando item ID null sem quantidade positiva para emiss�o de etiquetas.
+2026-12-04T10:49:13.146-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.o.s.p.ThermalLabelDataResolver   : Ignorando item ID null sem quantidade positiva para emiss�o de etiquetas.
+2026-12-04T10:49:13.146-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.o.s.p.ThermalLabelDataResolver   : Ignorando item ID null sem quantidade positiva para emiss�o de etiquetas.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ValidacoesTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ExtracaoAmbienteTestes
+2026-12-04T10:49:13.182-03:00 DEBUG 6420 --- [alumigest-backend] [           main] b.e.i.a.o.s.p.ThermalLabelDataResolver   : TemplateConfig n�o � JSON v�lido para extra��o de ambiente: Unexpected character ('c' (code 99)): was expecting double-quote to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 3]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ExtracaoAmbienteTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ExtracaoLinhaTestes
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ExtracaoLinhaTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ResolucaoSequencialTestes
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest$ResolucaoSequencialTestes
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolverTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.production.ProductionSheetPdfServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in br.edu.ifpb.alumigest.orders.service.production.ProductionSheetPdfServiceTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.production.ProductionSheetServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in br.edu.ifpb.alumigest.orders.service.production.ProductionSheetServiceTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.production.strategies.DefaultFrameCalculatorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in br.edu.ifpb.alumigest.orders.service.production.strategies.DefaultFrameCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.production.strategies.SupremaSlidingWindowCalculatorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in br.edu.ifpb.alumigest.orders.service.production.strategies.SupremaSlidingWindowCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.thermal.ThermalLabelBplbRendererTest
+[INFO] Running br.edu.ifpb.alumigest.orders.service.thermal.ThermalLabelBplbRendererTest$FormatacaoDadosTestes
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in br.edu.ifpb.alumigest.orders.service.thermal.ThermalLabelBplbRendererTest$FormatacaoDadosTestes
+[INFO] Running br.edu.ifpb.alumigest.orders.service.thermal.ThermalLabelBplbRendererTest$ComandosFisicosTestes
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in br.edu.ifpb.alumigest.orders.service.thermal.ThermalLabelBplbRendererTest$ComandosFisicosTestes
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in br.edu.ifpb.alumigest.orders.service.thermal.ThermalLabelBplbRendererTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.calculator.HardwarePartCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.calculator.HardwarePartCalculatorTest$BoundaryAndBranchCoverage
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in br.edu.ifpb.alumigest.partsale.calculator.HardwarePartCalculatorTest$BoundaryAndBranchCoverage
+[INFO] Running br.edu.ifpb.alumigest.partsale.calculator.HardwarePartCalculatorTest$EquivalencePartitioning
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in br.edu.ifpb.alumigest.partsale.calculator.HardwarePartCalculatorTest$EquivalencePartitioning
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in br.edu.ifpb.alumigest.partsale.calculator.HardwarePartCalculatorTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest$BoundaryAndBranchCoverage
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest$BoundaryAndBranchCoverage
+[INFO] Running br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest$EquivalencePartitioning
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest$EquivalencePartitioning
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$GetLabelsPdfEndpoint
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$GetLabelsPdfEndpoint
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$ExportPdfEndpoints
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.349 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$ExportPdfEndpoints
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$FindAllEndpoint
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$FindAllEndpoint
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$UpdateStatusEndpoint
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$UpdateStatusEndpoint
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$FindByIdEndpoint
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$FindByIdEndpoint
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$CreateEndpoint
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.304 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$CreateEndpoint
+[INFO] Running br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$CalculateItemEndpoint
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$CalculateItemEndpoint
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.349 s -- in br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleItemTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleItemTest$RelationshipAndEquality
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleItemTest$RelationshipAndEquality
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleItemTest$ConstructorValidation
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleItemTest$ConstructorValidation
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleItemTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleStatusTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleStatusTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleTest$StatusAndLifecycle
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleTest$StatusAndLifecycle
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleTest$ItemManagementAndTotals
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleTest$ItemManagementAndTotals
+[INFO] Running br.edu.ifpb.alumigest.partsale.domain.PartSaleTest$InitializationRules
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleTest$InitializationRules
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in br.edu.ifpb.alumigest.partsale.domain.PartSaleTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.service.PartSaleCodeGeneratorTest
+2026-12-04T10:49:15.441-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.p.service.PartSaleCodeGenerator  : Inicializando sequenciador VP para o ano 2026: max DB=10, lastAllocated=10
+2026-12-04T10:49:15.454-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.p.service.PartSaleCodeGenerator  : Inicializando sequenciador VP para o ano 2026: max DB=0, lastAllocated=0
+2026-12-04T10:49:15.459-03:00  WARN 6420 --- [alumigest-backend] [           main] b.e.i.a.p.service.PartSaleCodeGenerator  : Falha ao extrair sequ�ncia do c�digo VP 'VP-2026-MALFORMED': For input string: "MALFORMED"
+2026-12-04T10:49:15.459-03:00  INFO 6420 --- [alumigest-backend] [           main] b.e.i.a.p.service.PartSaleCodeGenerator  : Inicializando sequenciador VP para o ano 2026: max DB=0, lastAllocated=0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in br.edu.ifpb.alumigest.partsale.service.PartSaleCodeGeneratorTest
+[INFO] Running br.edu.ifpb.alumigest.partsale.service.PartSaleServiceImplTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.436 s -- in br.edu.ifpb.alumigest.partsale.service.PartSaleServiceImplTest
+[INFO] Running br.edu.ifpb.alumigest.stock.controller.StockControllerTest
+[INFO] Running br.edu.ifpb.alumigest.stock.controller.StockControllerTest$QueryEndpointTests
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.141 s -- in br.edu.ifpb.alumigest.stock.controller.StockControllerTest$QueryEndpointTests
+[INFO] Running br.edu.ifpb.alumigest.stock.controller.StockControllerTest$RegisterMovementEndpointTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.300 s -- in br.edu.ifpb.alumigest.stock.controller.StockControllerTest$RegisterMovementEndpointTests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.434 s -- in br.edu.ifpb.alumigest.stock.controller.StockControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 374, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:00 min
+[INFO] Finished at: 2026-12-04T10:49:17-03:00
+[INFO] ------------------------------------------------------------------------
