@@ -31,6 +31,7 @@ public class ThermalLabelPdfRenderer {
     private static final Logger log = LoggerFactory.getLogger(ThermalLabelPdfRenderer.class);
 
     private static final String NAO_INFORMADO = "Não informado";
+    private static final String FALLBACK_EMPRESA = "Alumiportas";
 
     private static final DateTimeFormatter FORMATTER_DATA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -152,8 +153,10 @@ public class ThermalLabelPdfRenderer {
         cellEsq.setPaddingBottom(0.5f);
         cellEsq.setPaddingLeft(0);
         cellEsq.setPaddingRight(0);
-        cellEsq.addElement(new Phrase(data.companyName(), FONTE_EMPRESA));
-        cellEsq.addElement(new Phrase("CLIENTE: " + data.customerName(), FONTE_CLIENTE));
+        cellEsq.addElement(
+                new Phrase(textoOuFallback(data.companyName(), FALLBACK_EMPRESA), FONTE_EMPRESA));
+        cellEsq.addElement(new Phrase(
+                "CLIENTE: " + textoOuFallback(data.customerName(), NAO_INFORMADO), FONTE_CLIENTE));
         table.addCell(cellEsq);
 
         // Coluna Direita: Código da OS e Badge da Peça Física
@@ -165,7 +168,7 @@ public class ThermalLabelPdfRenderer {
         cellDir.setPaddingRight(0);
         cellDir.setHorizontalAlignment(Element.ALIGN_RIGHT);
 
-        Paragraph pCodigo = new Paragraph(data.orderCode(), FONTE_CODIGO_OS);
+        Paragraph pCodigo = new Paragraph(textoOuFallback(data.orderCode(), "-"), FONTE_CODIGO_OS);
         pCodigo.setLeading(9.5f);
         pCodigo.setAlignment(Element.ALIGN_RIGHT);
         cellDir.addElement(pCodigo);
@@ -203,7 +206,8 @@ public class ThermalLabelPdfRenderer {
         cellDesc.setPaddingBottom(0.5f);
         cellDesc.setPaddingLeft(0);
         cellDesc.setPaddingRight(0);
-        cellDesc.addElement(new Phrase(data.description(), FONTE_DESCRICAO));
+        cellDesc.addElement(new Phrase(
+                textoOuFallback(data.description(), "Esquadria de Alumínio"), FONTE_DESCRICAO));
         table.addCell(cellDesc);
 
         return table;
@@ -284,7 +288,7 @@ public class ThermalLabelPdfRenderer {
         Phrase phraseCor = new Phrase();
         phraseCor.add(new Phrase("COR / ACABAMENTO: ", FONTE_SPEC_ROTULO));
         phraseCor.add(new Phrase(
-                data.aluminumColor() != null ? data.aluminumColor() : NAO_INFORMADO,
+                textoOuFallback(data.aluminumColor(), NAO_INFORMADO),
                 FONTE_SPEC_VALOR));
         cellCor.addElement(phraseCor);
         table.addCell(cellCor);
@@ -350,7 +354,7 @@ public class ThermalLabelPdfRenderer {
         Phrase phrase = new Phrase();
         phrase.add(new Phrase("LOCAL / OBS: ", FONTE_SPEC_ROTULO));
         phrase.add(new Phrase(
-                data.environmentOrLocation() != null ? data.environmentOrLocation() : NAO_INFORMADO,
+                textoOuFallback(data.environmentOrLocation(), NAO_INFORMADO),
                 FONTE_SPEC_VALOR));
         cell.addElement(phrase);
 
@@ -371,11 +375,21 @@ public class ThermalLabelPdfRenderer {
 
         Phrase phraseData = new Phrase();
         phraseData.add(new Phrase("DATA: ", FONTE_RODAPE_ROTULO));
-        phraseData.add(new Phrase(data.issueDate().format(FORMATTER_DATA), FONTE_RODAPE_VALOR));
+        String dataEmissao = data.issueDate() != null
+                ? data.issueDate().format(FORMATTER_DATA)
+                : "-";
+        phraseData.add(new Phrase(dataEmissao, FONTE_RODAPE_VALOR));
         cellData.addElement(phraseData);
         table.addCell(cellData);
 
         return table;
+    }
+
+    private String textoOuFallback(String valor, String fallback) {
+        if (valor == null || valor.isBlank()) {
+            return fallback;
+        }
+        return valor.trim();
     }
 
     /**

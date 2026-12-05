@@ -135,27 +135,22 @@ function cacheLoginResponse(body: { token?: unknown; user?: Partial<E2eAuthUser>
   return token;
 }
 
-function ensureE2eAuthToken(): void {
-  if (isAutoAuthDisabled() || cachedAuthToken) {
-    return;
+function parseStoredAuthUser(rawUser: string | null | undefined, fallbackEmail: string): E2eAuthUser {
+  if (rawUser) {
+    try {
+      const parsed = JSON.parse(rawUser) as Partial<E2eAuthUser>;
+      if (parsed.id && parsed.name && parsed.email) {
+        return {
+          id: parsed.id,
+          name: parsed.name,
+          email: parsed.email,
+        };
+      }
+    } catch {
+      // Fallback abaixo caso o JSON armazenado esteja inválido
+    }
   }
-  if (isMockAuthEnabled()) {
-    cachedAuthToken = MOCK_FALLBACK_TOKEN;
-    cachedAuthUser = buildFallbackAuthUser();
-    return;
-  }
-  const email = getE2eEmail();
-  cy.request({
-    method: 'POST',
-    url: `${getApiUrl()}/auth/login`,
-    body: {
-      email,
-      password: getE2ePassword(),
-    },
-    log: false,
-  }).then((response) => {
-    cacheLoginResponse(response.body, email);
-  });
+  return buildFallbackAuthUser(fallbackEmail);
 }
 
 function hydrateCachedAuthFromStorage(win: Window, fallbackEmail: string): string {
@@ -164,29 +159,16 @@ function hydrateCachedAuthFromStorage(win: Window, fallbackEmail: string): strin
     throw new Error('Token JWT ausente no localStorage após cy.login().');
   }
   cachedAuthToken = token;
-  const rawUser = win.localStorage.getItem(AUTH_USER_STORAGE_KEY);
-  if (rawUser) {
-    try {
-      const parsed = JSON.parse(rawUser) as Partial<E2eAuthUser>;
-      if (parsed.id && parsed.name && parsed.email) {
-        cachedAuthUser = {
-          id: parsed.id,
-          name: parsed.name,
-          email: parsed.email,
-        };
-        return token;
-      }
-    } catch {
-      // Fallback abaixo caso o JSON armazenado esteja inválido
-    }
-  }
-  cachedAuthUser = buildFallbackAuthUser(fallbackEmail);
+  cachedAuthUser = parseStoredAuthUser(
+    win.localStorage.getItem(AUTH_USER_STORAGE_KEY),
+    fallbackEmail
+  );
   return token;
 }
 
 Cypress.Commands.add('login', (email = getE2eEmail(), password = getE2ePassword()) => {
   cy.session(
-    ['alumigest-auth', email],
+    ['alumigest-auth', email, password],
     () => {
       if (isMockAuthEnabled()) {
         const mockUser = buildFallbackAuthUser(email);
@@ -227,9 +209,24 @@ Cypress.Commands.add('login', (email = getE2eEmail(), password = getE2ePassword(
       });
     },
     {
+      cacheAcrossSpecs: true,
       validate() {
-        cy.window({ log: false }).then((win) => {
-          hydrateCachedAuthFromStorage(win, email);
+        cy.getAllLocalStorage({ log: false }).then((storageMap) => {
+          for (const originStorage of Object.values(storageMap)) {
+            const rawToken = originStorage?.[AUTH_TOKEN_STORAGE_KEY];
+            if (typeof rawToken === 'string' && rawToken.trim().length > 0) {
+              cachedAuthToken = rawToken;
+              const rawUser = originStorage?.[AUTH_USER_STORAGE_KEY];
+              cachedAuthUser = parseStoredAuthUser(
+                typeof rawUser === 'string' ? rawUser : null,
+                email
+              );
+              return;
+            }
+          }
+          cy.window({ log: false }).then((win) => {
+            hydrateCachedAuthFromStorage(win, email);
+          });
         });
       },
     }
@@ -341,7 +338,9 @@ beforeEach(() => {
   // não sejam cobertos pelo card do DashboardLayout em Electron headless
   cy.viewport(1600, 900);
 
-  ensureE2eAuthToken();
+  if (!isAutoAuthDisabled()) {
+    cy.login();
+  }
 
   if (isMockAuthEnabled() && !isAutoAuthDisabled()) {
     cy.intercept('GET', '**/api/v1/auth/me', (req) => {

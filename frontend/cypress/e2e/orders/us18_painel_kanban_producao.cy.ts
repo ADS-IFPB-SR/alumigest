@@ -75,6 +75,16 @@ describe('US-18: Acompanhar Produção via Painel Kanban de Pedidos de Venda (Su
   beforeEach(() => {
     cy.viewport(1366, 768);
 
+    // Mock auxiliar para a rota inicial /orcamentos antes da navegação lateral
+    cy.intercept('GET', '**/api/**/budgets/status-counts*', {
+      statusCode: 200,
+      body: { DRAFT: 0, SENT: 0, APPROVED: 0, REJECTED: 0, CANCELLED: 0, EXPIRED: 0 },
+    });
+    cy.intercept('GET', '**/api/**/budgets*', {
+      statusCode: 200,
+      body: { content: [], totalElements: 0, totalPages: 0 },
+    });
+
     // Mock global de listagem de ordens de produção
     cy.intercept('GET', '**/orders?size=100*', {
       statusCode: 200,
@@ -88,7 +98,7 @@ describe('US-18: Acompanhar Produção via Painel Kanban de Pedidos de Venda (Su
   });
 
   it('Cenário 1 [US-18.6]: Navegação via menu lateral e acesso à rota /producao', () => {
-    cy.visit('/dashboard');
+    cy.visit('/orcamentos');
 
     // Localiza e clica no atalho "Produção (Kanban)" no menu lateral
     cy.get('aside').contains('a', /produção \(kanban\)/i).as('linkProducao');

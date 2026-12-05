@@ -5,10 +5,13 @@ import br.edu.ifpb.alumigest.catalog.domain.DoorTemplateType;
 import br.edu.ifpb.alumigest.catalog.domain.Product;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import br.edu.ifpb.alumigest.common.exception.ResourceNotFoundException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.domain.ApprovalChannel;
 import br.edu.ifpb.alumigest.orders.domain.Order;
 import br.edu.ifpb.alumigest.orders.domain.OrderItem;
 import br.edu.ifpb.alumigest.orders.domain.OrderStatus;
+import br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelData;
 import com.lowagie.text.Rectangle;
 import com.lowagie.text.pdf.PdfReader;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,7 +24,9 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -34,19 +39,23 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class LabelPdfServiceTest {
 
     private LabelPdfService labelPdfService;
-    private CompanyProperties companyProps;
+    private AtomicReference<CompanyBranding> brandingRef;
 
     @BeforeEach
     void setUp() {
-        companyProps = new CompanyProperties();
-        companyProps.setRazaoSocial("Alumiportas LTDA");
-        companyProps.setCnpj("00.000.000/0001-99");
-        companyProps.setInscricaoEstadual("12345678-9");
-        companyProps.setTelefone("(83) 98888-7777");
-        companyProps.setEndereco("Rua das Esquadrias, 100");
-        companyProps.setCidadeUf("Sousa - PB");
-
-        labelPdfService = new LabelPdfService(companyProps);
+        brandingRef = new AtomicReference<>(new CompanyBranding(
+                "Alumiportas LTDA",
+                "Alumiportas",
+                "00.000.000/0001-99",
+                "12345678-9",
+                "(83) 98888-7777",
+                "contato@alumiportas.com.br",
+                "58800-000",
+                "Rua das Esquadrias, 100",
+                "Sousa - PB"
+        ));
+        CompanySettingsQueryPort queryPort = brandingRef::get;
+        labelPdfService = new LabelPdfService(queryPort);
     }
 
     private Order criarOrdemPadraoComDoisItens() {
@@ -376,6 +385,199 @@ class LabelPdfServiceTest {
                 assertThat(conteudo).contains("OS-2026-MIN");
                 assertThat(conteudo).contains("0 x 0 mm");
                 assertThat(conteudo).contains("Não informado");
+            }
+        }
+    }
+
+    // =========================================================================
+    // 4. Cabeçalho Dinâmico via CompanySettingsQueryPort (US-50.3)
+    // =========================================================================
+
+    @Nested
+    @DisplayName("4. [US-50.3] Cabeçalho Dinâmico e Resiliência Institucional")
+    class CabecalhoDinamicoTestes {
+
+        @Test
+        @DisplayName("[Tabela de Decisão] Deve refletir atualização dinâmica de CompanyBranding no PDF térmico gerado")
+        void deveRefletirAtualizacaoDinamicaDeCompanyBrandingNoPdf() throws IOException {
+            Order order = Order.builder()
+                    .id(UUID.randomUUID())
+                    .codigo("OS-2026-BRAND")
+                    .clienteNome("Cliente Dinâmico")
+                    .build();
+            order.addItem(OrderItem.builder()
+                    .id(UUID.randomUUID())
+                    .descricao("Janela de Correr")
+                    .larguraMm(1200)
+                    .alturaMm(1200)
+                    .quantidade(1)
+                    .build());
+
+            byte[] pdfInicial = labelPdfService.gerarEtiquetas(order);
+            try (PdfReader readerInicial = new PdfReader(pdfInicial)) {
+                String textoInicial = extrairTextoDaPagina(readerInicial, 1);
+                assertThat(textoInicial).contains("ALUMIPORTAS LTDA");
+            }
+
+            brandingRef.set(new CompanyBranding(
+                    "Serralheria Paraíba Premium LTDA",
+                    "Paraíba Premium",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-0000",
+                    null,
+                    null,
+                    "Av. Liberdade, 200",
+                    "Campina Grande - PB"
+            ));
+
+            byte[] pdfAtualizado = labelPdfService.gerarEtiquetas(order);
+            try (PdfReader readerAtualizado = new PdfReader(pdfAtualizado)) {
+                assertThat(readerAtualizado.getNumberOfPages()).isEqualTo(1);
+                String textoAtualizado = extrairTextoDaPagina(readerAtualizado, 1);
+                assertThat(textoAtualizado)
+                        .contains("SERRALHERIA PARAÍBA PREMIUM LTDA")
+                        .doesNotContain("ALUMIPORTAS LTDA");
+            }
+        }
+
+        @Test
+        @DisplayName("[Particionamento de Equivalência] Deve evitar texto 'null' e preservar layout 100x60mm com CompanyBranding nulo ou em branco")
+        void deveEvitarTextoNullEPreservarLayoutComBrandingVazioOuNulo() throws IOException {
+            Order order = Order.builder()
+                    .id(UUID.randomUUID())
+                    .codigo("OS-2026-NULL")
+                    .clienteNome("Cliente Teste")
+                    .build();
+            order.addItem(OrderItem.builder()
+                    .id(UUID.randomUUID())
+                    .descricao("Porta Pivotante")
+                    .larguraMm(1000)
+                    .alturaMm(2100)
+                    .quantidade(1)
+                    .build());
+
+            brandingRef.set(new CompanyBranding(
+                    "   ",
+                    "",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-0000",
+                    null,
+                    null,
+                    "Rua A, 10",
+                    "Sousa - PB"
+            ));
+
+            byte[] pdfBrandingEmBranco = labelPdfService.gerarEtiquetas(order);
+            try (PdfReader reader = new PdfReader(pdfBrandingEmBranco)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                Rectangle pageSize = reader.getPageSize(1);
+                assertThat(pageSize.getWidth()).isEqualTo(283.46f);
+                assertThat(pageSize.getHeight()).isEqualTo(170.08f);
+                String conteudo = extrairTextoDaPagina(reader, 1);
+                assertThat(conteudo)
+                        .contains("Alumiportas")
+                        .doesNotContain("null");
+            }
+
+            List<ThermalLabelData> dadosComCamposNulos = List.of(new ThermalLabelData(
+                    null,
+                    null,
+                    null,
+                    1,
+                    1,
+                    1,
+                    null,
+                    "Esquadria",
+                    0,
+                    0,
+                    "  ",
+                    null,
+                    " ",
+                    "ITM-01",
+                    null,
+                    null
+            ));
+            byte[] pdfDadosNulos = labelPdfService.gerarEtiquetasDeDados(dadosComCamposNulos);
+            try (PdfReader reader = new PdfReader(pdfDadosNulos)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String conteudo = extrairTextoDaPagina(reader, 1);
+                assertThat(conteudo)
+                        .contains("Alumiportas")
+                        .contains("CLIENTE: Não informado")
+                        .doesNotContain("CLIENTE: null");
+            }
+        }
+
+        @Test
+        @DisplayName("[Análise de Valor Limite] Deve manter página única 100x60mm mesmo quando razão social de 150 caracteres e todos os campos longos atingem o limite simultaneamente")
+        void deveManterPaginaUnicaComRazaoSocialDe150Caracteres() throws IOException {
+            String razao150 = "W".repeat(150);
+            brandingRef.set(new CompanyBranding(
+                    razao150,
+                    "Fantasia",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-0000",
+                    null,
+                    null,
+                    "Rua A, 10",
+                    "Sousa - PB"
+            ));
+
+            Order order = Order.builder()
+                    .id(UUID.randomUUID())
+                    .codigo("OS-2026-150")
+                    .clienteNome("CONSTRUTORA E INCORPORADORA HORIZONTE METROPOLITANO DO NORDESTE S/A")
+                    .clienteEndereco("Avenida Governador Argemiro de Figueiredo, Edificio Oceanic Tower, Cobertura 1402")
+                    .build();
+            order.addItem(OrderItem.builder()
+                    .id(UUID.randomUUID())
+                    .descricao("Janela Maxim-ar Especial Linha Suprema com Fecho Concha Inox Polido Reforçado")
+                    .corAluminio("Bronze Anodizado Fosco Especial Premium")
+                    .tipoVidro("Refletivo Habitat Neutro 10mm Laminado")
+                    .larguraMm(1800)
+                    .alturaMm(1500)
+                    .quantidade(1)
+                    .build());
+
+            byte[] pdfBytes = labelPdfService.gerarEtiquetas(order);
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String conteudo = extrairTextoDaPagina(reader, 1);
+                assertThat(conteudo)
+                        .contains("...")
+                        .contains("CLIENTE: CONSTRUTORA E")
+                        .doesNotContain("W".repeat(28));
+            }
+        }
+
+        @Test
+        @DisplayName("[Compatibilidade] Deve manter funcionamento do construtor legado LabelPdfService(CompanyProperties)")
+        void deveManterCompatibilidadeComConstrutorLegadoCompanyProperties() throws IOException {
+            CompanyProperties legacyProps = new CompanyProperties();
+            legacyProps.setRazaoSocial("Empresa Legado LTDA");
+            LabelPdfService legacyService = new LabelPdfService(legacyProps);
+
+            Order order = Order.builder()
+                    .id(UUID.randomUUID())
+                    .codigo("OS-2026-LEG")
+                    .clienteNome("Cliente Legado")
+                    .build();
+            order.addItem(OrderItem.builder()
+                    .id(UUID.randomUUID())
+                    .descricao("Janela Legado")
+                    .larguraMm(1000)
+                    .alturaMm(1000)
+                    .quantidade(1)
+                    .build());
+
+            byte[] pdfBytes = legacyService.gerarEtiquetas(order);
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isEqualTo(1);
+                String conteudo = extrairTextoDaPagina(reader, 1);
+                assertThat(conteudo).contains("EMPRESA LEGADO LTDA");
             }
         }
     }

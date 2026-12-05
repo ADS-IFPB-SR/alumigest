@@ -191,7 +191,7 @@ describe('Sidebar Component - [US-48.3] Logout Real', () => {
     );
 
     const logoutBtn = screen.getByRole('button', { name: 'Sair' });
-    expect(screen.getByRole('button', { name: 'Suporte' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /suporte/i })).not.toBeInTheDocument();
     expect(logoutBtn).toHaveAttribute('title', 'Sair');
 
     fireEvent.click(logoutBtn);
@@ -201,10 +201,79 @@ describe('Sidebar Component - [US-48.3] Logout Real', () => {
   });
 });
 
+describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
+  it('não deve exibir menus não concluídos (Dashboard, Financeiro, Estoque) nem botão Suporte', () => {
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.queryByRole('link', { name: /dashboard/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /financeiro/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^estoque$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /suporte/i })).not.toBeInTheDocument();
+  });
+
+  it('deve renderizar os 8 itens da Release 1.0 e marcar Catálogo & Estoque ativo em / e /catalogo', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    const expectedRoutes = [
+      ['/orcamentos', /orçamentos/i],
+      ['/ordens-servico', /ordens de serviço/i],
+      ['/producao', /produção \(kanban\)/i],
+      ['/catalogo', /catálogo & estoque/i],
+      ['/vendas/avulsa', /venda avulsa/i],
+      ['/produtos', /produtos/i],
+      ['/clientes', /clientes/i],
+      ['/configuracoes', /configurações/i],
+    ] as const;
+
+    expect(screen.getAllByRole('link')).toHaveLength(expectedRoutes.length);
+    for (const [href, label] of expectedRoutes) {
+      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+    }
+
+    expect(screen.getByRole('link', { name: /catálogo & estoque/i }).className).toContain('bg-primary');
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/catalogo']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('link', { name: /catálogo & estoque/i }).className).toContain('bg-primary');
+  });
+
+  it('deve acionar onToggleCollapse e fechar pelo backdrop mobile via clique ou teclado', () => {
+    const onClose = vi.fn();
+    const onToggleCollapse = vi.fn();
+
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Sidebar isOpen={true} onClose={onClose} onToggleCollapse={onToggleCollapse} />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByTestId('btn-toggle-sidebar'));
+    expect(onToggleCollapse).toHaveBeenCalledTimes(1);
+
+    const backdrop = screen.getByRole('button', { name: 'Fechar menu' });
+    fireEvent.click(backdrop);
+    fireEvent.keyDown(backdrop, { key: 'Enter' });
+    fireEvent.keyDown(backdrop, { key: ' ' });
+    expect(onClose).toHaveBeenCalledTimes(3);
+  });
+});
+
 describe('Sidebar Component - [US-22.4]', () => {
   it('deve unificar Catálogo e Estoque no atalho Catálogo & Estoque apontando para /catalogo', () => {
     render(
-      <MemoryRouter initialEntries={['/dashboard']}>
+      <MemoryRouter initialEntries={['/orcamentos']}>
         <Sidebar isOpen={true} onClose={vi.fn()} />
       </MemoryRouter>
     );

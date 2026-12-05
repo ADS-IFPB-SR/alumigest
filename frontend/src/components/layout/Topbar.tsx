@@ -32,7 +32,7 @@ export function Topbar({ onMenuClick }: Readonly<TopbarProps>) {
 
         {/* Search and Top Right Icons */}
         <div className="flex items-center gap-xs sm:gap-sm ml-auto">
-          {/* Desktop Theme Toggle and Notifications */}
+          {/* Desktop Theme Toggle */}
           <button 
             type="button"
             onClick={toggleTheme}
@@ -45,37 +45,26 @@ export function Topbar({ onMenuClick }: Readonly<TopbarProps>) {
             </span>
           </button>
 
-          {/* Notification Icon */}
-          <button
-            type="button"
-            aria-label="Notificações"
-            className="relative p-xs sm:p-xs text-secondary hover:bg-surface-container-high rounded-full transition-colors flex items-center justify-center cursor-pointer"
-          >
-            <span aria-hidden="true" className="material-symbols-outlined text-[20px]">notifications</span>
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
-          </button>
-
           <div className="w-px h-6 bg-outline-variant mx-xs"></div>
 
           {/* User Profile */}
-          <button
-            type="button"
+          <div
+            data-testid="topbar-user-profile"
             aria-label={`Perfil de ${displayName}`}
-            className="flex items-center gap-sm hover:bg-surface-container-high p-xs sm:p-xs rounded-md transition-colors cursor-pointer group"
+            className="flex items-center gap-sm p-xs sm:p-xs rounded-md"
           >
-            <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-xs shadow-sm overflow-hidden group-hover:border-primary transition-colors">
+            <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-xs shadow-sm overflow-hidden">
               <span aria-hidden="true" className="material-symbols-outlined text-[20px]">person</span>
             </div>
             <div className="hidden sm:flex flex-col items-start leading-none">
-              <span data-testid="topbar-user-name" className="text-body-sm font-semibold text-on-surface group-hover:text-primary transition-colors truncate max-w-[180px]">
+              <span data-testid="topbar-user-name" className="text-body-sm font-semibold text-on-surface truncate max-w-[180px]">
                 {displayName}
               </span>
               <span data-testid="topbar-user-email" className="text-[10px] text-on-surface-variant truncate max-w-[180px]">
                 {displaySubtitle}
               </span>
             </div>
-            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant text-[16px] hidden sm:block">expand_more</span>
-          </button>
+          </div>
         </div>
       </div>
     </header>

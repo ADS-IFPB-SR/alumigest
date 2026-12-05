@@ -28,7 +28,10 @@ describe('Topbar Component - [US-48.3]', () => {
     render(<Topbar onMenuClick={vi.fn()} />);
     expect(screen.getByTestId('topbar-user-name')).toHaveTextContent('Operador AlumiGest');
     expect(screen.getByTestId('topbar-user-email')).toHaveTextContent('Operador');
-    expect(screen.getByRole('button', { name: 'Perfil de Operador AlumiGest' })).toBeInTheDocument();
+    expect(screen.getByTestId('topbar-user-profile')).toHaveAttribute(
+      'aria-label',
+      'Perfil de Operador AlumiGest'
+    );
   });
 
   it('deve alternar entre modo claro e escuro e voltar para o modo claro', () => {
@@ -45,6 +48,19 @@ describe('Topbar Component - [US-48.3]', () => {
 
     expect(document.documentElement.classList.contains('dark')).toBe(false);
     expect(localStorage.getItem('theme')).toBe('light');
+  });
+
+  it('não deve exibir botões estáticos sem função (Notificações / seta de menu) e deve abrir menu mobile', () => {
+    const onMenuClick = vi.fn();
+    renderWithProviders(<Topbar onMenuClick={onMenuClick} />);
+
+    expect(screen.queryByRole('button', { name: /notificações/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('notifications')).not.toBeInTheDocument();
+    expect(screen.queryByText('expand_more')).not.toBeInTheDocument();
+    expect(screen.getByTestId('topbar-user-profile').tagName).toBe('DIV');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
+    expect(onMenuClick).toHaveBeenCalledTimes(1);
   });
 });
 

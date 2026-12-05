@@ -62,6 +62,7 @@ describe('US-46: Listagem e Gestão Canônica de Vendas Avulsas (Opção 1)', ()
     // Retorna para 10 por página e navega para a página 2
     cy.get('[data-testid="select-page-size"]').select('10');
     cy.contains(/Exibindo 1-10 de \d+ vendas avulsas/).should('be.visible');
+    cy.get('tbody tr').should('have.length', 10);
     cy.get('[data-testid="btn-next-page"]').should('be.enabled').click();
 
     cy.contains(/Exibindo 11-20 de \d+ vendas avulsas/).should('be.visible');

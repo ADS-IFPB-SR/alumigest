@@ -1,6 +1,5 @@
 package br.edu.ifpb.alumigest.budgets;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.budgets.domain.Budget;
 import br.edu.ifpb.alumigest.budgets.domain.BudgetItem;
 import br.edu.ifpb.alumigest.budgets.domain.BudgetItemOption;
@@ -11,6 +10,7 @@ import br.edu.ifpb.alumigest.catalog.domain.HandleType;
 import br.edu.ifpb.alumigest.catalog.domain.MaterialCategoryType;
 import br.edu.ifpb.alumigest.clients.domain.Client;
 import br.edu.ifpb.alumigest.clients.domain.PersonType;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
 import com.lowagie.text.pdf.PdfReader;
 import com.lowagie.text.pdf.parser.PdfTextExtractor;
 import org.junit.jupiter.api.BeforeEach;
@@ -55,19 +55,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BudgetEndToEndIntegrationTest {
 
     private BudgetPdfService budgetPdfService;
-    private CompanyProperties companyProps;
+    private CompanyBranding companyBranding;
 
     @BeforeEach
     void setUp() {
-        companyProps = new CompanyProperties();
-        companyProps.setRazaoSocial("Alumiportas Indústria & Comércio de Esquadrias LTDA");
-        companyProps.setCnpj("12.345.678/0001-90");
-        companyProps.setInscricaoEstadual("16.000.123-4");
-        companyProps.setTelefone("(83) 3521-1000");
-        companyProps.setEndereco("Rua das Indústrias, 500 - Distrito Industrial");
-        companyProps.setCidadeUf("Sousa - PB");
+        companyBranding = new CompanyBranding(
+                "Alumiportas Indústria & Comércio de Esquadrias LTDA",
+                "Alumiportas Esquadrias",
+                "12.345.678/0001-90",
+                "16.000.123-4",
+                "(83) 3521-1000",
+                "contato@alumiportas.com.br",
+                "58800-000",
+                "Rua das Indústrias, 500 - Distrito Industrial",
+                "Sousa - PB"
+        );
 
-        budgetPdfService = new BudgetPdfService(companyProps);
+        budgetPdfService = new BudgetPdfService(() -> companyBranding);
     }
 
     // =========================================================================
@@ -252,9 +256,13 @@ class BudgetEndToEndIntegrationTest {
                 PdfTextExtractor extractor = new PdfTextExtractor(reader);
                 String pagina1Texto = extractor.getTextFromPage(1);
 
-                // Conferir dados da proposta comercial
+                // Conferir dados da proposta comercial e branding institucional dinâmico
                 assertThat(pagina1Texto)
                         .contains("ORC-2026-QA03")
+                        .contains("Alumiportas Esquadrias")
+                        .contains("12.345.678/0001-90")
+                        .contains("contato@alumiportas.com.br")
+                        .contains("58800-000")
                         .contains("Vidraçaria Silva")
                         .contains("Box Frontal 2 Folhas")
                         .contains("140,00cm")

@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { Route, Routes } from 'react-router-dom';
 import { AppRoutes } from '../../App';
+import { PlaceholderPage } from '../../pages/PlaceholderPage';
 import { renderWithProviders } from '../../test/test-utils';
 
 vi.mock('react-hot-toast', () => ({
@@ -223,7 +225,22 @@ describe('Roteamento Unificado /catalogo, Menu Lateral e Fluxo Kanban → Catál
   });
 
   it('deve direcionar o botão de retorno da PlaceholderPage para /catalogo', async () => {
-    renderWithProviders(<AppRoutes />, { route: '/dashboard' });
+    renderWithProviders(
+      <Routes>
+        <Route
+          path="/placeholder-preview"
+          element={
+            <PlaceholderPage
+              title="Página de Exemplo"
+              icon="construction"
+              description="Descrição de exemplo."
+            />
+          }
+        />
+        <Route path="/*" element={<AppRoutes />} />
+      </Routes>,
+      { route: '/placeholder-preview' }
+    );
 
     const backLink = await screen.findByRole('link', { name: /Ir para Catálogo & Estoque/i });
     expect(backLink).toHaveAttribute('href', '/catalogo');
