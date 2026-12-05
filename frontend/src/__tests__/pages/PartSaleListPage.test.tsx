@@ -564,12 +564,25 @@ describe('PartSaleListPage — [US-46] Listagem Canônica de Vendas Avulsas de P
   });
 
   it('não deve resetar a página selecionada após 500ms quando a busca não foi alterada', async () => {
-    const listSpy = vi.spyOn(usePartSalesModule, 'usePartSalesList').mockReturnValue({
-      data: { content: mockPartSales, totalElements: 25, totalPages: 3 },
+    const mockedListResult = {
+      data: {
+        content: mockPartSales,
+        totalElements: 25,
+        totalPages: 3,
+        size: 10,
+        number: 0,
+        first: true,
+        last: false,
+        empty: false,
+      },
       isLoading: false,
       isError: false,
       isFetching: false,
-    } as any);
+    } as unknown as ReturnType<typeof usePartSalesModule.usePartSalesList>;
+
+    const listSpy = vi
+      .spyOn(usePartSalesModule, 'usePartSalesList')
+      .mockReturnValue(mockedListResult);
 
     render(
       <MemoryRouter>

@@ -166,7 +166,7 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
       cy.get('a[href="/orcamentos"]').should('be.visible');
       cy.get('a[href="/ordens-servico"]').should('be.visible');
       cy.get('a[href="/producao"]').should('be.visible');
-      cy.get('a[href="/"]').should('be.visible');
+      cy.get('a[href="/catalogo"]').should('be.visible');
       cy.get('a[href="/vendas/avulsa"]').should('be.visible');
       cy.get('a[href="/produtos"]').should('be.visible');
       cy.get('a[href="/clientes"]').should('be.visible');
@@ -262,36 +262,42 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
         },
       }).then((salesRes) => {
         expect(salesRes.status).to.eq(200);
-        const firstSale = salesRes.body?.content?.[0];
-        if (firstSale?.id) {
-          cy.request({
-            method: 'GET',
-            url: `${apiUrl}/part-sales/${firstSale.id}/pdf`,
-            headers: {
-              Authorization: `Bearer ${jwtToken}`,
-              'x-skip-auto-auth': 'true',
-            },
-            encoding: 'binary',
-          }).then((pdfRes) => {
-            expect(pdfRes.status).to.eq(200);
-            expect(pdfRes.headers['content-type']).to.include('application/pdf');
-            expect(String(pdfRes.body)).to.include('%PDF-');
-          });
+        const firstSale = salesRes.body?.content?.[0] as { id?: string } | undefined;
+        expect(
+          firstSale?.id,
+          'Deve existir ao menos uma venda avulsa aprovada para validar PDF e etiquetas'
+        )
+          .to.be.a('string')
+          .and.not.equal('');
+        const saleId = String(firstSale?.id);
 
-          cy.request({
-            method: 'GET',
-            url: `${apiUrl}/part-sales/${firstSale.id}/labels-pdf`,
-            headers: {
-              Authorization: `Bearer ${jwtToken}`,
-              'x-skip-auto-auth': 'true',
-            },
-            encoding: 'binary',
-          }).then((labelsRes) => {
-            expect(labelsRes.status).to.eq(200);
-            expect(labelsRes.headers['content-type']).to.include('application/pdf');
-            expect(String(labelsRes.body)).to.include('%PDF-');
-          });
-        }
+        cy.request({
+          method: 'GET',
+          url: `${apiUrl}/part-sales/${saleId}/pdf`,
+          headers: {
+            Authorization: `Bearer ${jwtToken}`,
+            'x-skip-auto-auth': 'true',
+          },
+          encoding: 'binary',
+        }).then((pdfRes) => {
+          expect(pdfRes.status).to.eq(200);
+          expect(pdfRes.headers['content-type']).to.include('application/pdf');
+          expect(String(pdfRes.body)).to.include('%PDF-');
+        });
+
+        cy.request({
+          method: 'GET',
+          url: `${apiUrl}/part-sales/${saleId}/labels-pdf`,
+          headers: {
+            Authorization: `Bearer ${jwtToken}`,
+            'x-skip-auto-auth': 'true',
+          },
+          encoding: 'binary',
+        }).then((labelsRes) => {
+          expect(labelsRes.status).to.eq(200);
+          expect(labelsRes.headers['content-type']).to.include('application/pdf');
+          expect(String(labelsRes.body)).to.include('%PDF-');
+        });
       });
     });
 
