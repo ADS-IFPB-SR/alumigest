@@ -1,8 +1,8 @@
 import { AxiosError } from 'axios';
 
 export interface ApiValidationError {
-  field?: string;
-  message?: string;
+  field: string;
+  message: string;
 }
 
 export interface ApiErrorResponse {

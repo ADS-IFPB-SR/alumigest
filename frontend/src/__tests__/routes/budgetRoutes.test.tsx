@@ -368,16 +368,30 @@ describe('Integridade das Rotas de Orçamentos (AppRoutes)', () => {
     });
   });
 
-  describe('Tratamento de rotas inexistentes (404 / Placeholder)', () => {
-    it('deve renderizar PlaceholderPage em rotas não mapeadas sem falhas', async () => {
-      renderWithProviders(<AppRoutes />, { route: '/orcamentos/rota-inexistente/subrota-desconhecida' });
+  describe('Tratamento de rotas órfãs e inexistentes (US-50.4 Release 1.0)', () => {
+    it('deve redirecionar rotas desconhecidas, /dashboard e /financeiro para /orcamentos sem exibir placeholder', async () => {
+      for (const orphanRoute of [
+        '/orcamentos/rota-inexistente/subrota-desconhecida',
+        '/dashboard',
+        '/financeiro',
+      ]) {
+        const { unmount } = renderWithProviders(<AppRoutes />, { route: orphanRoute });
+
+        expect(
+          await screen.findByRole('heading', { name: /Orçamentos/i, level: 2 }),
+        ).toBeInTheDocument();
+        expect(screen.queryByText(/Em Desenvolvimento/i)).not.toBeInTheDocument();
+        unmount();
+      }
+    });
+
+    it('deve redirecionar /estoque para o Catálogo de Materiais (/) sem exibir placeholder', async () => {
+      renderWithProviders(<AppRoutes />, { route: '/estoque' });
 
       expect(
-        await screen.findByRole('heading', { name: 'Página em Desenvolvimento', level: 2 }),
+        await screen.findByRole('heading', { name: /Catálogo de Materiais/i, level: 2 }),
       ).toBeInTheDocument();
-      expect(
-        screen.getByText(/Esta funcionalidade está programada para implementação/i),
-      ).toBeInTheDocument();
+      expect(screen.queryByText(/Em Desenvolvimento/i)).not.toBeInTheDocument();
     });
   });
 });

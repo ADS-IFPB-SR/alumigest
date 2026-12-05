@@ -9,7 +9,6 @@ interface NavItem {
 }
 
 const navItems: readonly NavItem[] = [
-  { path: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
   { path: '/orcamentos', label: 'Orçamentos', icon: 'receipt_long' },
   { path: '/ordens-servico', label: 'Ordens de Serviço', icon: 'assignment' },
   { path: '/producao', label: 'Produção (Kanban)', icon: 'precision_manufacturing' },
@@ -22,7 +21,6 @@ const navItems: readonly NavItem[] = [
   { path: '/vendas/avulsa', label: 'Venda Avulsa', icon: 'shopping_cart' },
   { path: '/produtos', label: 'Produtos', icon: 'category' },
   { path: '/clientes', label: 'Clientes', icon: 'group' },
-  { path: '/financeiro', label: 'Financeiro', icon: 'payments' },
   { path: '/configuracoes', label: 'Configurações', icon: 'settings' },
 ];
 
@@ -174,15 +172,6 @@ export function Sidebar({
         </nav>
 
         <div className="mt-auto flex flex-col gap-xs border-t border-outline-variant pt-sm">
-          <button 
-            type="button" 
-            aria-label="Suporte"
-            title={isCollapsed ? 'Suporte' : undefined}
-            className={`flex items-center ${isCollapsed ? 'justify-center px-1' : 'gap-sm px-sm'} py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-md transition-colors text-xs cursor-pointer`}
-          >
-            <span aria-hidden="true" className="material-symbols-outlined text-[18px] shrink-0">support</span>
-            {!isCollapsed && <span className="font-body">Suporte</span>}
-          </button>
           <button 
             type="button" 
             data-testid="btn-logout"
