@@ -1,5 +1,11 @@
 import { api } from '@/lib/api';
-import type { AuthUser, LoginRequest, LoginResponse } from '../types/auth.types';
+import type {
+  AuthUser,
+  ChangePasswordRequest,
+  ChangePasswordResponse,
+  LoginRequest,
+  LoginResponse,
+} from '../types/auth.types';
 
 /**
  * Cliente HTTP do módulo de autenticação JWT stateless.
@@ -14,6 +20,11 @@ export const authApi = {
     const { data } = signal
       ? await api.get<AuthUser>('/auth/me', { signal })
       : await api.get<AuthUser>('/auth/me');
+    return data;
+  },
+
+  async changePassword(payload: ChangePasswordRequest): Promise<ChangePasswordResponse> {
+    const { data } = await api.put<ChangePasswordResponse>('/auth/password', payload);
     return data;
   },
 };
