@@ -6,6 +6,7 @@ import com.lowagie.text.FontFactory;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.pdf.BaseFont;
+import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfReader;
 import com.lowagie.text.pdf.PdfWriter;
 import java.io.ByteArrayOutputStream;
@@ -125,6 +126,21 @@ class OrderPdfPageEventTest {
             assertThat(rodape).hasSizeGreaterThanOrEqualTo(2);
             validarNaoSobreposicaoHorizontal(rodape, 8f);
         }
+    }
+
+    @Test
+    @DisplayName("Deve degradar graciosamente quando CompanyBranding ou porta retornarem nulo")
+    void deveDegradarGraciosamenteQuandoBrandingOuPortaForemNulos() {
+        assertThat(OrderPdfPageEvent.resolveSafeBranding(null)).isNotNull();
+        assertThat(OrderPdfPageEvent.resolveSafeBranding(() -> null)).isNotNull();
+        assertThat(OrderPdfPageEvent.resolveCompanyLegalName(null)).isEmpty();
+        assertThat(OrderPdfPageEvent.resolveCompanyDisplayName(null)).isEqualTo("AlumiGest");
+        assertThat(OrderPdfPageEvent.resolveSignatureCompanyName(null)).isEqualTo("Empresa");
+
+        PdfPCell cell = new PdfPCell();
+        Font font = FontFactory.getFont(FontFactory.HELVETICA, 8);
+        OrderPdfPageEvent.populateCompanyDetailsCell(cell, null, font, font);
+        assertThat(cell.getCompositeElements()).isNullOrEmpty();
     }
 
     private byte[] gerarPdfMultiPagina(

@@ -48,10 +48,10 @@ export function CompanyHeaderPreview({
   const formattedUpdate = formatUpdatedAt(updatedAt);
 
   return (
-    <aside
+    <section
       aria-label="Pré-visualização do cabeçalho institucional A4"
       data-testid="company-header-preview"
-      className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md shadow-sm space-y-sm"
+      className="rounded-xl border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-low p-md shadow-sm space-y-sm"
     >
       <div className="flex items-center justify-between gap-sm">
         <div>
@@ -135,6 +135,6 @@ export function CompanyHeaderPreview({
         <span>Logomarca institucional fixa (logo-alumiportas.png) — RN-01.</span>
         {formattedUpdate && <span>Última atualização: {formattedUpdate}</span>}
       </div>
-    </aside>
+    </section>
   );
 }

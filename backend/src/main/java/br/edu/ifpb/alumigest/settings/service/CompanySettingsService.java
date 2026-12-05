@@ -8,6 +8,8 @@ import br.edu.ifpb.alumigest.settings.dto.CompanySettingsRequestDTO;
 import br.edu.ifpb.alumigest.settings.dto.CompanySettingsResponseDTO;
 import br.edu.ifpb.alumigest.settings.repository.CompanySettingsRepository;
 import java.util.Locale;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,8 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
  * canônica e atualização transacional das configurações institucionais da empresa (US-50.1).
  */
 @Service
+@Transactional(readOnly = true)
 public class CompanySettingsService implements CompanySettingsQueryPort {
 
+  private static final Logger log = LoggerFactory.getLogger(CompanySettingsService.class);
   private static final int CNPJ_DIGITS_LENGTH = 14;
   private static final int ZIP_CODE_DIGITS_LENGTH = 8;
 
@@ -43,26 +47,19 @@ public class CompanySettingsService implements CompanySettingsQueryPort {
    *
    * @return representação vigente das configurações da empresa
    */
-  @Transactional(readOnly = true)
   public CompanySettingsResponseDTO getSettings() {
     return resolveEffectiveResponse();
   }
 
   /**
-   * Retorna as configurações institucionais efetivas prontas para uso interno por outros
-   * serviços da aplicação.
+   * Recupera os dados institucionais de cabeçalho para emissão documental (PDFs e etiquetas),
+   * degradando de forma segura para {@link CompanyProperties} caso ocorra falha de acesso a dados.
    *
-   * @return representação efetiva das configurações da empresa
+   * @return projeção imutável dos dados institucionais da empresa
    */
-  @Transactional(readOnly = true)
-  public CompanySettingsResponseDTO getEffectiveSettings() {
-    return resolveEffectiveResponse();
-  }
-
   @Override
-  @Transactional(readOnly = true)
   public CompanyBranding getEffectiveBranding() {
-    CompanySettingsResponseDTO effective = resolveEffectiveResponse();
+    CompanySettingsResponseDTO effective = resolveBrandingResponseResiliently();
     return new CompanyBranding(
         effective.companyName(),
         effective.tradeName(),
@@ -100,6 +97,18 @@ public class CompanySettingsService implements CompanySettingsQueryPort {
 
     CompanySettings saved = companySettingsRepository.save(entity);
     return toResponseFromEntity(saved);
+  }
+
+  private CompanySettingsResponseDTO resolveBrandingResponseResiliently() {
+    try {
+      return resolveEffectiveResponse();
+    } catch (RuntimeException ex) {
+      log.warn(
+          "Falha ao consultar tb_company_settings para emissão documental; "
+              + "aplicando fallback seguro de CompanyProperties.",
+          ex);
+      return toFallbackResponse();
+    }
   }
 
   private CompanySettingsResponseDTO resolveEffectiveResponse() {

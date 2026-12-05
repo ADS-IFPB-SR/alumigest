@@ -27,6 +27,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataAccessResourceFailureException;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("CompanySettingsService — Testes Unitários (US-50.1)")
@@ -81,7 +82,6 @@ class CompanySettingsServiceTest {
           .thenReturn(Optional.of(entity));
 
       CompanySettingsResponseDTO response = companySettingsService.getSettings();
-      CompanySettingsResponseDTO effective = companySettingsService.getEffectiveSettings();
       CompanyBranding branding = companySettingsService.getEffectiveBranding();
 
       assertThat(response.id()).isEqualTo(CompanySettings.SINGLETON_ID);
@@ -96,11 +96,31 @@ class CompanySettingsServiceTest {
       assertThat(response.cityState()).isEqualTo(SEED_CITY_STATE);
       assertThat(response.updatedAt()).isEqualTo(updatedAt);
 
-      assertThat(effective).isEqualTo(response);
       assertThat(branding.companyName()).isEqualTo(SEED_COMPANY_NAME);
       assertThat(branding.tradeName()).isEqualTo(SEED_TRADE_NAME);
       assertThat(branding.cnpj()).isEqualTo(SEED_CNPJ);
       assertThat(branding.email()).isEqualTo(SEED_EMAIL);
+    }
+
+    @Test
+    @DisplayName(
+        "Resiliência PDF: Deve retornar fallback CompanyProperties em getEffectiveBranding quando "
+            + "repositório lançar DataAccessException")
+    void shouldFallbackBrandingWhenRepositoryThrowsDataAccessException() {
+      when(companySettingsRepository.findFirstBySingletonLockTrue())
+          .thenThrow(new DataAccessResourceFailureException("Pool JDBC indisponível"));
+
+      CompanyBranding branding = companySettingsService.getEffectiveBranding();
+
+      assertThat(branding.companyName()).isEqualTo(FALLBACK_COMPANY_NAME);
+      assertThat(branding.tradeName()).isEqualTo(FALLBACK_COMPANY_NAME);
+      assertThat(branding.cnpj()).isEqualTo(FALLBACK_CNPJ);
+      assertThat(branding.stateRegistration()).isEqualTo(FALLBACK_IE);
+      assertThat(branding.phone()).isEqualTo(FALLBACK_PHONE);
+      assertThat(branding.email()).isNull();
+      assertThat(branding.zipCode()).isNull();
+      assertThat(branding.address()).isEqualTo(FALLBACK_ADDRESS);
+      assertThat(branding.cityState()).isEqualTo(FALLBACK_CITY_STATE);
     }
 
     @Test

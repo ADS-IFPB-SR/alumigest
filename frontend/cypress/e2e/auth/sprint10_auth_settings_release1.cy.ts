@@ -21,43 +21,58 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
   before(() => {
     Cypress.env('skipAutoAuth', true);
     const apiUrl = getApiUrl();
+    const operatorEmail = getOperatorEmail();
+
+    expect(
+      operatorEmail,
+      'Variável Cypress e2eEmail deve estar definida para autenticação E2E'
+    ).to.not.equal('');
 
     cy.request({
       method: 'POST',
       url: `${apiUrl}/auth/login`,
       headers: { 'x-skip-auto-auth': 'true' },
       body: {
-        email: getOperatorEmail(),
+        email: operatorEmail,
         password: getInitialPasscode(),
       },
       failOnStatusCode: false,
     }).then((loginRes) => {
-      if (loginRes.status === 200 && loginRes.body?.token) {
-        cy.request({
-          method: 'GET',
-          url: `${apiUrl}/settings/company`,
-          headers: {
-            Authorization: `Bearer ${String(loginRes.body.token)}`,
-            'x-skip-auto-auth': 'true',
-          },
-          failOnStatusCode: false,
-        }).then((settingsRes) => {
-          if (settingsRes.status === 200 && settingsRes.body?.companyName) {
-            const data = settingsRes.body as CompanySettingsSnapshot;
-            initialCompanySettings = {
-              companyName: data.companyName,
-              tradeName: data.tradeName,
-              cnpj: data.cnpj,
-              stateRegistration: data.stateRegistration ?? '',
-              phone: data.phone,
-              email: data.email ?? '',
-              zipCode: data.zipCode ?? '',
-              address: data.address,
-              cityState: data.cityState,
-            };
-          }
-        });
-      }
+      expect(
+        loginRes.status,
+        `Pré-condição E2E falhou em POST /auth/login para "${operatorEmail}" (verifique se o backend está ativo e se database/seeds/e2e_ci_seeds.sql foi aplicado)`
+      ).to.eq(200);
+      expect(loginRes.body?.token, 'Token JWT inicial ausente no login de setup')
+        .to.be.a('string')
+        .and.not.equal('');
+
+      cy.request({
+        method: 'GET',
+        url: `${apiUrl}/settings/company`,
+        headers: {
+          Authorization: `Bearer ${String(loginRes.body.token)}`,
+          'x-skip-auto-auth': 'true',
+        },
+        failOnStatusCode: false,
+      }).then((settingsRes) => {
+        expect(
+          settingsRes.status,
+          'Pré-condição E2E falhou ao capturar snapshot inicial em GET /settings/company'
+        ).to.eq(200);
+
+        const data = settingsRes.body as CompanySettingsSnapshot;
+        initialCompanySettings = {
+          companyName: data.companyName,
+          tradeName: data.tradeName,
+          cnpj: data.cnpj,
+          stateRegistration: data.stateRegistration ?? '',
+          phone: data.phone,
+          email: data.email ?? '',
+          zipCode: data.zipCode ?? '',
+          address: data.address,
+          cityState: data.cityState,
+        };
+      });
     });
   });
 
@@ -221,10 +236,65 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
       });
     cy.get('[data-testid="company-header-preview"]').should('not.contain.text', 'ALUMI');
 
+    cy.intercept('PUT', '**/api/v1/settings/company').as('updateCompanySettings');
+
+    // 3a. CA-02 (Issue #612): Entradas inválidas exibem erro inline sem disparar PUT
+    cy.get('[data-cy="settings-company-name"]').clear();
+    cy.get('[data-cy="settings-cnpj"]')
+      .clear()
+      .type('11111111111111')
+      .should('have.value', '11.111.111/1111-11');
+    cy.get('[data-cy="settings-email"]').clear().type('email-invalido@dominio..com');
+    cy.get('[data-cy="settings-save-button"]').click();
+
+    cy.contains('A razão social é obrigatória').should('be.visible');
+    cy.contains('CNPJ inválido').should('be.visible');
+    cy.contains('E-mail inválido').should('be.visible');
+    cy.get('[data-cy="settings-cnpj"]').should('have.attr', 'aria-invalid', 'true');
+    cy.get('[data-cy="settings-email"]').should('have.attr', 'aria-invalid', 'true');
+    cy.get('@updateCompanySettings.all').should('have.length', 0);
+
+    // 3b. CA-02 (Issue #612): Backend rejeita payload inválido com HTTP 400 e validationErrors
+    cy.window().then((win) => {
+      const jwtToken = win.localStorage.getItem('alumigest_auth_token');
+      expect(jwtToken).to.be.a('string').and.not.equal('');
+
+      cy.request({
+        method: 'PUT',
+        url: `${apiUrl}/settings/company`,
+        headers: {
+          Authorization: `Bearer ${jwtToken}`,
+          'x-skip-auto-auth': 'true',
+        },
+        body: {
+          companyName: '',
+          tradeName: 'AlumiGest Release 1.0',
+          cnpj: '11.111.111/1111-11',
+          stateRegistration: '',
+          phone: '(83) 98877-6655',
+          email: 'email-malformado',
+          zipCode: '58800-123',
+          address: 'Av. Release 1.0, 500 - Distrito Industrial',
+          cityState: 'Sousa - PB',
+        },
+        failOnStatusCode: false,
+      }).then((invalidPutRes) => {
+        expect(invalidPutRes.status).to.eq(400);
+        const validationErrors = invalidPutRes.body?.validationErrors as
+          | Array<{ field?: string; message?: string }>
+          | undefined;
+        expect(validationErrors).to.be.an('array').and.have.length.greaterThan(0);
+        const invalidFields = (validationErrors ?? []).map((err) => err.field);
+        expect(invalidFields).to.include.members(['companyName', 'cnpj', 'email']);
+      });
+    });
+
+    // 3c. Preenchimento válido, máscaras, preview A4 em tempo real e persistência
     cy.get('[data-cy="settings-company-name"]').clear().type('AlumiGest Homologação LTDA');
     cy.get('[data-cy="settings-trade-name"]').clear().type('AlumiGest Release 1.0');
     cy.get('[data-cy="settings-cnpj"]').clear().type('11222333000181').should('have.value', '11.222.333/0001-81');
     cy.get('[data-cy="settings-phone"]').clear().type('83988776655').should('have.value', '(83) 98877-6655');
+    cy.get('[data-cy="settings-email"]').clear().type('contato@alumigest.com.br');
     cy.get('[data-cy="settings-zip-code"]').clear().type('58800123').should('have.value', '58800-123');
     cy.get('[data-cy="settings-address"]').clear().type('Av. Release 1.0, 500 - Distrito Industrial');
     cy.get('[data-cy="settings-city-state"]').clear().type('Sousa - PB');
@@ -232,12 +302,12 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
     cy.get('[data-testid="preview-trade-name"]').should('have.text', 'AlumiGest Release 1.0');
     cy.get('[data-testid="preview-company-name"]').should('have.text', 'AlumiGest Homologação LTDA');
     cy.get('[data-testid="preview-phone"]').should('have.text', '(83) 98877-6655');
+    cy.get('[data-testid="preview-email"]').should('have.text', 'contato@alumigest.com.br');
     cy.get('[data-testid="preview-address"]').should(
       'contain.text',
       'Av. Release 1.0, 500 - Distrito Industrial • Sousa - PB • CEP 58800-123'
     );
 
-    cy.intercept('PUT', '**/api/v1/settings/company').as('updateCompanySettings');
     cy.get('[data-cy="settings-save-button"]').click();
     cy.wait('@updateCompanySettings').its('response.statusCode').should('eq', 200);
     cy.contains('Dados da empresa atualizados com sucesso!').should('be.visible');
@@ -265,7 +335,7 @@ describe('US-50.4 (DoD Release 1.0): Higienização de Navegação, Configuraç�
         const firstSale = salesRes.body?.content?.[0] as { id?: string } | undefined;
         expect(
           firstSale?.id,
-          'Deve existir ao menos uma venda avulsa aprovada para validar PDF e etiquetas'
+          'Deve existir ao menos uma venda avulsa aprovada para validar PDF e etiquetas (aplique database/seeds/e2e_ci_seeds.sql)'
         )
           .to.be.a('string')
           .and.not.equal('');

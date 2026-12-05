@@ -31,272 +31,306 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+/**
+ * Serviço responsável pela geração em PDF A4 da Ficha Técnica de Produção (PCP).
+ * US-47.3 / US-50.3 — Cabeçalho institucional dinâmico e planos de corte paramétricos.
+ */
 @Service
 public class ProductionSheetPdfService {
 
-    private static final Logger log = LoggerFactory.getLogger(ProductionSheetPdfService.class);
+  private static final Logger log = LoggerFactory.getLogger(ProductionSheetPdfService.class);
 
-    // Reutilizando o Design System do OrderPdfService
-    private static final Font FONTE_TITULO = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14);
-    private static final Font FONTE_TITULO_CARD = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, new Color(105, 110, 120));
-    private static final Font FONTE_CABECALHO_TABELA = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, Color.WHITE);
-    private static final Font FONTE_NORMAL = FontFactory.getFont(FontFactory.HELVETICA, 10);
-    private static final Font FONTE_NEGRITO = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10);
-    private static final Font FONTE_PEQUENA = FontFactory.getFont(FontFactory.HELVETICA, 8);
-    private static final Font FONTE_DADOS_EMPRESA = FontFactory.getFont(
-            FontFactory.HELVETICA, 9, new Color(105, 110, 120));
+  private static final Color COR_TEXTO_SECUNDARIO = new Color(105, 110, 120);
+  private static final Font FONTE_TITULO = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14);
+  private static final Font FONTE_TITULO_CARD =
+      FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, COR_TEXTO_SECUNDARIO);
+  private static final Font FONTE_CABECALHO_TABELA =
+      FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, Color.WHITE);
+  private static final Font FONTE_NORMAL = FontFactory.getFont(FontFactory.HELVETICA, 10);
+  private static final Font FONTE_NEGRITO = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10);
+  private static final Font FONTE_PEQUENA = FontFactory.getFont(FontFactory.HELVETICA, 8);
+  private static final Font FONTE_DADOS_EMPRESA =
+      FontFactory.getFont(FontFactory.HELVETICA, 9, COR_TEXTO_SECUNDARIO);
 
-    private static final Color COR_CABECALHO_TABELA = new Color(20, 30, 50);
-    private static final Color COR_FUNDO_CLARO = new Color(247, 249, 252);
-    private static final Color COR_BORDA_CLARA = new Color(225, 230, 235);
+  private static final Color COR_CABECALHO_TABELA = new Color(20, 30, 50);
+  private static final Color COR_FUNDO_CLARO = new Color(247, 249, 252);
+  private static final Color COR_BORDA_CLARA = new Color(225, 230, 235);
 
-    private final CompanySettingsQueryPort companySettingsQueryPort;
+  private static final String COL_CODIGO = "CÓDIGO";
+  private static final String COL_DESCRICAO = "DESCRIÇÃO";
+  private static final String COL_QTD = "QTD";
+  private static final String UNIDADE_MM = " mm";
 
-    /**
-     * Constrói o serviço injetando a porta de consulta dinâmica das configurações da empresa.
-     *
-     * @param companySettingsQueryPort porta de consulta de dados institucionais da empresa
-     */
-    public ProductionSheetPdfService(CompanySettingsQueryPort companySettingsQueryPort) {
-        this.companySettingsQueryPort = Objects.requireNonNull(
-                companySettingsQueryPort,
-                "A porta de consulta de configurações da empresa não pode ser nula.");
+  private final CompanySettingsQueryPort companySettingsQueryPort;
+
+  /**
+   * Constrói o serviço injetando a porta de consulta dinâmica das configurações da empresa.
+   *
+   * @param companySettingsQueryPort porta de consulta de dados institucionais da empresa
+   */
+  public ProductionSheetPdfService(CompanySettingsQueryPort companySettingsQueryPort) {
+    this.companySettingsQueryPort =
+        Objects.requireNonNull(
+            companySettingsQueryPort,
+            "A porta de consulta de configurações da empresa não pode ser nula.");
+  }
+
+  /**
+   * Gera o PDF A4 da Ficha Técnica de Produção com cabeçalho institucional dinâmico.
+   *
+   * @param data dados paramétricos da ficha técnica de corte
+   * @return array de bytes contendo o PDF válido
+   */
+  public byte[] generatePdf(ProductionSheetResponse data) {
+    Objects.requireNonNull(data, "Os dados da ficha técnica não podem ser nulos.");
+    CompanyBranding branding = OrderPdfPageEvent.resolveSafeBranding(companySettingsQueryPort);
+
+    try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
+      try (Document document = new Document(PageSize.A4, 36, 36, 54, 54)) {
+        PdfWriter writer = PdfWriter.getInstance(document, outputStream);
+        OrderPdfPageEvent pageEvent =
+            new OrderPdfPageEvent(
+                data.orderCode(),
+                data.clientName(),
+                OrderPdfPageEvent.resolveCompanyLegalName(branding));
+        writer.setPageEvent(pageEvent);
+        document.open();
+
+        adicionarCabecalhoInstitucional(document, data, branding);
+        adicionarCardResumoOrdem(document, data);
+        adicionarSecoesDeCorte(document, data);
+      }
+      return outputStream.toByteArray();
+    } catch (DocumentException | IOException e) {
+      log.error("Erro ao gerar PDF da Ficha Técnica: {}", e.getMessage(), e);
+      throw new BusinessException("Erro ao gerar PDF da Ficha Técnica.", e);
+    }
+  }
+
+  private void adicionarCardResumoOrdem(Document document, ProductionSheetResponse data)
+      throws DocumentException {
+    PdfPTable infoTable = new PdfPTable(2);
+    infoTable.setWidthPercentage(100);
+    infoTable.setSpacingAfter(15f);
+
+    String codigoOs = data.orderCode() != null ? data.orderCode() : "N/A";
+    PdfPCell celulaOs =
+        new PdfPCell(new Phrase("Ordem de Serviço: " + codigoOs, FONTE_NEGRITO));
+    celulaOs.setBackgroundColor(COR_FUNDO_CLARO);
+    celulaOs.setBorderColor(COR_BORDA_CLARA);
+    celulaOs.setPadding(8f);
+
+    String clienteNome = data.clientName() != null ? data.clientName() : "Consumidor";
+    PdfPCell celulaCliente =
+        new PdfPCell(new Phrase("Cliente: " + clienteNome, FONTE_NEGRITO));
+    celulaCliente.setBackgroundColor(COR_FUNDO_CLARO);
+    celulaCliente.setBorderColor(COR_BORDA_CLARA);
+    celulaCliente.setPadding(8f);
+
+    infoTable.addCell(celulaOs);
+    infoTable.addCell(celulaCliente);
+    document.add(infoTable);
+  }
+
+  private void adicionarSecoesDeCorte(Document document, ProductionSheetResponse data)
+      throws DocumentException {
+    boolean hasAluminum = temItens(data.aluminumCuts());
+    boolean hasGlass = temItens(data.glassCuts());
+    boolean hasAccessories = temItens(data.accessories());
+
+    if (!hasAluminum && !hasGlass && !hasAccessories) {
+      adicionarAvisoSemPlanoDeCorte(document);
+      return;
     }
 
-    /**
-     * Gera o PDF A4 da Ficha Técnica de Produção com cabeçalho institucional dinâmico.
-     *
-     * @param data dados paramétricos da ficha técnica de corte
-     * @return array de bytes contendo o PDF válido
-     */
-    public byte[] generatePdf(ProductionSheetResponse data) {
-        Objects.requireNonNull(data, "Os dados da ficha técnica não podem ser nulos.");
-        CompanyBranding branding = Objects.requireNonNull(
-                companySettingsQueryPort.getEffectiveBranding(),
-                "Os dados institucionais da empresa não podem ser nulos.");
-
-        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
-            // Margens idênticas ao OrderPdfService
-            try (Document document = new Document(PageSize.A4, 36, 36, 54, 54)) {
-                PdfWriter writer = PdfWriter.getInstance(document, outputStream);
-
-                // Reaproveitando o evento de página para cabeçalho e rodapé padronizados
-                OrderPdfPageEvent pageEvent = new OrderPdfPageEvent(
-                        data.orderCode(),
-                        data.clientName(),
-                        OrderPdfPageEvent.resolveCompanyLegalName(branding));
-                writer.setPageEvent(pageEvent);
-                document.open();
-
-                adicionarCabecalhoInstitucional(document, data, branding);
-
-                // Card de Informações da O.S. e Cliente
-                PdfPTable infoTable = new PdfPTable(2);
-                infoTable.setWidthPercentage(100);
-                infoTable.setSpacingAfter(15f);
-
-                PdfPCell celulaOS = new PdfPCell(new Phrase("Ordem de Serviço: " + (data.orderCode() != null ? data.orderCode() : "N/A"), FONTE_NEGRITO));
-                celulaOS.setBackgroundColor(COR_FUNDO_CLARO);
-                celulaOS.setBorderColor(COR_BORDA_CLARA);
-                celulaOS.setPadding(8f);
-
-                PdfPCell celulaCliente = new PdfPCell(new Phrase("Cliente: " + (data.clientName() != null ? data.clientName() : "Consumidor"), FONTE_NEGRITO));
-                celulaCliente.setBackgroundColor(COR_FUNDO_CLARO);
-                celulaCliente.setBorderColor(COR_BORDA_CLARA);
-                celulaCliente.setPadding(8f);
-
-                infoTable.addCell(celulaOS);
-                infoTable.addCell(celulaCliente);
-                document.add(infoTable);
-
-                boolean hasAluminum = data.aluminumCuts() != null && !data.aluminumCuts().isEmpty();
-                boolean hasGlass = data.glassCuts() != null && !data.glassCuts().isEmpty();
-                boolean hasAccessories = data.accessories() != null && !data.accessories().isEmpty();
-
-                if (!hasAluminum && !hasGlass && !hasAccessories) {
-                    Paragraph aviso = new Paragraph(
-                            "Nenhum plano de corte paramétrico cadastrado para as tipologias desta O.S.",
-                            FONTE_NORMAL
-                    );
-                    aviso.setAlignment(Element.ALIGN_CENTER);
-                    aviso.setSpacingBefore(30f);
-                    document.add(aviso);
-                } else {
-                    if (hasAluminum) {
-                        adicionarTabelaAluminio(document, data.aluminumCuts());
-                        document.add(espacamento(15f));
-                    }
-
-                    if (hasGlass) {
-                        adicionarTabelaVidro(document, data.glassCuts());
-                        document.add(espacamento(15f));
-                    }
-
-                    if (hasAccessories) {
-                        adicionarTabelaAcessorios(document, data.accessories());
-                    }
-                }
-            }
-            return outputStream.toByteArray();
-        } catch (DocumentException | IOException e) {
-            log.error("Erro ao gerar PDF da Ficha Técnica: {}", e.getMessage(), e);
-            throw new BusinessException("Erro ao gerar PDF da Ficha Técnica.", e);
-        }
+    if (hasAluminum) {
+      adicionarTabelaAluminio(document, data.aluminumCuts());
+      document.add(espacamento(15f));
     }
-
-    private void adicionarTabelaAluminio(Document document, List<AluminumCutDto> cuts) throws DocumentException {
-        Paragraph tituloSecao = new Paragraph("CORTE DE ALUMÍNIO", FONTE_TITULO_CARD);
-        tituloSecao.setSpacingAfter(8f);
-        document.add(tituloSecao);
-
-        PdfPTable table = new PdfPTable(5);
-        table.setWidthPercentage(100);
-        table.setWidths(new float[]{1.5f, 3.5f, 1.5f, 1.5f, 1f});
-
-        String[] cabecalhos = {"CÓDIGO", "DESCRIÇÃO", "TAMANHO", "ÂNGULO", "QTD"};
-        adicionarCabecalhoTabela(table, cabecalhos);
-
-        for (int i = 0; i < cuts.size(); i++) {
-            AluminumCutDto cut = cuts.get(i);
-            Color bgColor = (i % 2 == 0) ? Color.WHITE : COR_FUNDO_CLARO;
-
-            adicionarCelula(table, cut.profileCode(), FONTE_NEGRITO, bgColor, Element.ALIGN_LEFT);
-            adicionarCelula(table, cut.description(), FONTE_NORMAL, bgColor, Element.ALIGN_LEFT);
-            adicionarCelula(table, cut.lengthMm() + " mm", FONTE_NORMAL, bgColor, Element.ALIGN_RIGHT);
-            adicionarCelula(table, cut.cutAngle(), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
-            adicionarCelula(table, String.valueOf(cut.quantity()), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
-        }
-        document.add(table);
+    if (hasGlass) {
+      adicionarTabelaVidro(document, data.glassCuts());
+      document.add(espacamento(15f));
     }
-
-    private void adicionarTabelaVidro(Document document, List<GlassCutDto> glasses) throws DocumentException {
-        Paragraph tituloSecao = new Paragraph("CORTE DE VIDROS", FONTE_TITULO_CARD);
-        tituloSecao.setSpacingAfter(8f);
-        document.add(tituloSecao);
-
-        PdfPTable table = new PdfPTable(4);
-        table.setWidthPercentage(100);
-        table.setWidths(new float[]{4f, 2f, 2f, 1f});
-
-        String[] cabecalhos = {"TIPO / ESPECIFICAÇÃO", "LARGURA", "ALTURA", "QTD"};
-        adicionarCabecalhoTabela(table, cabecalhos);
-
-        for (int i = 0; i < glasses.size(); i++) {
-            GlassCutDto glass = glasses.get(i);
-            Color bgColor = (i % 2 == 0) ? Color.WHITE : COR_FUNDO_CLARO;
-
-            adicionarCelula(table, glass.glassType(), FONTE_NEGRITO, bgColor, Element.ALIGN_LEFT);
-            adicionarCelula(table, glass.widthMm() + " mm", FONTE_NORMAL, bgColor, Element.ALIGN_RIGHT);
-            adicionarCelula(table, glass.heightMm() + " mm", FONTE_NORMAL, bgColor, Element.ALIGN_RIGHT);
-            adicionarCelula(table, String.valueOf(glass.quantity()), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
-        }
-        document.add(table);
+    if (hasAccessories) {
+      adicionarTabelaAcessorios(document, data.accessories());
     }
+  }
 
-    private void adicionarTabelaAcessorios(Document document, List<AccessoryDto> accessories) throws DocumentException {
-        Paragraph tituloSecao = new Paragraph("COMPONENTES E ACESSÓRIOS", FONTE_TITULO_CARD);
-        tituloSecao.setSpacingAfter(8f);
-        document.add(tituloSecao);
+  private static boolean temItens(List<?> items) {
+    return items != null && !items.isEmpty();
+  }
 
-        PdfPTable table = new PdfPTable(4);
-        table.setWidthPercentage(100);
-        table.setWidths(new float[]{1.5f, 5.5f, 1f, 1f});
+  private void adicionarAvisoSemPlanoDeCorte(Document document) throws DocumentException {
+    Paragraph aviso =
+        new Paragraph(
+            "Nenhum plano de corte paramétrico cadastrado para as tipologias desta O.S.",
+            FONTE_NORMAL);
+    aviso.setAlignment(Element.ALIGN_CENTER);
+    aviso.setSpacingBefore(30f);
+    document.add(aviso);
+  }
 
-        String[] cabecalhos = {"CÓDIGO", "DESCRIÇÃO", "QTD", "UN"};
-        adicionarCabecalhoTabela(table, cabecalhos);
+  private void adicionarTabelaAluminio(Document document, List<AluminumCutDto> cuts)
+      throws DocumentException {
+    Paragraph tituloSecao = new Paragraph("CORTE DE ALUMÍNIO", FONTE_TITULO_CARD);
+    tituloSecao.setSpacingAfter(8f);
+    document.add(tituloSecao);
 
-        for (int i = 0; i < accessories.size(); i++) {
-            AccessoryDto acc = accessories.get(i);
-            Color bgColor = (i % 2 == 0) ? Color.WHITE : COR_FUNDO_CLARO;
+    PdfPTable table = new PdfPTable(5);
+    table.setWidthPercentage(100);
+    table.setWidths(new float[] {1.5f, 3.5f, 1.5f, 1.5f, 1f});
 
-            adicionarCelula(table, acc.code(), FONTE_NEGRITO, bgColor, Element.ALIGN_LEFT);
-            adicionarCelula(table, acc.description(), FONTE_NORMAL, bgColor, Element.ALIGN_LEFT);
-            adicionarCelula(table, String.valueOf(acc.quantity()), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
-            adicionarCelula(table, acc.unit(), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
-        }
-        document.add(table);
+    String[] cabecalhos = {COL_CODIGO, COL_DESCRICAO, "TAMANHO", "ÂNGULO", COL_QTD};
+    adicionarCabecalhoTabela(table, cabecalhos);
+
+    for (int i = 0; i < cuts.size(); i++) {
+      AluminumCutDto cut = cuts.get(i);
+      Color bgColor = (i % 2 == 0) ? Color.WHITE : COR_FUNDO_CLARO;
+
+      adicionarCelula(table, cut.profileCode(), FONTE_NEGRITO, bgColor, Element.ALIGN_LEFT);
+      adicionarCelula(table, cut.description(), FONTE_NORMAL, bgColor, Element.ALIGN_LEFT);
+      adicionarCelula(
+          table, cut.lengthMm() + UNIDADE_MM, FONTE_NORMAL, bgColor, Element.ALIGN_RIGHT);
+      adicionarCelula(table, cut.cutAngle(), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
+      adicionarCelula(
+          table, String.valueOf(cut.quantity()), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
     }
+    document.add(table);
+  }
 
-    private void adicionarCabecalhoTabela(PdfPTable table, String[] cabecalhos) {
-        for (String cab : cabecalhos) {
-            PdfPCell header = new PdfPCell(new Phrase(cab, FONTE_CABECALHO_TABELA));
-            header.setBackgroundColor(COR_CABECALHO_TABELA);
-            header.setBorder(Rectangle.NO_BORDER);
-            header.setPadding(7f);
-            table.addCell(header);
-        }
+  private void adicionarTabelaVidro(Document document, List<GlassCutDto> glasses)
+      throws DocumentException {
+    Paragraph tituloSecao = new Paragraph("CORTE DE VIDROS", FONTE_TITULO_CARD);
+    tituloSecao.setSpacingAfter(8f);
+    document.add(tituloSecao);
+
+    PdfPTable table = new PdfPTable(4);
+    table.setWidthPercentage(100);
+    table.setWidths(new float[] {4f, 2f, 2f, 1f});
+
+    String[] cabecalhos = {"TIPO / ESPECIFICAÇÃO", "LARGURA", "ALTURA", COL_QTD};
+    adicionarCabecalhoTabela(table, cabecalhos);
+
+    for (int i = 0; i < glasses.size(); i++) {
+      GlassCutDto glass = glasses.get(i);
+      Color bgColor = (i % 2 == 0) ? Color.WHITE : COR_FUNDO_CLARO;
+
+      adicionarCelula(table, glass.glassType(), FONTE_NEGRITO, bgColor, Element.ALIGN_LEFT);
+      adicionarCelula(
+          table, glass.widthMm() + UNIDADE_MM, FONTE_NORMAL, bgColor, Element.ALIGN_RIGHT);
+      adicionarCelula(
+          table, glass.heightMm() + UNIDADE_MM, FONTE_NORMAL, bgColor, Element.ALIGN_RIGHT);
+      adicionarCelula(
+          table, String.valueOf(glass.quantity()), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
     }
+    document.add(table);
+  }
 
-    private void adicionarCelula(PdfPTable table, String texto, Font fonte, Color bgColor, int alinhamento) {
-        PdfPCell cell = new PdfPCell(new Phrase(texto != null ? texto : "", fonte));
-        cell.setBackgroundColor(bgColor);
-        cell.setBorder(Rectangle.BOTTOM);
-        cell.setBorderColor(COR_BORDA_CLARA);
-        cell.setPadding(6f);
-        cell.setHorizontalAlignment(alinhamento);
-        table.addCell(cell);
+  private void adicionarTabelaAcessorios(Document document, List<AccessoryDto> accessories)
+      throws DocumentException {
+    Paragraph tituloSecao = new Paragraph("COMPONENTES E ACESSÓRIOS", FONTE_TITULO_CARD);
+    tituloSecao.setSpacingAfter(8f);
+    document.add(tituloSecao);
+
+    PdfPTable table = new PdfPTable(4);
+    table.setWidthPercentage(100);
+    table.setWidths(new float[] {1.5f, 5.5f, 1f, 1f});
+
+    String[] cabecalhos = {COL_CODIGO, COL_DESCRICAO, COL_QTD, "UN"};
+    adicionarCabecalhoTabela(table, cabecalhos);
+
+    for (int i = 0; i < accessories.size(); i++) {
+      AccessoryDto acc = accessories.get(i);
+      Color bgColor = (i % 2 == 0) ? Color.WHITE : COR_FUNDO_CLARO;
+
+      adicionarCelula(table, acc.code(), FONTE_NEGRITO, bgColor, Element.ALIGN_LEFT);
+      adicionarCelula(table, acc.description(), FONTE_NORMAL, bgColor, Element.ALIGN_LEFT);
+      adicionarCelula(
+          table, String.valueOf(acc.quantity()), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
+      adicionarCelula(table, acc.unit(), FONTE_NORMAL, bgColor, Element.ALIGN_CENTER);
     }
+    document.add(table);
+  }
 
-    private void adicionarCabecalhoInstitucional(
-            Document document, ProductionSheetResponse data, CompanyBranding branding)
-            throws DocumentException {
-        PdfPTable table = new PdfPTable(2);
-        table.setWidthPercentage(100);
-
-        PdfPCell cellLogo = new PdfPCell();
-        cellLogo.setBorder(Rectangle.NO_BORDER);
-        cellLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
-        OrderPdfPageEvent.populateLogoCell(
-                cellLogo, getClass(), branding, FONTE_TITULO, log);
-        table.addCell(cellLogo);
-
-        PdfPCell cellTitulo = new PdfPCell();
-        cellTitulo.setBorder(Rectangle.NO_BORDER);
-        cellTitulo.setHorizontalAlignment(Element.ALIGN_RIGHT);
-        cellTitulo.setVerticalAlignment(Element.ALIGN_MIDDLE);
-
-        Paragraph docLabel = new Paragraph("DOCUMENTO DE PRODUÇÃO", FONTE_PEQUENA);
-        docLabel.setAlignment(Element.ALIGN_RIGHT);
-        cellTitulo.addElement(docLabel);
-
-        Paragraph titulo = new Paragraph("FICHA TÉCNICA DE PRODUÇÃO", FONTE_TITULO);
-        titulo.setAlignment(Element.ALIGN_RIGHT);
-        cellTitulo.addElement(titulo);
-        table.addCell(cellTitulo);
-
-        float respiroSuperior = 8f;
-        PdfPCell cellDadosEmpresa = new PdfPCell();
-        cellDadosEmpresa.setBorder(Rectangle.NO_BORDER);
-        cellDadosEmpresa.setPaddingTop(respiroSuperior);
-        OrderPdfPageEvent.populateCompanyDetailsCell(
-                cellDadosEmpresa, branding, FONTE_NEGRITO, FONTE_DADOS_EMPRESA);
-        table.addCell(cellDadosEmpresa);
-
-        PdfPCell cellCodigoOs = new PdfPCell();
-        cellCodigoOs.setBorder(Rectangle.NO_BORDER);
-        cellCodigoOs.setPaddingTop(respiroSuperior);
-        cellCodigoOs.setHorizontalAlignment(Element.ALIGN_RIGHT);
-        String codigoOs = OrderPdfPageEvent.trimToNull(data.orderCode());
-        if (codigoOs != null) {
-            Paragraph osLabel = new Paragraph("O.S. #" + codigoOs, FONTE_NEGRITO);
-            osLabel.setAlignment(Element.ALIGN_RIGHT);
-            cellCodigoOs.addElement(osLabel);
-        }
-        table.addCell(cellCodigoOs);
-
-        document.add(table);
-
-        Paragraph divisoria = new Paragraph();
-        divisoria.setSpacingBefore(10f);
-        divisoria.setSpacingAfter(12f);
-        divisoria.add(
-                new Chunk(new LineSeparator(0.8f, 100f, Color.GRAY, Element.ALIGN_CENTER, 0f)));
-        document.add(divisoria);
+  private void adicionarCabecalhoTabela(PdfPTable table, String[] cabecalhos) {
+    for (String cab : cabecalhos) {
+      PdfPCell header = new PdfPCell(new Phrase(cab, FONTE_CABECALHO_TABELA));
+      header.setBackgroundColor(COR_CABECALHO_TABELA);
+      header.setBorder(Rectangle.NO_BORDER);
+      header.setPadding(7f);
+      table.addCell(header);
     }
+  }
 
-    private Paragraph espacamento(float size) {
-        Paragraph p = new Paragraph(" ");
-        p.setSpacingAfter(size);
-        return p;
+  private void adicionarCelula(
+      PdfPTable table, String texto, Font fonte, Color bgColor, int alinhamento) {
+    PdfPCell cell = new PdfPCell(new Phrase(texto != null ? texto : "", fonte));
+    cell.setBackgroundColor(bgColor);
+    cell.setBorder(Rectangle.BOTTOM);
+    cell.setBorderColor(COR_BORDA_CLARA);
+    cell.setPadding(6f);
+    cell.setHorizontalAlignment(alinhamento);
+    table.addCell(cell);
+  }
+
+  private void adicionarCabecalhoInstitucional(
+      Document document, ProductionSheetResponse data, CompanyBranding branding)
+      throws DocumentException {
+    PdfPTable table = new PdfPTable(2);
+    table.setWidthPercentage(100);
+
+    PdfPCell cellLogo = new PdfPCell();
+    cellLogo.setBorder(Rectangle.NO_BORDER);
+    cellLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+    OrderPdfPageEvent.populateLogoCell(cellLogo, getClass(), branding, FONTE_TITULO, log);
+    table.addCell(cellLogo);
+
+    PdfPCell cellTitulo = new PdfPCell();
+    cellTitulo.setBorder(Rectangle.NO_BORDER);
+    cellTitulo.setHorizontalAlignment(Element.ALIGN_RIGHT);
+    cellTitulo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+
+    Paragraph docLabel = new Paragraph("DOCUMENTO DE PRODUÇÃO", FONTE_PEQUENA);
+    docLabel.setAlignment(Element.ALIGN_RIGHT);
+    cellTitulo.addElement(docLabel);
+
+    Paragraph titulo = new Paragraph("FICHA TÉCNICA DE PRODUÇÃO", FONTE_TITULO);
+    titulo.setAlignment(Element.ALIGN_RIGHT);
+    cellTitulo.addElement(titulo);
+    table.addCell(cellTitulo);
+
+    float respiroSuperior = 8f;
+    PdfPCell cellDadosEmpresa = new PdfPCell();
+    cellDadosEmpresa.setBorder(Rectangle.NO_BORDER);
+    cellDadosEmpresa.setPaddingTop(respiroSuperior);
+    OrderPdfPageEvent.populateCompanyDetailsCell(
+        cellDadosEmpresa, branding, FONTE_NEGRITO, FONTE_DADOS_EMPRESA);
+    table.addCell(cellDadosEmpresa);
+
+    PdfPCell cellCodigoOs = new PdfPCell();
+    cellCodigoOs.setBorder(Rectangle.NO_BORDER);
+    cellCodigoOs.setPaddingTop(respiroSuperior);
+    cellCodigoOs.setHorizontalAlignment(Element.ALIGN_RIGHT);
+    String codigoOs = OrderPdfPageEvent.trimToNull(data.orderCode());
+    if (codigoOs != null) {
+      Paragraph osLabel = new Paragraph("O.S. #" + codigoOs, FONTE_NEGRITO);
+      osLabel.setAlignment(Element.ALIGN_RIGHT);
+      cellCodigoOs.addElement(osLabel);
     }
+    table.addCell(cellCodigoOs);
+
+    document.add(table);
+
+    Paragraph divisoria = new Paragraph();
+    divisoria.setSpacingBefore(10f);
+    divisoria.setSpacingAfter(12f);
+    divisoria.add(new Chunk(new LineSeparator(0.8f, 100f, Color.GRAY, Element.ALIGN_CENTER, 0f)));
+    document.add(divisoria);
+  }
+
+  private Paragraph espacamento(float size) {
+    Paragraph p = new Paragraph(" ");
+    p.setSpacingAfter(size);
+    return p;
+  }
 }

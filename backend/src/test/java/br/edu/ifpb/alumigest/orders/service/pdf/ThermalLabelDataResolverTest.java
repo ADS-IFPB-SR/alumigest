@@ -386,7 +386,7 @@ class ThermalLabelDataResolverTest {
         }
 
         @Test
-        @DisplayName("[Análise de Valor Limite] Deve truncar razão social acima de 48 caracteres para preservar cabeçalho térmico")
+        @DisplayName("[Análise de Valor Limite] Deve truncar razão social por limite de 36 caracteres e largura máxima da coluna térmica")
         void deveTruncarRazaoSocialLongaAcimaDoLimite() {
             Order order = Order.builder()
                     .codigo("OS-2026-LIM")
@@ -407,7 +407,23 @@ class ThermalLabelDataResolverTest {
 
             String companyName = resolver.resolveLabels(order).get(0).companyName();
             assertThat(companyName)
-                    .hasSize(48)
+                    .hasSizeLessThanOrEqualTo(ThermalLabelDataResolver.MAX_EMPRESA_LENGTH)
+                    .endsWith("...");
+
+            brandingRef.set(new CompanyBranding(
+                    "W".repeat(150),
+                    "Fantasia",
+                    "11.222.333/0001-81",
+                    null,
+                    "(83) 99999-1111",
+                    null,
+                    null,
+                    "Rua A, 10",
+                    "Sousa - PB"
+            ));
+            String wideCompanyName = resolver.resolveLabels(order).get(0).companyName();
+            assertThat(wideCompanyName)
+                    .hasSizeLessThanOrEqualTo(28)
                     .endsWith("...");
         }
 

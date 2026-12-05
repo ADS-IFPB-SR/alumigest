@@ -28,7 +28,8 @@ INSERT INTO tb_company_settings (
     address,
     city_state,
     updated_at
-) VALUES (
+)
+SELECT
     '00000000-0000-0000-0000-000000000001',
     TRUE,
     'Alumiportas LTDA',
@@ -41,4 +42,8 @@ INSERT INTO tb_company_settings (
     'Rua Principal, 100 - Centro',
     'Sousa - PB',
     NOW()
-) ON CONFLICT (singleton_lock) DO NOTHING;
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM tb_company_settings
+    WHERE singleton_lock = TRUE
+);

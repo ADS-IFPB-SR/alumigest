@@ -178,7 +178,7 @@ public class PartSalePdfService {
 
     CompanyBranding branding = obterBrandingSeguro();
     String customerName = resolverNomeClienteParaEtiqueta(client);
-    String companyName = resolverNomeEmpresaParaEtiqueta(branding);
+    String companyName = ThermalLabelDataResolver.resolveCompanyNameForLabel(branding);
     LocalDate issueDate = partSale.getCreatedAt() != null
         ? partSale.getCreatedAt().atZoneSameInstant(ZONE_SAO_PAULO).toLocalDate()
         : LocalDate.now(ZONE_SAO_PAULO);
@@ -204,18 +204,6 @@ public class PartSalePdfService {
       return truncarTexto(client.getFullName().trim(), 48);
     }
     return CLIENTE_BALCAO_PADRAO;
-  }
-
-  private String resolverNomeEmpresaParaEtiqueta(CompanyBranding branding) {
-    if (branding != null) {
-      if (textoNaoVazio(branding.tradeName())) {
-        return truncarTexto(branding.tradeName().trim(), 40);
-      }
-      if (textoNaoVazio(branding.companyName())) {
-        return truncarTexto(branding.companyName().trim(), 40);
-      }
-    }
-    return "Alumiportas";
   }
 
   private String resolverDescricaoItem(PartSaleItem item) {
@@ -393,10 +381,10 @@ public class PartSalePdfService {
 
         CompanyBranding branding = obterBrandingSeguro();
         String nomeCliente = resolverNomeCliente(client);
-        String razaoSocial = resolverRazaoSocialEmpresa(branding);
+        String razaoSocialEvento = resolverRazaoSocialEvento(branding);
 
         PartSalePdfPageEvent pageEvent = new PartSalePdfPageEvent(
-            partSale.getCode(), nomeCliente, razaoSocial);
+            partSale.getCode(), nomeCliente, razaoSocialEvento);
         writer.setPageEvent(pageEvent);
 
         document.open();
@@ -414,7 +402,7 @@ public class PartSalePdfService {
         document.add(espacamento(8f));
 
         adicionarCondicoesComerciais(document);
-        adicionarBlocoAssinaturas(document, razaoSocial);
+        adicionarBlocoAssinaturas(document, resolverNomeAssinaturaEmpresa(branding));
       }
       return outputStream.toByteArray();
     } catch (DocumentException | IOException e) {
@@ -489,40 +477,73 @@ public class PartSalePdfService {
 
   private void preencherDadosEmpresa(PdfPCell cellDadosEmpresa, CompanyBranding branding) {
     CompanyBranding safeBranding = branding != null ? branding : criarBrandingVazio();
-    String razaoSocial = resolverRazaoSocialEmpresa(safeBranding);
-    if (textoNaoVazio(safeBranding.tradeName())
-        && !safeBranding.tradeName().trim().equalsIgnoreCase(razaoSocial)) {
-      cellDadosEmpresa.addElement(
-          new Phrase(safeBranding.tradeName().trim() + "\n", FONTE_NEGRITO));
-    }
-    cellDadosEmpresa.addElement(new Phrase(razaoSocial + "\n", FONTE_DADOS_EMPRESA));
+    adicionarNomesEmpresa(cellDadosEmpresa, safeBranding);
+    adicionarLinhaEmpresaSePresente(cellDadosEmpresa, montarLinhaFiscalEmpresa(safeBranding));
+    adicionarLinhaEmpresaSePresente(cellDadosEmpresa, trimToNull(safeBranding.address()));
+    adicionarLinhaEmpresaSePresente(cellDadosEmpresa, montarLinhaLocalidadeEmpresa(safeBranding));
+    adicionarLinhaEmpresaSePresente(cellDadosEmpresa, montarLinhaContatoEmpresa(safeBranding));
+  }
 
-    String cnpjIe = "CNPJ: " + obterDadoSeguro(safeBranding.cnpj());
-    if (textoNaoVazio(safeBranding.stateRegistration())) {
-      cnpjIe += " - IE: " + safeBranding.stateRegistration().trim();
+  private void adicionarNomesEmpresa(PdfPCell cellDadosEmpresa, CompanyBranding branding) {
+    String nomeFantasia = trimToNull(branding.tradeName());
+    String razaoSocial = trimToNull(branding.companyName());
+    if (nomeFantasia != null) {
+      cellDadosEmpresa.addElement(new Phrase(nomeFantasia + "\n", FONTE_NEGRITO));
+      if (razaoSocial != null && !razaoSocial.equalsIgnoreCase(nomeFantasia)) {
+        cellDadosEmpresa.addElement(new Phrase(razaoSocial + "\n", FONTE_DADOS_EMPRESA));
+      }
+    } else if (razaoSocial != null) {
+      cellDadosEmpresa.addElement(new Phrase(razaoSocial + "\n", FONTE_NEGRITO));
     }
-    cellDadosEmpresa.addElement(new Phrase(cnpjIe + "\n", FONTE_DADOS_EMPRESA));
-    cellDadosEmpresa.addElement(
-        new Phrase(obterDadoSeguro(safeBranding.address()) + "\n", FONTE_DADOS_EMPRESA));
+  }
 
-    String localidade = obterDadoSeguro(safeBranding.cityState());
-    if (textoNaoVazio(safeBranding.zipCode())) {
-      localidade += " - CEP: " + safeBranding.zipCode().trim();
+  private void adicionarLinhaEmpresaSePresente(PdfPCell cell, String linha) {
+    if (linha != null) {
+      cell.addElement(new Phrase(linha + "\n", FONTE_DADOS_EMPRESA));
     }
-    cellDadosEmpresa.addElement(new Phrase(localidade + "\n", FONTE_DADOS_EMPRESA));
+  }
 
-    String contato = "Fone: " + obterDadoSeguro(safeBranding.phone());
-    if (textoNaoVazio(safeBranding.email())) {
-      contato += " | E-mail: " + safeBranding.email().trim();
+  private String montarLinhaFiscalEmpresa(CompanyBranding branding) {
+    String cnpj = trimToNull(branding.cnpj());
+    String ie = trimToNull(branding.stateRegistration());
+    if (cnpj != null && ie != null) {
+      return "CNPJ: " + cnpj + " - IE: " + ie;
     }
-    cellDadosEmpresa.addElement(new Phrase(contato + "\n", FONTE_DADOS_EMPRESA));
+    if (cnpj != null) {
+      return "CNPJ: " + cnpj;
+    }
+    return ie != null ? "IE: " + ie : null;
+  }
+
+  private String montarLinhaLocalidadeEmpresa(CompanyBranding branding) {
+    String cidadeUf = trimToNull(branding.cityState());
+    String cep = trimToNull(branding.zipCode());
+    if (cidadeUf != null && cep != null) {
+      return cidadeUf + " - CEP: " + cep;
+    }
+    if (cidadeUf != null) {
+      return cidadeUf;
+    }
+    return cep != null ? "CEP: " + cep : null;
+  }
+
+  private String montarLinhaContatoEmpresa(CompanyBranding branding) {
+    String telefone = trimToNull(branding.phone());
+    String email = trimToNull(branding.email());
+    if (telefone != null && email != null) {
+      return "Fone: " + telefone + " | E-mail: " + email;
+    }
+    if (telefone != null) {
+      return "Fone: " + telefone;
+    }
+    return email != null ? "E-mail: " + email : null;
   }
 
   private PdfPCell criarCelulaLogo(CompanyBranding branding) {
     PdfPCell cellLogo = new PdfPCell();
     cellLogo.setBorder(Rectangle.NO_BORDER);
 
-    String razaoSocial = resolverRazaoSocialEmpresa(branding);
+    String nomeExibicao = resolverNomeExibicaoLogo(branding);
     URL logoUrl = getClass().getResource("/static/logo-alumiportas.png");
     if (logoUrl != null) {
       try {
@@ -530,11 +551,11 @@ public class PartSalePdfService {
         logo.scaleToFit(140f, 45f);
         cellLogo.addElement(logo);
         return cellLogo;
-      } catch (DocumentException | IOException e) {
+      } catch (Exception e) {
         log.warn("Erro ao carregar logotipo para o PDF da venda de partes: {}", e.getMessage());
       }
     }
-    cellLogo.addElement(new Paragraph(razaoSocial, FONTE_TITULO));
+    cellLogo.addElement(new Paragraph(nomeExibicao, FONTE_TITULO));
     return cellLogo;
   }
 
@@ -1042,16 +1063,42 @@ public class PartSalePdfService {
     return new CompanyBranding(null, null, null, null, null, null, null, null, null);
   }
 
-  private String resolverRazaoSocialEmpresa(CompanyBranding branding) {
-    if (branding != null) {
-      if (textoNaoVazio(branding.companyName())) {
-        return branding.companyName().trim();
-      }
-      if (textoNaoVazio(branding.tradeName())) {
-        return branding.tradeName().trim();
-      }
+  private String resolverRazaoSocialEvento(CompanyBranding branding) {
+    return primeiroNaoVazio(
+        branding != null ? branding.companyName() : null,
+        branding != null ? branding.tradeName() : null,
+        "");
+  }
+
+  private String resolverNomeExibicaoLogo(CompanyBranding branding) {
+    return primeiroNaoVazio(
+        branding != null ? branding.tradeName() : null,
+        branding != null ? branding.companyName() : null,
+        "AlumiGest");
+  }
+
+  private String resolverNomeAssinaturaEmpresa(CompanyBranding branding) {
+    return primeiroNaoVazio(
+        branding != null ? branding.companyName() : null,
+        branding != null ? branding.tradeName() : null,
+        "AlumiGest");
+  }
+
+  private String primeiroNaoVazio(String primario, String secundario, String fallback) {
+    String p = trimToNull(primario);
+    if (p != null) {
+      return p;
     }
-    return NAO_INFORMADO;
+    String s = trimToNull(secundario);
+    return s != null ? s : fallback;
+  }
+
+  private String trimToNull(String valor) {
+    if (valor == null) {
+      return null;
+    }
+    String trimmed = valor.trim();
+    return trimmed.isEmpty() ? null : trimmed;
   }
 
   private String obterDadoSeguro(String valor) {

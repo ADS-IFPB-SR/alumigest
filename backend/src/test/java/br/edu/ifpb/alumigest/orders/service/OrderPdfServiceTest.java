@@ -545,6 +545,26 @@ class OrderPdfServiceTest {
                         .doesNotContain("null");
             }
         }
+
+        @Test
+        @DisplayName("Análise de Valor Limite: Deve aplicar fallback seguro quando getEffectiveBranding retornar nulo")
+        void deveAplicarFallbackSeguroQuandoGetEffectiveBrandingRetornarNulo() throws IOException {
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(null);
+
+            byte[] pdfBytes = orderPdfService.gerarComprovante(criarPedidoPadrao());
+
+            assertThat(pdfBytes).isNotEmpty();
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                String texto = extrairStreamsDeTexto(reader);
+                assertThat(texto)
+                        .contains("PED-2026-0001")
+                        .contains("Comprovante Oficial de Venda")
+                        .contains("Empresa")
+                        .doesNotContain("null")
+                        .doesNotContain("CNPJ:")
+                        .doesNotContain("Fone:");
+            }
+        }
     }
 
     // =========================================================================

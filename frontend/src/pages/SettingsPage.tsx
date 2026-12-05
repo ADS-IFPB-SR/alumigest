@@ -3,6 +3,8 @@ import {
   CompanySettingsForm,
   useCompanySettings,
   useUpdateCompanySettings,
+  type CompanySettings,
+  type CompanySettingsRequest,
 } from '@/features/settings';
 import { ChangePasswordCard } from '@/features/auth/components/ChangePasswordCard';
 
@@ -19,6 +21,93 @@ function resolveNextTabSection(key: string, current: SettingsSection): SettingsS
     return current === 'company' ? 'security' : 'company';
   }
   return null;
+}
+
+function buildTabClassName(isSelected: boolean): string {
+  const stateClass = isSelected
+    ? 'border-primary text-primary'
+    : 'border-transparent text-secondary hover:text-on-surface';
+  return `inline-flex items-center gap-xs px-md py-sm text-sm font-semibold border-b-2 transition-colors cursor-pointer ${stateClass}`;
+}
+
+function focusSectionTab(
+  section: SettingsSection,
+  companyTab: HTMLButtonElement | null,
+  securityTab: HTMLButtonElement | null
+): void {
+  const target = section === 'company' ? companyTab : securityTab;
+  target?.focus();
+}
+
+interface CompanySettingsTabPanelProps {
+  readonly companySettings: CompanySettings | undefined;
+  readonly isLoading: boolean;
+  readonly isError: boolean;
+  readonly isSaving: boolean;
+  readonly onRetry: () => void;
+  readonly onSubmit: (payload: CompanySettingsRequest) => void;
+}
+
+function CompanySettingsTabPanel({
+  companySettings,
+  isLoading,
+  isError,
+  isSaving,
+  onRetry,
+  onSubmit,
+}: Readonly<CompanySettingsTabPanelProps>) {
+  return (
+    <section
+      id="settings-panel-company"
+      role="tabpanel"
+      aria-labelledby="settings-tab-company"
+      data-testid="settings-company-section"
+    >
+      {isLoading && (
+        <div
+          data-testid="settings-loading"
+          className="rounded-xl border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-low p-lg text-sm text-secondary flex items-center gap-sm"
+        >
+          <span className="material-symbols-outlined animate-spin text-primary" aria-hidden="true">
+            progress_activity
+          </span>
+          <span>Carregando dados institucionais da empresa...</span>
+        </div>
+      )}
+
+      {!isLoading && isError && (
+        <div
+          role="alert"
+          data-testid="settings-error-banner"
+          className="rounded-xl border border-error bg-error-container p-md text-sm text-on-error-container flex flex-wrap items-center justify-between gap-sm"
+        >
+          <span className="flex items-center gap-xs">
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+              error
+            </span>
+            <span>
+              Não foi possível carregar os dados da empresa. Verifique a conexão com o servidor.
+            </span>
+          </span>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="rounded-md border border-error bg-surface-container-lowest px-sm py-xs text-xs font-semibold text-error hover:bg-surface-container-low transition-colors cursor-pointer"
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
+
+      {!isLoading && companySettings && (
+        <CompanySettingsForm
+          initialData={companySettings}
+          isSaving={isSaving}
+          onSubmit={onSubmit}
+        />
+      )}
+    </section>
+  );
 }
 
 /**
@@ -49,12 +138,11 @@ export function SettingsPage() {
     }
     event.preventDefault();
     setActiveSection(nextSection);
-    if (nextSection === 'company') {
-      companyTabRef.current?.focus();
-    } else {
-      securityTabRef.current?.focus();
-    }
+    focusSectionTab(nextSection, companyTabRef.current, securityTabRef.current);
   };
+
+  const isCompanySection = activeSection === 'company';
+  const isSecuritySection = activeSection === 'security';
 
   return (
     <div className="space-y-md">
@@ -84,17 +172,13 @@ export function SettingsPage() {
           id="settings-tab-company"
           type="button"
           role="tab"
-          aria-selected={activeSection === 'company'}
+          aria-selected={isCompanySection}
           aria-controls="settings-panel-company"
-          tabIndex={activeSection === 'company' ? 0 : -1}
+          tabIndex={isCompanySection ? 0 : -1}
           data-cy="settings-tab-company"
           onClick={() => setActiveSection('company')}
           onKeyDown={handleTabKeyDown}
-          className={`inline-flex items-center gap-xs px-md py-sm text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
-            activeSection === 'company'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-secondary hover:text-on-surface'
-          }`}
+          className={buildTabClassName(isCompanySection)}
         >
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
             business
@@ -107,17 +191,13 @@ export function SettingsPage() {
           id="settings-tab-security"
           type="button"
           role="tab"
-          aria-selected={activeSection === 'security'}
+          aria-selected={isSecuritySection}
           aria-controls="settings-panel-security"
-          tabIndex={activeSection === 'security' ? 0 : -1}
+          tabIndex={isSecuritySection ? 0 : -1}
           data-cy="settings-tab-security"
           onClick={() => setActiveSection('security')}
           onKeyDown={handleTabKeyDown}
-          className={`inline-flex items-center gap-xs px-md py-sm text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
-            activeSection === 'security'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-secondary hover:text-on-surface'
-          }`}
+          className={buildTabClassName(isSecuritySection)}
         >
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
             lock
@@ -126,62 +206,16 @@ export function SettingsPage() {
         </button>
       </div>
 
-      {/* Seção: Dados da Empresa (US-50.2) */}
-      {activeSection === 'company' && (
-        <section
-          id="settings-panel-company"
-          role="tabpanel"
-          aria-labelledby="settings-tab-company"
-          data-testid="settings-company-section"
-        >
-          {isLoading && (
-            <div
-              data-testid="settings-loading"
-              className="rounded-xl border border-outline-variant bg-surface-container-lowest p-lg text-sm text-secondary flex items-center gap-sm"
-            >
-              <span className="material-symbols-outlined animate-spin text-primary" aria-hidden="true">
-                progress_activity
-              </span>
-              <span>Carregando dados institucionais da empresa...</span>
-            </div>
-          )}
-
-          {isError && !isLoading && (
-            <div
-              role="alert"
-              data-testid="settings-error-banner"
-              className="rounded-xl border border-error bg-error-container p-md text-sm text-on-error-container flex flex-wrap items-center justify-between gap-sm"
-            >
-              <span className="flex items-center gap-xs">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  error
-                </span>
-                <span>
-                  Não foi possível carregar os dados da empresa. Verifique a conexão com o servidor.
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={() => void refetch()}
-                className="rounded-md border border-error bg-surface-container-lowest px-sm py-xs text-xs font-semibold text-error hover:bg-surface-container-low transition-colors cursor-pointer"
-              >
-                Tentar novamente
-              </button>
-            </div>
-          )}
-
-          {companySettings && !isLoading && (
-            <CompanySettingsForm
-              initialData={companySettings}
-              isSaving={isSaving}
-              onSubmit={(payload) => updateCompanySettings(payload)}
-            />
-          )}
-        </section>
-      )}
-
-      {/* Seção: Segurança da Conta / Alterar Senha (US-49.2) */}
-      {activeSection === 'security' && (
+      {isCompanySection ? (
+        <CompanySettingsTabPanel
+          companySettings={companySettings}
+          isLoading={isLoading}
+          isError={isError}
+          isSaving={isSaving}
+          onRetry={() => void refetch()}
+          onSubmit={(payload) => updateCompanySettings(payload)}
+        />
+      ) : (
         <section
           id="settings-panel-security"
           role="tabpanel"

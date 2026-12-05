@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, type ChangeEvent } from 'react';
+import { useForm, type ChangeHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -63,6 +63,15 @@ function toFormValues(data: CompanySettings): CompanySettingsFormValues {
   };
 }
 
+function handleMaskedInputChange(
+  event: ChangeEvent<HTMLInputElement>,
+  formatter: (value: string) => string,
+  onFieldChange: ChangeHandler
+): void {
+  event.target.value = applyMaskWithCursor(event.target, formatter);
+  void onFieldChange(event);
+}
+
 export function CompanySettingsForm({
   initialData,
   isSaving,
@@ -72,13 +81,16 @@ export function CompanySettingsForm({
     register,
     handleSubmit,
     reset,
-    setValue,
     watch,
     formState: { errors, isDirty },
   } = useForm<CompanySettingsFormValues>({
     resolver: zodResolver(companySettingsSchema),
     defaultValues: toFormValues(initialData),
   });
+
+  const cnpjRegistration = register('cnpj');
+  const phoneRegistration = register('phone');
+  const zipCodeRegistration = register('zipCode');
 
   useEffect(() => {
     reset(toFormValues(initialData));
@@ -106,7 +118,7 @@ export function CompanySettingsForm({
       <form
         onSubmit={handleSubmit(handleFormSubmit)}
         noValidate
-        className="xl:col-span-7 rounded-xl border border-outline-variant bg-surface-container-lowest p-md shadow-sm space-y-md"
+        className="xl:col-span-7 rounded-xl border border-outline-variant bg-surface-container-lowest dark:bg-surface-container-low p-md shadow-sm space-y-md"
       >
         <div className="border-b border-outline-variant pb-sm">
           <h3 className="font-headline text-base font-bold text-on-surface">
@@ -153,14 +165,10 @@ export function CompanySettingsForm({
               placeholder="00.000.000/0000-00"
               aria-invalid={Boolean(errors.cnpj)}
               error={errors.cnpj?.message}
-              {...register('cnpj', {
-                onChange: (e) => {
-                  setValue('cnpj', applyMaskWithCursor(e.target, formatCnpjInput), {
-                    shouldDirty: true,
-                    shouldValidate: Boolean(errors.cnpj),
-                  });
-                },
-              })}
+              {...cnpjRegistration}
+              onChange={(e) =>
+                handleMaskedInputChange(e, formatCnpjInput, cnpjRegistration.onChange)
+              }
             />
           </div>
 
@@ -185,14 +193,10 @@ export function CompanySettingsForm({
               placeholder="(83) 99999-9999"
               aria-invalid={Boolean(errors.phone)}
               error={errors.phone?.message}
-              {...register('phone', {
-                onChange: (e) => {
-                  setValue('phone', applyMaskWithCursor(e.target, formatPhoneInput), {
-                    shouldDirty: true,
-                    shouldValidate: Boolean(errors.phone),
-                  });
-                },
-              })}
+              {...phoneRegistration}
+              onChange={(e) =>
+                handleMaskedInputChange(e, formatPhoneInput, phoneRegistration.onChange)
+              }
             />
           </div>
 
@@ -217,14 +221,10 @@ export function CompanySettingsForm({
               placeholder="00000-000"
               aria-invalid={Boolean(errors.zipCode)}
               error={errors.zipCode?.message}
-              {...register('zipCode', {
-                onChange: (e) => {
-                  setValue('zipCode', applyMaskWithCursor(e.target, formatZipCodeInput), {
-                    shouldDirty: true,
-                    shouldValidate: Boolean(errors.zipCode),
-                  });
-                },
-              })}
+              {...zipCodeRegistration}
+              onChange={(e) =>
+                handleMaskedInputChange(e, formatZipCodeInput, zipCodeRegistration.onChange)
+              }
             />
           </div>
 

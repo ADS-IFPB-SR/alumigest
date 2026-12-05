@@ -11,6 +11,10 @@ import br.edu.ifpb.alumigest.catalog.repository.MaterialRepository;
 import br.edu.ifpb.alumigest.clients.domain.Client;
 import br.edu.ifpb.alumigest.common.port.CompanyBranding;
 import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
+import com.lowagie.text.Font;
+import com.lowagie.text.FontFactory;
+import com.lowagie.text.PageSize;
+import com.lowagie.text.pdf.BaseFont;
 import com.lowagie.text.pdf.PdfReader;
 import com.lowagie.text.pdf.parser.PdfTextExtractor;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,9 +36,12 @@ import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -2398,6 +2405,111 @@ class BudgetPdfServiceTest {
                         .doesNotContain("null");
             }
             assertThat(whatsapp).contains("_AlumiPrime_");
+        }
+
+        @Test
+        @DisplayName("Análise de Valor Limite (BVA): Razão social de 150 caracteres em múltiplas páginas deve truncar sem sobreposição horizontal no rodapé nem no cabeçalho repetido")
+        void dadoRazaoSocialDe150CaracteresEmMultiplasPaginas_deveTruncarSemSobreposicaoHorizontal()
+                throws IOException {
+            String base = "Indústria e Comércio de Esquadrias Metálicas, Portas de Alumínio e "
+                    + "Vidros Temperados Dinâmica do Nordeste Brasileiro Sociedade Limitada Filial Norte S/A";
+            String razaoSocial150 = base.substring(0, 150);
+            assertThat(razaoSocial150).hasSize(150);
+
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(new CompanyBranding(
+                    razaoSocial150,
+                    null,
+                    "11.222.333/0001-81",
+                    "12345678-9",
+                    "(83) 98888-7777",
+                    "contato@dinamica.com.br",
+                    "58800-000",
+                    "Rua Industrial, 500",
+                    "Sousa - PB"
+            ));
+
+            Budget budgetMultiPagina = criarBudgetComMuitosItens();
+            byte[] pdfBytes = budgetPdfService.gerarPdfComercial(budgetMultiPagina);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isGreaterThanOrEqualTo(2);
+
+                float rodapeY = 54f - 10f;
+                List<SegmentoHorizontal> rodapePag1 = extrairSegmentosPorY(reader, 1, rodapeY);
+                assertThat(rodapePag1).hasSize(3);
+                assertThat(rodapePag1.get(0).texto()).startsWith("Gerado em:");
+                assertThat(rodapePag1.get(1).texto())
+                        .contains("...")
+                        .endsWith("Documento confidencial");
+                assertThat(rodapePag1.get(2).texto()).startsWith("Página 1 de");
+                validarSemSobreposicaoHorizontal(rodapePag1, 8f);
+
+                float cabecalhoRepetidoY = PageSize.A4.getHeight() - 20f;
+                List<SegmentoHorizontal> cabecalhoPag2 =
+                        extrairSegmentosPorY(reader, 2, cabecalhoRepetidoY);
+                assertThat(cabecalhoPag2).hasSize(2);
+                assertThat(cabecalhoPag2.get(0).texto())
+                        .isEqualTo("Orçamento #9999  |  Cliente: Cliente Multi-Itens LTDA");
+                assertThat(cabecalhoPag2.get(1).texto()).endsWith("...");
+                validarSemSobreposicaoHorizontal(cabecalhoPag2, 8f);
+            }
+        }
+
+        private record SegmentoHorizontal(float inicioX, float fimX, String texto) {
+        }
+
+        private List<SegmentoHorizontal> extrairSegmentosPorY(
+                PdfReader reader, int pagina, float alvoY) throws IOException {
+            byte[] pageBytes = reader.getPageContent(pagina);
+            String raw = new String(pageBytes, StandardCharsets.ISO_8859_1);
+            Font fonte = FontFactory.getFont(FontFactory.HELVETICA, 8);
+            BaseFont baseFont = fonte.getCalculatedBaseFont(true);
+            Pattern tmPattern = Pattern.compile("1 0 0 1 ([0-9.-]+) ([0-9.-]+) Tm");
+            Pattern tjPattern = Pattern.compile("\\(([^)]*)\\)Tj");
+
+            List<SegmentoHorizontal> segmentos = new ArrayList<>();
+            Matcher tmMatcher = tmPattern.matcher(raw);
+            while (tmMatcher.find()) {
+                float posX = Float.parseFloat(tmMatcher.group(1));
+                float posY = Float.parseFloat(tmMatcher.group(2));
+                if (Math.abs(posY - alvoY) >= 0.5f) {
+                    continue;
+                }
+                int fimBloco = raw.indexOf("ET", tmMatcher.end());
+                if (fimBloco <= tmMatcher.end()) {
+                    continue;
+                }
+                Matcher tjMatcher = tjPattern.matcher(raw.substring(tmMatcher.end(), fimBloco));
+                if (tjMatcher.find()) {
+                    String texto = decodificarLiteralPdf(tjMatcher.group(1));
+                    float largura = baseFont.getWidthPoint(texto, 8f);
+                    segmentos.add(new SegmentoHorizontal(posX, posX + largura, texto));
+                }
+            }
+            segmentos.sort(Comparator.comparingDouble(SegmentoHorizontal::inicioX));
+            return segmentos;
+        }
+
+        private void validarSemSobreposicaoHorizontal(
+                List<SegmentoHorizontal> segmentos, float espacoMinimo) {
+            for (int i = 0; i < segmentos.size() - 1; i++) {
+                SegmentoHorizontal atual = segmentos.get(i);
+                SegmentoHorizontal proximo = segmentos.get(i + 1);
+                assertThat(atual.fimX() + espacoMinimo)
+                        .as("Segmento '%s' (fim=%.2f) não deve sobrepor '%s' (início=%.2f)",
+                                atual.texto(), atual.fimX(), proximo.texto(), proximo.inicioX())
+                        .isLessThanOrEqualTo(proximo.inicioX() + 0.01f);
+            }
+        }
+
+        private String decodificarLiteralPdf(String raw) {
+            return raw.replace("\\(", "(").replace("\\)", ")")
+                    .replace("\\227", "—")
+                    .replace("\\341", "á").replace("\\351", "é").replace("\\355", "í")
+                    .replace("\\363", "ó").replace("\\372", "ú").replace("\\343", "ã")
+                    .replace("\\365", "õ").replace("\\347", "ç").replace("\\301", "Á")
+                    .replace("\\311", "É").replace("\\323", "Ó").replace("\\303", "Ã")
+                    .replace("\\325", "Õ").replace("\\307", "Ç");
         }
     }
 

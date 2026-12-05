@@ -89,9 +89,7 @@ public class OrderPdfService {
     public byte[] gerarComprovante(Order order) {
         Objects.requireNonNull(
                 order, "O pedido não pode ser nulo para geração do comprovante PDF.");
-        CompanyBranding branding = Objects.requireNonNull(
-                companySettingsQueryPort.getEffectiveBranding(),
-                "Os dados institucionais da empresa não podem ser nulos.");
+        CompanyBranding branding = OrderPdfPageEvent.resolveSafeBranding(companySettingsQueryPort);
 
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             try (Document document = new Document(PageSize.A4, 36, 36, 54, 54)) {

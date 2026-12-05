@@ -161,6 +161,25 @@ class ProductionSheetPdfServiceTest {
     }
 
     @Test
+    @DisplayName("Análise de Valor Limite: Deve aplicar fallback seguro quando getEffectiveBranding retornar nulo")
+    void generatePdf_ShouldApplySafeFallback_WhenBrandingReturnsNull() throws IOException {
+        when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(null);
+
+        byte[] pdfBytes = pdfService.generatePdf(criarFichaComCortes());
+
+        assertThat(pdfBytes).isNotEmpty();
+        try (PdfReader reader = new PdfReader(pdfBytes)) {
+            String texto = extrairStreamsDeTexto(reader);
+            assertThat(texto)
+                    .contains("FICHA TÉCNICA DE PRODUÇÃO")
+                    .contains("OS-2026-0042")
+                    .doesNotContain("null")
+                    .doesNotContain("CNPJ:")
+                    .doesNotContain("Fone:");
+        }
+    }
+
+    @Test
     @DisplayName("Análise de Valor Limite: Deve lançar NullPointerException quando dados da ficha técnica forem nulos")
     void generatePdf_ShouldThrowException_WhenDataIsNull() {
         assertThatThrownBy(() -> pdfService.generatePdf(null))

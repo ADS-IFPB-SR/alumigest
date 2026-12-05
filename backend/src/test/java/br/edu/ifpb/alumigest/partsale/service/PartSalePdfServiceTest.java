@@ -15,6 +15,7 @@ import br.edu.ifpb.alumigest.common.exception.BusinessException;
 import br.edu.ifpb.alumigest.common.exception.ResourceNotFoundException;
 import br.edu.ifpb.alumigest.common.port.CompanyBranding;
 import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
+import br.edu.ifpb.alumigest.orders.service.pdf.ThermalLabelDataResolver;
 import br.edu.ifpb.alumigest.partsale.domain.PartSale;
 import br.edu.ifpb.alumigest.partsale.domain.PartSaleItem;
 import br.edu.ifpb.alumigest.partsale.domain.PartSaleStatus;
@@ -334,7 +335,7 @@ class PartSalePdfServiceTest {
     // 2 unidades de vidro + 1 unidade de perfil = 3 páginas de etiquetas
     assertThat(extraction.totalPages()).isEqualTo(3);
     assertThat(extraction.fullText())
-        .contains("Alumiportas")
+        .contains("ALUMIPORTAS ALUMÍNIO E VIDROS LTDA")
         .contains("João Silva da Silva")
         .contains("VA-2026-0001")
         .contains("Vidro Incolor 8mm Temperado")
@@ -575,8 +576,8 @@ class PartSalePdfServiceTest {
   }
 
   @Test
-  @DisplayName("[Análise de Valor Limite] Deve aplicar fallback seguro quando "
-      + "getEffectiveBranding retornar nulo")
+  @DisplayName("[Análise de Valor Limite] Deve aplicar fallback seguro e omitir linhas "
+      + "institucionais vazias quando getEffectiveBranding retornar nulo")
   void shouldApplySafeFallbackWhenBrandingReturnsNull() throws IOException {
     currentBranding = null;
     PartSale sale = criarVendaMinima("VP-2026-NULL");
@@ -584,8 +585,8 @@ class PartSalePdfServiceTest {
     byte[] pdfA4 = pdfService.generatePdf(sale, null);
     PdfExtractionResult extracaoA4 = extrairTextoPdf(pdfA4);
     assertThat(extracaoA4.fullText())
-        .contains("Não informado")
-        .doesNotContain("null");
+        .contains("AlumiGest", "Não informado")
+        .doesNotContain("null", "CNPJ: Não informado", "Fone: Não informado");
 
     byte[] pdfEtiqueta = pdfService.generateLabelsPdf(sale, null);
     PdfExtractionResult extracaoEtiqueta = extrairTextoPdf(pdfEtiqueta);
@@ -595,8 +596,8 @@ class PartSalePdfServiceTest {
   }
 
   @Test
-  @DisplayName("[Tabela de Decisão] Deve refletir CompanyBranding dinâmico "
-      + "(tradeName vs fallback companyName) nas etiquetas térmicas")
+  @DisplayName("[Tabela de Decisão] Deve refletir CompanyBranding dinâmico padronizado em "
+      + "caixa alta com limite de 36 caracteres nas etiquetas térmicas")
   void shouldReflectDynamicCompanyBrandingInThermalLabels() throws IOException {
     PartSale sale = criarVendaMinima("VA-2026-DYN1");
 
@@ -611,12 +612,13 @@ class PartSalePdfServiceTest {
         "Rua das Esquadrias, 100",
         "Sousa/PB"
     );
-    PdfExtractionResult comTradeName = extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
-    assertThat(comTradeName.fullText()).contains("Alumiportas Prime");
+    PdfExtractionResult comRazaoSocial =
+        extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
+    assertThat(comRazaoSocial.fullText()).contains("ALUMIPORTAS INDÚSTRIA LTDA");
 
     currentBranding = new CompanyBranding(
-        "Vidraçaria Dinâmica LTDA",
         "   ",
+        "Vidraçaria Dinâmica LTDA",
         "12.345.678/0001-90",
         null,
         "(83) 98888-7777",
@@ -625,10 +627,30 @@ class PartSalePdfServiceTest {
         "Rua das Esquadrias, 100",
         "Sousa/PB"
     );
-    PdfExtractionResult semTradeName = extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
-    assertThat(semTradeName.fullText())
-        .contains("Vidraçaria Dinâmica LTDA")
-        .doesNotContain("Alumiportas Prime");
+    PdfExtractionResult fallbackFantasia =
+        extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
+    assertThat(fallbackFantasia.fullText())
+        .contains("VIDRAÇARIA DINÂMICA LTDA")
+        .doesNotContain("ALUMIPORTAS INDÚSTRIA LTDA");
+
+    currentBranding = new CompanyBranding(
+        "W".repeat(150),
+        "Fantasia",
+        "12.345.678/0001-90",
+        null,
+        "(83) 98888-7777",
+        null,
+        null,
+        "Rua das Esquadrias, 100",
+        "Sousa/PB"
+    );
+    String esperadoTruncado =
+        ThermalLabelDataResolver.resolveCompanyNameForLabel(currentBranding);
+    PdfExtractionResult truncado150 = extrairTextoPdf(pdfService.generateLabelsPdf(sale, null));
+    assertThat(truncado150.totalPages()).isEqualTo(1);
+    assertThat(truncado150.fullText())
+        .contains(esperadoTruncado)
+        .doesNotContain("W".repeat(28));
   }
 
   @Test

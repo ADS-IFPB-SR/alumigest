@@ -511,9 +511,9 @@ class LabelPdfServiceTest {
         }
 
         @Test
-        @DisplayName("[Análise de Valor Limite] Deve manter página única 100x60mm mesmo com razão social no limite máximo de 150 caracteres")
+        @DisplayName("[Análise de Valor Limite] Deve manter página única 100x60mm mesmo quando razão social de 150 caracteres e todos os campos longos atingem o limite simultaneamente")
         void deveManterPaginaUnicaComRazaoSocialDe150Caracteres() throws IOException {
-            String razao150 = "A".repeat(150);
+            String razao150 = "W".repeat(150);
             brandingRef.set(new CompanyBranding(
                     razao150,
                     "Fantasia",
@@ -529,13 +529,16 @@ class LabelPdfServiceTest {
             Order order = Order.builder()
                     .id(UUID.randomUUID())
                     .codigo("OS-2026-150")
-                    .clienteNome("Cliente Limite")
+                    .clienteNome("CONSTRUTORA E INCORPORADORA HORIZONTE METROPOLITANO DO NORDESTE S/A")
+                    .clienteEndereco("Avenida Governador Argemiro de Figueiredo, Edificio Oceanic Tower, Cobertura 1402")
                     .build();
             order.addItem(OrderItem.builder()
                     .id(UUID.randomUUID())
-                    .descricao("Janela Maxim-ar")
-                    .larguraMm(800)
-                    .alturaMm(800)
+                    .descricao("Janela Maxim-ar Especial Linha Suprema com Fecho Concha Inox Polido Reforçado")
+                    .corAluminio("Bronze Anodizado Fosco Especial Premium")
+                    .tipoVidro("Refletivo Habitat Neutro 10mm Laminado")
+                    .larguraMm(1800)
+                    .alturaMm(1500)
                     .quantidade(1)
                     .build());
 
@@ -545,8 +548,8 @@ class LabelPdfServiceTest {
                 String conteudo = extrairTextoDaPagina(reader, 1);
                 assertThat(conteudo)
                         .contains("...")
-                        .contains("CLIENTE: CLIENTE LIMITE")
-                        .doesNotContain("A".repeat(46));
+                        .contains("CLIENTE: CONSTRUTORA E")
+                        .doesNotContain("W".repeat(28));
             }
         }
 

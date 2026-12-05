@@ -1,6 +1,7 @@
 package br.edu.ifpb.alumigest.orders.service.pdf;
 
 import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import com.lowagie.text.Document;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
@@ -44,6 +45,8 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
   private static final float PADDING_HORIZONTAL_RODAPE = 10f;
   private static final float LARGURA_BLOCO_PAGINACAO = 60f;
   private static final float DESLOCAMENTO_TEMPLATE_PAGINAS = 48f;
+  private static final CompanyBranding EMPTY_BRANDING =
+      new CompanyBranding(null, null, null, null, null, null, null, null, null);
 
   private final String codigoPedido;
   private final String nomeCliente;
@@ -232,7 +235,11 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
     if (medirLarguraTexto(RETICENCIAS, fonte) > larguraMaxima) {
       return "";
     }
+    return encontrarMaiorPrefixoComReticencias(normalizado, larguraMaxima, fonte);
+  }
 
+  private static String encontrarMaiorPrefixoComReticencias(
+      String normalizado, float larguraMaxima, Font fonte) {
     int baixo = 1;
     int alto = normalizado.length();
     String melhor = "";
@@ -241,11 +248,8 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
       String prefixo = normalizado.substring(0, meio).stripTrailing();
       if (prefixo.isEmpty()) {
         baixo = meio + 1;
-        continue;
-      }
-      String candidato = prefixo + RETICENCIAS;
-      if (medirLarguraTexto(candidato, fonte) <= larguraMaxima) {
-        melhor = candidato;
+      } else if (medirLarguraTexto(prefixo + RETICENCIAS, fonte) <= larguraMaxima) {
+        melhor = prefixo + RETICENCIAS;
         baixo = meio + 1;
       } else {
         alto = meio - 1;
@@ -255,13 +259,31 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
   }
 
   /**
+   * Consulta a porta de configurações da empresa garantindo fallback nulo-seguro.
+   *
+   * @param queryPort porta dinâmica de leitura institucional
+   * @return instância válida de {@link CompanyBranding} (vazia se a porta ou retorno forem nulos)
+   */
+  public static CompanyBranding resolveSafeBranding(CompanySettingsQueryPort queryPort) {
+    if (queryPort == null) {
+      return EMPTY_BRANDING;
+    }
+    return safeBranding(queryPort.getEffectiveBranding());
+  }
+
+  private static CompanyBranding safeBranding(CompanyBranding branding) {
+    return branding != null ? branding : EMPTY_BRANDING;
+  }
+
+  /**
    * Resolve a razão social efetiva da empresa para cabeçalhos e rodapés institucionais.
    *
    * @param branding snapshot dinâmico dos dados institucionais
    * @return razão social normalizada ou nome fantasia, ou string vazia se ausente
    */
   public static String resolveCompanyLegalName(CompanyBranding branding) {
-    return firstNonBlank(branding.companyName(), branding.tradeName(), "");
+    CompanyBranding safe = safeBranding(branding);
+    return firstNonBlank(safe.companyName(), safe.tradeName(), "");
   }
 
   /**
@@ -271,7 +293,8 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
    * @return nome fantasia, razão social ou "AlumiGest" como fallback
    */
   public static String resolveCompanyDisplayName(CompanyBranding branding) {
-    return firstNonBlank(branding.tradeName(), branding.companyName(), "AlumiGest");
+    CompanyBranding safe = safeBranding(branding);
+    return firstNonBlank(safe.tradeName(), safe.companyName(), "AlumiGest");
   }
 
   /**
@@ -281,7 +304,8 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
    * @return razão social, nome fantasia ou "Empresa" como fallback
    */
   public static String resolveSignatureCompanyName(CompanyBranding branding) {
-    return firstNonBlank(branding.companyName(), branding.tradeName(), "Empresa");
+    CompanyBranding safe = safeBranding(branding);
+    return firstNonBlank(safe.companyName(), safe.tradeName(), "Empresa");
   }
 
   /**
@@ -325,6 +349,17 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
    */
   public static void populateCompanyDetailsCell(
       PdfPCell cell, CompanyBranding branding, Font titleFont, Font detailFont) {
+    CompanyBranding safe = safeBranding(branding);
+    addCompanyNames(cell, safe, titleFont, detailFont);
+    addLineIfPresent(cell, formatFiscalLine(safe), detailFont);
+    addLineIfPresent(cell, safe.address(), detailFont);
+    addLineIfPresent(cell, formatLocationLine(safe), detailFont);
+    addPrefixedLineIfPresent(cell, "Fone: ", safe.phone(), detailFont);
+    addPrefixedLineIfPresent(cell, "E-mail: ", safe.email(), detailFont);
+  }
+
+  private static void addCompanyNames(
+      PdfPCell cell, CompanyBranding branding, Font titleFont, Font detailFont) {
     String nomeFantasia = trimToNull(branding.tradeName());
     String razaoSocial = trimToNull(branding.companyName());
     if (nomeFantasia != null) {
@@ -335,37 +370,37 @@ public class OrderPdfPageEvent extends PdfPageEventHelper {
     } else if (razaoSocial != null) {
       addLineIfPresent(cell, razaoSocial, titleFont);
     }
+  }
 
+  private static String formatFiscalLine(CompanyBranding branding) {
     String cnpj = trimToNull(branding.cnpj());
     String ie = trimToNull(branding.stateRegistration());
     if (cnpj != null && ie != null) {
-      addLineIfPresent(cell, "CNPJ: " + cnpj + " - IE: " + ie, detailFont);
-    } else if (cnpj != null) {
-      addLineIfPresent(cell, "CNPJ: " + cnpj, detailFont);
-    } else if (ie != null) {
-      addLineIfPresent(cell, "IE: " + ie, detailFont);
+      return "CNPJ: " + cnpj + " - IE: " + ie;
     }
+    if (cnpj != null) {
+      return "CNPJ: " + cnpj;
+    }
+    return ie != null ? "IE: " + ie : null;
+  }
 
-    addLineIfPresent(cell, branding.address(), detailFont);
-
+  private static String formatLocationLine(CompanyBranding branding) {
     String cidadeUf = trimToNull(branding.cityState());
     String cep = trimToNull(branding.zipCode());
     if (cidadeUf != null && cep != null) {
-      addLineIfPresent(cell, cidadeUf + " - CEP " + cep, detailFont);
-    } else if (cidadeUf != null) {
-      addLineIfPresent(cell, cidadeUf, detailFont);
-    } else if (cep != null) {
-      addLineIfPresent(cell, "CEP " + cep, detailFont);
+      return cidadeUf + " - CEP " + cep;
     }
-
-    String telefone = trimToNull(branding.phone());
-    if (telefone != null) {
-      addLineIfPresent(cell, "Fone: " + telefone, detailFont);
+    if (cidadeUf != null) {
+      return cidadeUf;
     }
+    return cep != null ? "CEP " + cep : null;
+  }
 
-    String email = trimToNull(branding.email());
-    if (email != null) {
-      addLineIfPresent(cell, "E-mail: " + email, detailFont);
+  private static void addPrefixedLineIfPresent(
+      PdfPCell cell, String prefix, String value, Font font) {
+    String normalized = trimToNull(value);
+    if (normalized != null) {
+      cell.addElement(new Phrase(prefix + normalized + "\n", font));
     }
   }
 

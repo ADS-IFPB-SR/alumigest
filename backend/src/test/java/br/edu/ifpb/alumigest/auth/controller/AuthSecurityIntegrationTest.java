@@ -22,6 +22,7 @@ import br.edu.ifpb.alumigest.auth.repository.UserRepository;
 import br.edu.ifpb.alumigest.auth.service.AuthService;
 import br.edu.ifpb.alumigest.auth.service.JwtService;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
+import br.edu.ifpb.alumigest.settings.dto.CompanySettingsRequestDTO;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Clock;
@@ -60,6 +61,7 @@ class AuthSecurityIntegrationTest {
   private static final String LOGIN_URL = "/api/v1/auth/login";
   private static final String ME_URL = "/api/v1/auth/me";
   private static final String PASSWORD_URL = "/api/v1/auth/password";
+  private static final String COMPANY_SETTINGS_URL = "/api/v1/settings/company";
   private static final String TEST_EMAIL = "operador.teste@alumigest.com";
   private static final String TEST_PASSWORD = "AlumiGest@Test2026";
   private static final String INACTIVE_EMAIL = "inativo.teste@alumigest.com";
@@ -605,6 +607,103 @@ class AuthSecurityIntegrationTest {
               .content(payloadJson))
           .andExpect(status().isUnauthorized())
           .andExpect(jsonPath("$.status").value(401));
+    }
+  }
+
+  @Nested
+  @DisplayName("GET e PUT /api/v1/settings/company [US-50.1]")
+  class CompanySettingsSecurityTests {
+
+    private static final String UPDATED_COMPANY_NAME = "Alumiportas Matriz LTDA";
+    private static final String UPDATED_TRADE_NAME = "Alumiportas Esquadrias";
+    private static final String VALID_SETTINGS_CNPJ = "11.222.333/0001-81";
+    private static final String UPDATED_PHONE = "(83) 99999-8888";
+    private static final String SETTINGS_EMAIL = "contato@alumiportas.com.br";
+    private static final String SETTINGS_ZIP_CODE = "58800-000";
+
+    private CompanySettingsRequestDTO buildValidCompanySettingsPayload() {
+      return new CompanySettingsRequestDTO(
+          UPDATED_COMPANY_NAME,
+          UPDATED_TRADE_NAME,
+          VALID_SETTINGS_CNPJ,
+          "Isento",
+          UPDATED_PHONE,
+          SETTINGS_EMAIL,
+          SETTINGS_ZIP_CODE,
+          "Rua Principal, 200 - Centro",
+          "Sousa - PB");
+    }
+
+    @Test
+    @DisplayName(
+        "[Tabela de Decisão] Deve retornar 401 Unauthorized em GET e PUT /api/v1/settings/company"
+            + " sem token ou com Bearer inválido")
+    void shouldReturn401OnCompanySettingsWithoutOrWithInvalidToken() throws Exception {
+      String payloadJson = objectMapper.writeValueAsString(buildValidCompanySettingsPayload());
+      String invalidBearer = "Bearer token.malformado.invalido";
+
+      mockMvc.perform(get(COMPANY_SETTINGS_URL))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401))
+          .andExpect(jsonPath("$.error").value("Unauthorized"))
+          .andExpect(jsonPath("$.path").value(COMPANY_SETTINGS_URL));
+
+      mockMvc.perform(get(COMPANY_SETTINGS_URL)
+              .header(HttpHeaders.AUTHORIZATION, invalidBearer))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401));
+
+      mockMvc.perform(put(COMPANY_SETTINGS_URL)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(payloadJson))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401))
+          .andExpect(jsonPath("$.error").value("Unauthorized"))
+          .andExpect(jsonPath("$.path").value(COMPANY_SETTINGS_URL));
+
+      mockMvc.perform(put(COMPANY_SETTINGS_URL)
+              .header(HttpHeaders.AUTHORIZATION, invalidBearer)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(payloadJson))
+          .andExpect(status().isUnauthorized())
+          .andExpect(jsonPath("$.status").value(401));
+    }
+
+    @Test
+    @DisplayName(
+        "[Partição de Equivalência] Deve retornar 200 OK em GET e PUT /api/v1/settings/company"
+            + " quando autenticado com Bearer JWT válido")
+    void shouldReturn200OnGetAndPutCompanySettingsWithValidBearerToken() throws Exception {
+      String token = performLoginAndExtractToken();
+      String bearerHeader = "Bearer " + token;
+
+      MvcResult getResult = mockMvc.perform(get(COMPANY_SETTINGS_URL)
+              .header(HttpHeaders.AUTHORIZATION, bearerHeader))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.companyName").isNotEmpty())
+          .andExpect(jsonPath("$.cnpj").isNotEmpty())
+          .andReturn();
+      assertThat(getResult.getRequest().getSession(false)).isNull();
+
+      String payloadJson = objectMapper.writeValueAsString(buildValidCompanySettingsPayload());
+
+      mockMvc.perform(put(COMPANY_SETTINGS_URL)
+              .header(HttpHeaders.AUTHORIZATION, bearerHeader)
+              .contentType(MediaType.APPLICATION_JSON)
+              .content(payloadJson))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.companyName").value(UPDATED_COMPANY_NAME))
+          .andExpect(jsonPath("$.tradeName").value(UPDATED_TRADE_NAME))
+          .andExpect(jsonPath("$.cnpj").value(VALID_SETTINGS_CNPJ))
+          .andExpect(jsonPath("$.phone").value(UPDATED_PHONE))
+          .andExpect(jsonPath("$.email").value(SETTINGS_EMAIL))
+          .andExpect(jsonPath("$.zipCode").value(SETTINGS_ZIP_CODE));
+
+      mockMvc.perform(get(COMPANY_SETTINGS_URL)
+              .header(HttpHeaders.AUTHORIZATION, bearerHeader))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.companyName").value(UPDATED_COMPANY_NAME))
+          .andExpect(jsonPath("$.cnpj").value(VALID_SETTINGS_CNPJ));
     }
   }
 }
