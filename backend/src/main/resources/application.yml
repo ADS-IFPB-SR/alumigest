@@ -38,6 +38,10 @@ spring:
     out-of-order: true
     locations: classpath:db/migration
 
+app:
+  openapi:
+    public-access: ${OPENAPI_PUBLIC_ACCESS:true}
+
 springdoc:
   api-docs:
     path: /v3/api-docs
@@ -45,6 +49,12 @@ springdoc:
     path: /swagger-ui.html
     operations-sorter: method
     tags-sorter: alpha
+
+security:
+  jwt:
+    # Sem valor padrao: defina JWT_SECRET (min. 32 bytes). O perfil dev possui segredo apenas para uso local.
+    secret: ${JWT_SECRET:}
+    expiration: ${JWT_EXPIRATION:8h}
 
 empresa:
   razao-social: ${EMPRESA_RAZAO_SOCIAL:Alumiportas LTDA}

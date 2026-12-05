@@ -9,7 +9,7 @@ export interface ApiErrorResponse {
   message?: string;
   error?: string;
   errors?: Record<string, string>;
-  validationErrors?: ApiValidationError[];
+  validationErrors?: ReadonlyArray<ApiValidationError>;
   status?: number;
 }
 
@@ -30,7 +30,9 @@ function getStatusFallbackMessage(status?: number): string | undefined {
   return undefined;
 }
 
-function extractValidationMessages(validationErrors?: ApiValidationError[]): string | undefined {
+function extractValidationMessages(
+  validationErrors?: ReadonlyArray<ApiValidationError>
+): string | undefined {
   if (!Array.isArray(validationErrors) || validationErrors.length === 0) {
     return undefined;
   }

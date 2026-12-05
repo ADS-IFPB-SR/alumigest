@@ -163,6 +163,21 @@ vi.mock('../../features/customers/services/customersApi', () => ({
   },
 }));
 
+vi.mock('../../features/orders/services/ordersApi', () => ({
+  ordersApi: {
+    getOrders: vi.fn().mockResolvedValue({
+      content: [],
+      totalElements: 0,
+      totalPages: 0,
+      number: 0,
+      size: 10,
+    }),
+    getOrderById: vi.fn().mockRejectedValue(new Error('Order not found')),
+    convertBudgetToOrder: vi.fn(),
+    updateOrderStatus: vi.fn(),
+  },
+}));
+
 describe('Integridade das Rotas de Orçamentos (AppRoutes)', () => {
   beforeEach(() => {
     vi.clearAllMocks();

@@ -4,6 +4,7 @@ import {
   useCompanySettings,
   useUpdateCompanySettings,
 } from '@/features/settings';
+import { ChangePasswordCard } from '@/features/auth/components/ChangePasswordCard';
 
 type SettingsSection = 'company' | 'security';
 
@@ -20,6 +21,10 @@ function resolveNextTabSection(key: string, current: SettingsSection): SettingsS
   return null;
 }
 
+/**
+ * Página de Configurações do Sistema (`/configuracoes`).
+ * Integra Dados da Empresa (US-50.2) e Segurança da Conta / Alterar Senha (US-49.2).
+ */
 export function SettingsPage() {
   const [activeSection, setActiveSection] = useState<SettingsSection>('company');
   const companyTabRef = useRef<HTMLButtonElement>(null);
@@ -127,6 +132,7 @@ export function SettingsPage() {
           id="settings-panel-company"
           role="tabpanel"
           aria-labelledby="settings-tab-company"
+          data-testid="settings-company-section"
         >
           {isLoading && (
             <div
@@ -181,14 +187,8 @@ export function SettingsPage() {
           role="tabpanel"
           aria-labelledby="settings-tab-security"
           data-testid="settings-security-section"
-          className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md shadow-sm space-y-xs"
         >
-          <h3 className="font-headline text-base font-bold text-on-surface">
-            Segurança da Conta
-          </h3>
-          <p className="text-xs text-secondary">
-            O formulário de alteração de senha do operador será integrado nesta seção (US-49.2).
-          </p>
+          <ChangePasswordCard />
         </section>
       )}
     </div>

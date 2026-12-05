@@ -6,6 +6,7 @@ import {
     ProductionKanbanBoard,
     ProductionKanbanMetrics,
     ProductionKanbanFilters,
+    ProductionStockAlertBanner,
 } from '../features/production/components';
 import {
     type DeadlineFilterOption,
@@ -88,7 +89,7 @@ export function ProductionKanbanPage() {
     return (
         <div
             data-testid="production-kanban-page"
-            className="flex-1 flex flex-col h-full min-h-0 w-full space-y-4 overflow-y-auto"
+            className="flex-1 flex flex-col h-full min-h-0 w-full space-y-3 overflow-y-auto"
         >
             {/* 1. Breadcrumbs, Título e Ações do Topo */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 flex-none">
@@ -157,6 +158,9 @@ export function ProductionKanbanPage() {
                     </button>
                 </div>
             </div>
+
+            {/* 1.5 Faixa Superior de Avisos Fabris (US-22.4) */}
+            <ProductionStockAlertBanner />
 
             {/* 2. Barra de Indicadores Gerenciais (Métricas Reais) */}
             <ProductionKanbanMetrics orders={orders} />
