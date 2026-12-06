@@ -1,0 +1,75 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO E2E CYPRESS (EV-JN-004 / US-11)
+================================================================================
+Arquivo de Log : EV-JN-004-cypress.log
+Data/Hora Real : 2026-12-05 22:59:12 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Servidor Local : npx vite preview --host 127.0.0.1 --port 5173
+Comando        : CYPRESS_mockAuth=true npx cypress run --spec "cypress/e2e/budgets/technical_pdf_journey.cy.ts"
+Exit Code      : 0
+================================================================================
+
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.1                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.16.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (technical_pdf_journey.cy.ts)                                          │
+  │ Searched:       C:\Users\nicho\Downloads\AlumiGest\frontend\cypress\e2e\budgets\technical_pdf_ │
+  │                 journey.cy.ts                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  technical_pdf_journey.cy.ts                                                     (1 of 1)
+
+
+  QA-04: Teste End-to-End da Via Técnica de Oficina (Ficha de Usinagem e Corte) [US-11]
+    √ Cenário 1: Fluxo Feliz — Emissão e Download da Via Técnica com Feedback de Loading (CT-01 & CT-02) (3299ms)
+    √ Cenário 2: Guarda de Negócio — Bloqueio de Emissão para Orçamento Cancelado (CT-03) (547ms)
+    √ Cenário 3: Resiliência — Tratamento Elegante de Falha na API ao Gerar PDF Técnico (CT-04) (840ms)
+    √ Cenário 4: Alternância para Aba de Romaneio Técnico e Ações de Chão de Fábrica (698ms)
+
+
+  4 passing (6s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     technical_pdf_journey.cy.ts                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  technical_pdf_journey.cy.ts              00:05        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    √  All specs passed!                        00:05        4        4        -        -        -  
+

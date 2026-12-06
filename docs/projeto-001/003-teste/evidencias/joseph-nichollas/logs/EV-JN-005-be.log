@@ -1,0 +1,73 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-005)
+EV-JN-005 — Conversão de Orçamento em O.S. e Comprovante PDF (CT-JN-005)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest — 37 testes aprovados (0 failures, 0 errors, 3,451s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$CancelOrderEndpointTests (tests=5, failures=0, errors=0, skipped=0, time=0,112s)
+    [PASS] shouldReturn422WhenOrderStatusCannotCancel (0,016s)
+    [PASS] shouldReturn400WhenJustificativaIsBlank (0,015s)
+    [PASS] shouldReturn400WhenJustificativaIsTooShort (0,008s)
+    [PASS] shouldReturn404WhenOrderNotFound (0,012s)
+    [PASS] shouldReturn200WhenCancelOrderSuccessfully (0,009s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$ConvertBudgetEndpointTests (tests=3, failures=0, errors=0, skipped=0, time=0,130s)
+    [PASS] shouldConvertOnLegacyApiOrdersAlias (0,034s)
+    [PASS] shouldConvertOnCanonicalRoute (0,021s)
+    [PASS] shouldConvertOnFromBudgetAlias (0,019s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$FindAllEndpointTests (tests=7, failures=0, errors=0, skipped=0, time=0,233s)
+    [PASS] shouldPassFiltersToService (0,049s)
+    [PASS] shouldReturn200AndPageOfSummarizedOrders (0,019s)
+    [PASS] shouldSupportBuscaAlias (0,019s)
+    [PASS] shouldAcceptLegacyAliases(String)[1] (0,020s)
+    [PASS] shouldAcceptLegacyAliases(String)[2] (0,013s)
+    [PASS] shouldAcceptLegacyAliases(String)[3] (0,009s)
+    [PASS] shouldAcceptLegacyAliases(String)[4] (0,008s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$FindByIdEndpointTests (tests=2, failures=0, errors=0, skipped=0, time=0,059s)
+    [PASS] shouldReturn404WhenOrderNotFound (0,011s)
+    [PASS] shouldReturn200AndOrderResponse (0,015s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$GerarPdfComprovanteTests (tests=2, failures=0, errors=0, skipped=0, time=0,061s)
+    [PASS] shouldReturn200AndPdfBytesForExistingOrder (0,009s)
+    [PASS] shouldReturn404WhenOrderNotFoundForPdf (0,009s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$GerarPdfEtiquetasTests (tests=7, failures=0, errors=0, skipped=0, time=0,103s)
+    [PASS] shouldReturn422WhenOrderIsCancelled (0,011s)
+    [PASS] shouldPassItemIdToServiceWhenProvided (0,008s)
+    [PASS] shouldReturn404WhenOrderNotFoundForLabels (0,010s)
+    [PASS] shouldReturn404WhenItemIdNotFoundForLabels (0,010s)
+    [PASS] shouldReturn422WhenOrderHasNoItemsForLabels (0,008s)
+    [PASS] shouldReturn200AndPdfBytesForExistingOrderViaV1Path (0,007s)
+    [PASS] shouldReturn200AndPdfBytesForExistingOrderViaOrdersPath (0,005s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$ProductionSheetEndpointTests (tests=3, failures=0, errors=0, skipped=0, time=2,519s)
+    [PASS] shouldReturn404WhenOrderNotFound (0,027s)
+    [PASS] shouldReturn200WithProductionSheetPdf (0,020s)
+    [PASS] shouldReturn200WithProductionSheetData (0,031s)
+  Suite: br.edu.ifpb.alumigest.orders.controller.OrderControllerTest$UpdateProductionStatusEndpointTests (tests=8, failures=0, errors=0, skipped=0, time=0,234s)
+    [PASS] shouldReturn200WhenUpdatingToCompletedWithDataConclusao (0,056s)
+    [PASS] shouldReturn200WhenUpdatingToInProductionViaBody (0,013s)
+    [PASS] shouldReturn422WhenTransitionIsInvalid (0,014s)
+    [PASS] shouldReturn400WhenStatusIsInvalidInJsonBody (0,017s)
+    [PASS] shouldReturn400WhenStatusIsMissing (0,015s)
+    [PASS] shouldReturn404WhenOrderNotFound (0,014s)
+    [PASS] shouldReturn400WhenStatusIsInvalidInQueryParam (0,021s)
+    [PASS] shouldReturn200WhenUpdatingViaQueryParam (0,015s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-005: Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 3,451s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.orders.controller.OrderController    |  223/363  (61,4%) |  58/93  (62,4%) |  10/24  (41,7%) | 14/22 (63,6%)
+
+Status Final: APROVADO (0 falhas / 0 erros)
