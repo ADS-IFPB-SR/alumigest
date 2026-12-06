@@ -115,6 +115,18 @@ Captura real obtida no navegador **Chromium** em `http://localhost:5173/estoque`
 
 ![Inspeção ao vivo no Chromium do ScrapLossModal em modo escuro com validação RN-03](./anexos/ev-jn-011-scrap-loss-modal-chromium.png)
 
+### Galeria Completa da Inspeção ao Vivo (`localhost:5173/estoque` — Light/Dark Mode & RN-03)
+
+1. **Tela Unificada de Materiais & Estoque (`/estoque`):**
+   ![Tela Unificada de Materiais e Estoque em localhost](./anexos/ev-jn-011-estoque-unificado.jpg)
+2. **Registro de Perda / Sucata (`ALU-SUP-BRANCO`, Light Mode):**
+   ![Modal Registrar Perda e Sucata em modo claro](./anexos/ev-jn-011-modal-perda-light.png)
+3. **Alerta Preventivo RN-03 (`39 > 38 METRO`, Light Mode):**
+   ![Validação preventiva RN-03 no modal em modo claro](./anexos/ev-jn-011-modal-rn03-light.png)
+4. **Alerta Preventivo RN-03 (`399 > 38 METRO`, Dark Mode) & Correção de Autofill:**
+   ![Validação preventiva RN-03 no modal em modo escuro](./anexos/ev-jn-011-modal-rn03-dark.png)
+   ![Detalhe da correção de autofill no campo Doc. Referência em modo escuro](./anexos/ev-jn-011-autofill-dark-fix.png)
+
 ---
 
 ## 7. Artefatos e Links Diretos
