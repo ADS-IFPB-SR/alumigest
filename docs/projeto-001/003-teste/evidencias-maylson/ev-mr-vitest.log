@@ -1,0 +1,19 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.0 [39m[90mC:/Users/55839/IdeaProjects/alumigest/frontend[39m
+
+ [32m✓[39m src/__tests__/features/stock/InitialStockSection.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+ [32m✓[39m src/__tests__/features/settings/settingsApi.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/__tests__/features/settings/settingsMasks.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/__tests__/features/stock/PurchaseEntryModal.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 225[2mms[22m[39m
+ [32m✓[39m src/__tests__/features/customers/components/EditCustomerModal.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+ [32m✓[39m src/__tests__/features/settings/SettingsPage.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 2056[2mms[22m[39m
+   [32m✓[39m SettingsPage (US-50.2) [2m(8)[22m
+     [33m[2m✓[22m[39m deve exibir indicador de carregamento e depois preencher o formulário e o preview A4[33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m deve aplicar máscaras em tempo real, refletir no preview e permitir descartar alterações[33m 614[2mms[22m[39m
+     [33m[2m✓[22m[39m deve exibir estado Salvando, enviar PUT com opcionais limpos e disparar toast de sucesso[33m 712[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 16:29:17
+[2m   Duration [22m 6.97s[2m (environment 34%, setup 27%, import 21%, tests 10%, transform 8%, worker 1%)[22m
+
