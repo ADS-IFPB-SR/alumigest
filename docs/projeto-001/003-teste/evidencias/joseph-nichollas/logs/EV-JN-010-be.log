@@ -1,0 +1,80 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-010)
+EV-JN-010 — Domínio de Estoque, DTO, API REST e Checkstyle (CT-JN-010, CT-JN-011, CT-JN-027..030)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+1. AUDITORIA ESTÁTICA — MAVEN CHECKSTYLE (3.6.0)
+--------------------------------------------------------------------------------
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ alumigest ---
+[INFO] Iniciando a auditoria...
+Auditoria completa.
+[INFO] You have 0 Checkstyle violations.
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.stock.controller.StockControllerTest — 23 testes aprovados (0 failures, 0 errors, 0,535s)
+  Suite: br.edu.ifpb.alumigest.stock.controller.StockControllerTest$QueryEndpointTests (tests=17, failures=0, errors=0, skipped=0, time=0,174s)
+    [PASS] shouldReturnEmptyListWhenMaterialHasNoMovements (0,280s)
+    [PASS] shouldListAllKardexMovementsWhenMaterialIdOmitted (0,072s)
+    [PASS] shouldReturnUnprocessableEntityWhenPurchaseEntryMissingUnitCost (0,115s)
+    [PASS] shouldReturnUnprocessableEntityWhenSortParamIsInvalid (0,045s)
+    [PASS] shouldListAllBalancesWithDefaultSortWhenNoParamsProvided (0,070s)
+    [PASS] shouldReturnBadRequestWhenInitialStockMissingUnitCost (0,080s)
+    [PASS] shouldReturnBadRequestWhenUnitCostIsZero (0,049s)
+    [PASS] shouldReturnBadRequestWhenCategoryTypeIsMissing (0,041s)
+    [PASS] shouldRegisterPurchaseEntryWithFreeDocumentAndUnitCost (0,048s)
+    [PASS] shouldForwardProcurementFiltersAndSortToService (0,033s)
+    [PASS] shouldListKardexMovementsFilteredByMaterial (0,032s)
+    [PASS] shouldCreateMaterialWithoutInitialStock (0,085s)
+    [PASS] shouldCreateMaterialWithInitialStock (0,110s)
+    [PASS] shouldReturn200AndBalanceForSpecificMaterial (0,046s)
+    [PASS] shouldReturn404WhenMaterialNotFound (0,037s)
+    [PASS] shouldReturn200AndListOfMovements (0,040s)
+    [PASS] shouldReturn200AndListOfBalances (0,046s)
+  Suite: br.edu.ifpb.alumigest.stock.controller.StockControllerTest$RegisterMovementEndpointTests (tests=6, failures=0, errors=0, skipped=0, time=0,361s)
+    [PASS] shouldReturn422WhenScrapLossExceedsPhysicalQuantity (0,059s)
+    [PASS] shouldReturn201WhenRegisteringScrapLossSuccessfully (0,048s)
+    [PASS] shouldReturn400WhenScrapLossHasBlankReason (0,046s)
+    [PASS] shouldReturn400WhenQuantityIsZeroOrNegative (0,044s)
+    [PASS] shouldReturn400WhenMaterialIdIsNull (0,065s)
+    [PASS] shouldReturn201WhenRegisteringPurchaseEntrySuccessfully (0,093s)
+
+>>> Classe: br.edu.ifpb.alumigest.stock.dto.StockMovementRequestDTOTest — 7 testes aprovados (0 failures, 0 errors, 0,186s)
+  Suite: br.edu.ifpb.alumigest.stock.dto.StockMovementRequestDTOTest (tests=7, failures=0, errors=0, skipped=0, time=0,186s)
+    [PASS] shouldFailWhenScrapLossHasBlankReason (0,053s)
+    [PASS] shouldPassWhenScrapLossHasValidReason (0,018s)
+    [PASS] shouldFailWhenMaterialIdIsNull (0,017s)
+    [PASS] shouldPassValidationWhenValid (0,030s)
+    [PASS] shouldFailWhenQuantityIsZeroOrNegative (0,028s)
+    [PASS] shouldFailWhenTypeIsNull (0,012s)
+    [PASS] shouldFailWhenManualAdjustmentHasBlankReason (0,023s)
+
+>>> Classe: br.edu.ifpb.alumigest.stock.domain.StockDomainTest — 3 testes aprovados (0 failures, 0 errors, 0,047s)
+  Suite: br.edu.ifpb.alumigest.stock.domain.StockDomainTest (tests=3, failures=0, errors=0, skipped=0, time=0,047s)
+    [PASS] shouldContainAllContractualMovementTypes (0,032s)
+    [PASS] shouldSupportNegativeAvailableQuantityForMakeToOrder (0,008s)
+    [PASS] shouldValidateFundamentalStockEquation (0,001s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-010: Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 0,768s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.stock.controller.StockController     |   54/81   (66,7%) |  12/19  (63,2%) |   0/0   (  N/A) |  6/10 (60,0%)
+br.edu.ifpb.alumigest.stock.dto.StockMovementRequestDTO    |   60/60   (100,0%) |   6/6   (100,0%) |   8/8   (100,0%) |  3/3  (100,0%)
+br.edu.ifpb.alumigest.stock.dto.StockItemResponseDTO       |   39/39   (100,0%) |   1/1   (100,0%) |   0/0   (  N/A) |  1/1  (100,0%)
+br.edu.ifpb.alumigest.stock.domain.StockMovementType       |   39/39   (100,0%) |   7/7   (100,0%) |   0/0   (  N/A) |  1/1  (100,0%)
+
+Status Final: APROVADO (0 falhas / 0 erros)

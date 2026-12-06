@@ -1,0 +1,139 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO FRONTEND (VITEST + V8 + OXLINT + BUILD)
+================================================================================
+Arquivo de Log : EV-JN-011-fe.log
+Data/Hora Real : 2026-12-05 23:00:20 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Comandos       :
+  1) npx vitest run src/__tests__/features/stock/ScrapLossModal.test.tsx src/__tests__/features/stock/StockAlertBadge.test.tsx src/__tests__/features/stock/stockApi.test.ts src/__tests__/features/stock/useStock.test.tsx --reporter=verbose --coverage
+  2) npm run lint (oxlint)
+  3) npm run build (tsc -b && vite build)
+Exit Codes     : vitest=0 | lint=0 | build=0
+================================================================================
+
+--- [1/3] VITEST + V8 COVERAGE ---
+ RUN  v5.0.0 C:/Users/nicho/Downloads/AlumiGest/frontend
+      Coverage enabled with v8
+
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > listBalances deve chamar GET /stock com parâmetros e retornar saldos 8ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > getBalance deve chamar GET /stock/materials/:id e retornar o item 1ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > listMovements deve chamar GET /stock/movements com filtro opcional de material 1ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > registerMovement deve chamar POST /stock/movements com payload 1ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > reserveForOrder deve chamar POST /stock/reserve-for-order/:orderId 1ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > consumeForOrder deve chamar POST /stock/consume-for-order/:orderId 0ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > cancelReservationsForOrder deve chamar POST /stock/cancel-reservations/:orderId 4ms
+ ✓ src/__tests__/features/stock/stockApi.test.ts > stockApi — Client HTTP de Estoque & Almoxarifado (US-21) > getOrderStockAlert deve chamar GET /stock/orders/:orderId/alert e retornar o status Make-to-Order (US-21.4) 2ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Padrão (Catálogo / Tabela) > deve renderizar a tag "Em Dia" quando o status for IN_STOCK 84ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Padrão (Catálogo / Tabela) > deve renderizar a tag "Ponto de Pedido" quando o status for ORDER_POINT 5ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Padrão (Catálogo / Tabela) > deve renderizar a tag "Comprar" com déficit de quantidade quando o status for NEED_PURCHASE 10ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Padrão (Catálogo / Tabela) > deve renderizar apenas "Comprar" quando a quantidade disponível for omitida 15ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Catálogo (US-22.1) > [Partição de Equivalência] deve exibir "Falta 6 barras" para NEED_PURCHASE no catálogo 36ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Catálogo (US-22.1) > [Partição de Equivalência] deve exibir "Em Estoque", "Ponto de Pedido" e "Sem Saldo" no catálogo 13ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Catálogo (US-22.1) > [Tema Escuro] deve renderizar badges com classes dark preservadas 3ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve renderizar a tag "Insumos Disponíveis" quando variant for "kanban" e status for IN_STOCK 3ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve renderizar a tag "Falta Insumo / Comprar" quando variant for "kanban" e status for NEED_PURCHASE 4ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve renderizar label customizado quando informado explicitamente 3ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve renderizar tooltip via portal no document.body no hover e remover no unhover 33ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve suportar tooltip via prop title como fallback 8ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve posicionar tooltip acima quando houver espaço no topo e reposicionar no scroll 10ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve posicionar tooltip abaixo quando não houver espaço suficiente acima 8ms
+ ✓ src/__tests__/features/stock/StockAlertBadge.test.tsx > StockAlertBadge > Modo Kanban Make-to-Order (US-21.4) > deve ajustar a posição horizontal do tooltip para não vazar a borda direita da viewport 7ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useStockBalances deve consultar a lista de saldos 90ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useStockItem deve buscar o saldo de um material quando materialId for fornecido 59ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useStockMovements deve buscar a lista de movimentações 57ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useRegisterStockMovement deve disparar mutação, exibir toast e invalidar stock-order-alert 62ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useReserveStockForOrder deve disparar reserva de materiais e invalidar queries de estoque 58ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useConsumeStockForOrder deve disparar baixa física e exibir toast de sucesso 55ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useCancelStockReservationsForOrder deve estornar reservas e exibir toast de sucesso 55ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useKardex deve buscar movimentações quando materialId estiver definido e enabled=true 57ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useKardex não deve disparar requisição quando gaveta estiver fechada ou sem materialId 5ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useStockAlertForOrder (US-21.4) > deve buscar e retornar o status Make-to-Order da O.S. 56ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useStockAlertForOrder (US-21.4) > não deve disparar a query quando orderId for indefinido 3ms
+ ✓ src/__tests__/features/stock/useStock.test.tsx > useStock Hooks — Testes de Integração com TanStack Query > useStockAlertForOrder (US-21.4) > deve retornar undefined com segurança sem lançar erro quando renderizado fora de um QueryClientProvider 2ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Partição de Equivalência] Renderização e Estrutura > não deve renderizar no DOM quando isOpen for false 59ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Partição de Equivalência] Renderização e Estrutura > deve renderizar o modal com os dados do material quando isOpen for true 71ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Análise de Valor Limite] Validação de Quantidade > deve rejeitar submissão com quantidade zero ou negativa e exibir mensagem de erro 111ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Análise de Valor Limite] Validação de Quantidade > deve exibir aviso visual amarelo quando a quantidade informada ultrapassar o estoque físico (RN-03) 49ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Análise de Valor Limite] Validação da Justificativa (Mínimo 5 caracteres) > deve rejeitar justificativa com menos de 5 caracteres 88ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Interação com Presets de Motivo] > deve preencher a justificativa automaticamente ao clicar no chip de preset 46ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Submissão e Ciclo de Vida] > deve submeter o payload correto via onConfirm quando os dados forem válidos 73ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Submissão e Ciclo de Vida] > deve chamar o hook de mutação stockApi.registerMovement quando onConfirm não for fornecido 68ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Atalhos e Acessibilidade] > deve fechar o modal ao pressionar a tecla Escape 32ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Atalhos e Acessibilidade] > deve fechar o modal ao clicar no botão de fechar (X) ou no botão Cancelar 40ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Seleção de Insumo quando materialId não é fornecido] > deve exibir o seletor de insumo, exigir seleção e submeter o materialId escolhido 139ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Seleção de Insumo quando materialId não é fornecido] > NÃO deve exibir aviso falso de RN-03 ao digitar quantidade antes de selecionar um insumo 40ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Seleção de Insumo quando materialId não é fornecido] > deve exibir feedback de loading no select enquanto busca os insumos em estoque 28ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Seleção de Insumo quando materialId não é fornecido] > deve exibir erro e permitir tentar novamente quando a busca de insumos falhar 61ms
+ ✓ src/__tests__/features/stock/ScrapLossModal.test.tsx > ScrapLossModal — [US-21.7] Modal de Registro de Perdas/Sucata > [Seleção de Insumo quando materialId não é fornecido] > deve bloquear botões e inputs durante execução de onConfirm assíncrono (formState.isSubmitting) 72ms
+
+ Test Files  4 passed (4)
+      Tests  50 passed (50)
+   Start at  23:00:26
+   Duration  7.08s (environment 48%, setup 28%, tests 9%, import 8%, transform 5%, worker 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   85.03 |    82.81 |   84.84 |   85.24 |                   
+ api               |    87.5 |       50 |   88.88 |    87.5 |                   
+  stockApi.ts      |    87.5 |       50 |   88.88 |    87.5 | 54-55             
+ components        |   96.68 |    88.16 |     100 |   97.87 |                   
+  ...LossModal.tsx |    98.7 |       91 |     100 |     100 | ...60-169,203,282 
+  ...lertBadge.tsx |   94.59 |    84.05 |     100 |   95.83 | 144-147           
+ hooks             |   63.95 |    42.85 |   70.96 |   63.95 |                   
+  useStock.ts      |   63.95 |    42.85 |   70.96 |   63.95 | ...92-193,202-233 
+ schemas           |     100 |      100 |     100 |     100 |                   
+  stockSchema.ts   |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
+
+--- [2/3] OXLINT (npm run lint) ---
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+    ,-[src/pages/OrderListPage.tsx:16:10]
+ 15 | import { getVisiblePages } from '../utils/pagination';
+ 16 | export { getVisiblePages };
+    :          ^^^^^^^^^^^^^^^
+ 17 | 
+    `----
+
+Found 1 warning and 0 errors.
+Finished in 278ms on 437 files with 166 rules using 12 threads.
+
+--- [3/3] BUILD DE PRODUÇÃO (npm run build: tsc -b && vite build) ---
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.1 building client environment for production...
+
+transforming...✓ 2206 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.47 kB │ gzip:   0.30 kB
+dist/assets/index-1z6xvGPT.css     89.10 kB │ gzip:  15.55 kB
+dist/assets/index-CHw6CwB2.js   1,201.26 kB │ gzip: 305.39 kB
+
+✓ built in 7.50s
+node.exe : [plugin builtin:vite-reporter] 
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[PLUGIN_TIMINGS] Your build spent 61% of 7.5s inside plugin hooks (4.6s).
+Measured inside the callback, so queue time is excluded and time the callback itself awaited is not:
+  - vite:css transform (59%, 4.4s, 1 call)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+

@@ -1,0 +1,61 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-001)
+EV-JN-001 — Catálogo de Produtos e Materiais (CT-JN-001)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.catalog.controller.ProductControllerTest — 7 testes aprovados (0 failures, 0 errors, 0,700s)
+  Suite: br.edu.ifpb.alumigest.catalog.controller.ProductControllerTest (tests=7, failures=0, errors=0, skipped=0, time=0,700s)
+    [PASS] getProductById_WithTemplate_ShouldReturn200 (0,147s)
+    [PASS] updateProduct_WithTemplate_ShouldReturn200 (0,189s)
+    [PASS] getProductById_NotFound_ShouldReturn404 (0,042s)
+    [PASS] deleteProduct_ShouldReturn204 (0,033s)
+    [PASS] createProduct_WithoutName_ShouldReturn400 (0,063s)
+    [PASS] createProduct_WithValidTemplate_ShouldReturn201 (0,135s)
+    [PASS] getProducts_ShouldReturn200 (0,080s)
+
+>>> Classe: br.edu.ifpb.alumigest.catalog.controller.MaterialControllerTest — 6 testes aprovados (0 failures, 0 errors, 0,601s)
+  Suite: br.edu.ifpb.alumigest.catalog.controller.MaterialControllerTest$FindActiveByCategoryTests (tests=3, failures=0, errors=0, skipped=0, time=0,292s)
+    [PASS] shouldReturnBadRequestWhenCategoryIsInvalid (0,076s)
+    [PASS] shouldResolveAluminumAliasToProfileGroup (0,111s)
+    [PASS] shouldReturnMaterialsFilteredByGlassCategory (0,103s)
+  Suite: br.edu.ifpb.alumigest.catalog.controller.MaterialControllerTest$FindAllActiveTests (tests=1, failures=0, errors=0, skipped=0, time=0,078s)
+    [PASS] shouldReturnOnlyActiveMaterials (0,070s)
+  Suite: br.edu.ifpb.alumigest.catalog.controller.MaterialControllerTest$GetDistinctFamiliesTests (tests=2, failures=0, errors=0, skipped=0, time=0,231s)
+    [PASS] getDistinctFamilies_ShouldReturnListWithGroupCode (0,168s)
+    [PASS] getDistinctFamilies_ShouldAllowNullGroupCode (0,058s)
+
+>>> Classe: br.edu.ifpb.alumigest.catalog.repository.MaterialRepositoryTest — 4 testes aprovados (0 failures, 0 errors, 0,218s)
+  Suite: br.edu.ifpb.alumigest.catalog.repository.MaterialRepositoryTest (tests=4, failures=0, errors=0, skipped=0, time=0,218s)
+    [PASS] shouldSearchMaterialsByQuery (0,101s)
+    [PASS] shouldFilterActiveMaterialsByGroup (0,040s)
+    [PASS] shouldPersistAluminumProfileWithCommercialReference (0,011s)
+    [PASS] shouldPersistGlassWithThicknessAndPrices (0,017s)
+
+>>> Classe: br.edu.ifpb.alumigest.catalog.repository.MaterialGroupRepositoryTest — 3 testes aprovados (0 failures, 0 errors, 4,934s)
+  Suite: br.edu.ifpb.alumigest.catalog.repository.MaterialGroupRepositoryTest (tests=3, failures=0, errors=0, skipped=0, time=4,934s)
+    [PASS] shouldListOnlyActiveGroupsOrderByName (0,056s)
+    [PASS] shouldPersistAndFindByCodeIgnoreCase (0,046s)
+    [PASS] shouldSupportExtensibilityForNewSectorsLikeCarpentry (0,030s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-001: Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 6,453s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.catalog.controller.ProductController |   58/58   (100,0%) |  14/14  (100,0%) |   0/0   (  N/A) |  6/6  (100,0%)
+br.edu.ifpb.alumigest.catalog.controller.MaterialController |   50/50   (100,0%) |  16/16  (100,0%) |   3/4   (75,0%) |  3/3  (100,0%)
+
+Status Final: APROVADO (0 falhas / 0 erros)

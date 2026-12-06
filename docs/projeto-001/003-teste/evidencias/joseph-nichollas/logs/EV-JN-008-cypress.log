@@ -1,0 +1,83 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO E2E CYPRESS (EV-JN-008 / US-47)
+================================================================================
+Arquivo de Log : EV-JN-008-cypress.log
+Data/Hora Real : 2026-12-05 22:58:02 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Servidor Local : npx vite preview --host 127.0.0.1 --port 5173
+Comando        : CYPRESS_mockAuth=true npx cypress run --spec "cypress/e2e/customers/us47_hub_360_cliente.cy.ts"
+Exit Code      : 0
+================================================================================
+
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.1                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v24.16.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (us47_hub_360_cliente.cy.ts)                                           │
+  │ Searched:       C:\Users\nicho\Downloads\AlumiGest\frontend\cypress\e2e\customers\us47_hub_360 │
+  │                 _cliente.cy.ts                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  us47_hub_360_cliente.cy.ts                                                      (1 of 1)
+
+
+  US-47: Central 360° do Cliente com Gestão Unificada de Orçamentos, O.S., Ficha Técnica e Etiquetas
+    √ TC-47-HP01: Busca dinâmica, seleção na sidebar e carregamento do Hero Card com 3 KPIs consolidados (2560ms)
+    √ TC-47-HP02: Gestão e listagem de propostas na aba "Orçamentos" com ações rápidas (PDF e WhatsApp) (739ms)
+    √ TC-47-HP03: Tabela de Ordens de Serviço (O.S.) sem compressão visual nas resoluções 1366x768 e 1920x1080 (898ms)
+    √ TC-47-HP04: Detalhamento de esquadrias físicas com medidas nominais em milímetros (📐 L x A mm) ao clicar na O.S. (982ms)
+    √ TC-47-HP05: Abertura e renderização do fluxo de Ficha Técnica A4 de corte com ângulos e folgas (962ms)
+    √ TC-47-HP06: Abertura e renderização do modal de Etiquetas Térmicas (100x60mm) para impressora Elgin L42 (981ms)
+    √ TC-47-HP07: Navegação para novo orçamento a partir do botão "+ Novo Orçamento" com cliente pré-selecionado (754ms)
+    √ TC-47-SP01: Exibição elegante de Empty States para clientes recém-cadastrados sem movimentação comercial (679ms)
+    √ TC-47-SP02: Tratamento de falha de conexão na API (erro 500/rede) sem quebrar a sidebar mestre (7697ms)
+    √ TC-47-SP03: Busca sem resultados na barra lateral exibindo mensagem amigável (1046ms)
+    √ TC-47-EC01: O.S. volumosa com múltiplas esquadrias (rolagem e grid fluido sem quebrar o layout mestre) (1053ms)
+    √ TC-47-EC02: Consistência visual e contraste em Modo Escuro utilizando tokens semânticos M3 (651ms)
+
+
+  12 passing (20s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        12                                                                               │
+  │ Passing:      12                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     19 seconds                                                                       │
+  │ Spec Ran:     us47_hub_360_cliente.cy.ts                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  us47_hub_360_cliente.cy.ts               00:19       12       12        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    √  All specs passed!                        00:19       12       12        -        -        -  
+
