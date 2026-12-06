@@ -1,0 +1,61 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO FRONTEND (VITEST + V8 COVERAGE)
+================================================================================
+Arquivo de Log : EV-JN-005-fe.log
+Data/Hora Real : 2026-12-05 23:00:05 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Comando        : npx vitest run src/__tests__/pages/OrderDetailPage.test.tsx src/__tests__/features/orders/OrderDetailHeader.test.tsx --reporter=verbose --coverage
+Exit Code      : 0
+================================================================================
+
+ RUN  v5.0.0 C:/Users/nicho/Downloads/AlumiGest/frontend
+      Coverage enabled with v8
+
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > deve exibir botões "Avançar para Aguardando Produção" e "Cancelar Ordem de Serviço" quando status for CREATED 95ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > deve exibir botões "Avançar para Produção" e "Cancelar Pedido" quando status for WAITING_PRODUCTION 20ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > deve exibir "Concluir Produção", "Ficha de Fabricação" e desabilitar cancelamento quando status for IN_PRODUCTION 24ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > deve exibir o botão "Baixar Comprovante PDF" para pedidos não cancelados (US-16.1) 18ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > deve exibir "Gerando PDF..." e desabilitar o botão de comprovante enquanto download está em andamento 16ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > deve ocultar o botão de comprovante quando o pedido estiver CANCELLED 4ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > Botão Imprimir Etiquetas (US-17.4) > deve exibir o botão "Imprimir Etiquetas" para pedidos não cancelados 16ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > Botão Imprimir Etiquetas (US-17.4) > deve exibir "Gerando Etiquetas..." e desabilitar o botão enquanto o download está em andamento 25ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > Botão Imprimir Etiquetas (US-17.4) > deve ocultar o botão de etiquetas quando o pedido estiver CANCELLED 8ms
+ ✓ src/__tests__/features/orders/OrderDetailHeader.test.tsx > OrderDetailHeader > Botão Imprimir Etiquetas (US-17.4) > deve exibir o botão "Visualizar Etiquetas" e acionar onOpenThermalModal (US-17.5) 17ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve exibir indicador de carregamento enquanto busca dados da ordem de serviço 45ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve exibir estado de erro caso a ordem de serviço não seja encontrada 15ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve renderizar os detalhes completos do pedido com lock imutável, financeiro e itens 93ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve exibir o alerta de cancelamento quando o pedido estiver CANCELLED 36ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve disparar download da Ficha de Fabricação ao clicar no botão quando em produção 122ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve abrir o modal de cancelamento ao clicar no botão "Cancelar Ordem de Serviço" 74ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve disparar cancelOrder e exibir toast de sucesso ao confirmar cancelamento com justificativa válida 147ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve exibir toast de erro com a mensagem do backend caso a mutação de cancelamento falhe 156ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve baixar o comprovante PDF oficial do pedido (US-16.1) 40ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve abrir o modal de conferência de etiquetas ao clicar em "Imprimir Etiquetas" e permitir download se solicitado (US-17.4 / #493) 72ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve avançar para WAITING_PRODUCTION ao clicar no CTA quando a ordem estiver em CREATED 38ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve avançar para IN_PRODUCTION ao clicar no CTA quando a ordem estiver em WAITING_PRODUCTION 38ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > deve avançar para COMPLETED ao clicar no CTA quando a ordem estiver em IN_PRODUCTION 42ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > [BUG #487]: deve repassar o itemId correspondente ao baixar PDF a partir do ThermalLabelModal com filtro de item ativo 83ms
+ ✓ src/__tests__/pages/OrderDetailPage.test.tsx > OrderDetailPage — [US-13.5] Visualização Detalhada do Pedido de Venda > [BUG #487]: deve baixar lote completo de etiquetas (sem itemId) ao acionar Baixar PDF no modal no modo ALL 58ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  23:00:12
+   Duration  7.91s (environment 32%, setup 24%, import 19%, transform 13%, tests 11%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   49.77 |     48.4 |      60 |   50.47 |                   
+ ...OrderModal.tsx |   72.72 |    53.33 |   66.66 |      75 | 36-38,43-44       
+ ...rovalModal.tsx |    3.63 |        0 |       0 |    3.84 | 45-228            
+ ...elledAlert.tsx |      75 |       50 |     100 |     100 | 9                 
+ ...melineCard.tsx |     100 |       75 |     100 |     100 | 32                
+ ...tailHeader.tsx |     100 |    88.23 |     100 |     100 | ...81-186,199-204 
+ ...ummaryCard.tsx |     100 |    84.21 |     100 |     100 | 28,64             
+ OrderItemList.tsx |   66.66 |    57.89 |   66.66 |   66.66 | 13,61             
+ ...BudgetCard.tsx |     100 |       75 |     100 |     100 | 13-30             
+ ...tatusBadge.tsx |     100 |       50 |     100 |     100 | 11-12             
+ ...LabelModal.tsx |    57.5 |     43.7 |      72 |   57.52 | ...71,281,364-400 
+-------------------|---------|----------|---------|---------|-------------------
