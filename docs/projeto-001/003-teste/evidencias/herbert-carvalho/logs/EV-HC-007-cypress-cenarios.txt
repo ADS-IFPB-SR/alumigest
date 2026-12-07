@@ -1,0 +1,76 @@
+﻿
+===== frontend/cypress/e2e/budgets/budget-to-order.cy.ts =====
+describe('Testes E2E - Ciclo de Orçamentos e Conversão para Pedido (Deep Copy)', () => {
+it('deve realizar o ciclo completo de orçamentos: listar, criar e converter (Deep Copy)', () => {
+===== frontend/cypress/e2e/catalog/catalog-film.cy.ts =====
+describe('Cadastro de Película - Happy Path', () => {
+it('deve cadastrar uma película e validar sua exibição no catálogo', () => {
+===== frontend/cypress/e2e/catalog/catalog-film-details.cy.ts =====
+describe('Detalhes de Película - Happy Path', () => {
+it('deve cadastrar uma película e validar seus detalhes', () => {
+===== frontend/cypress/e2e/catalog/catalog-film-edit.cy.ts =====
+describe('Edição de Película - Happy Path', () => {
+it('deve cadastrar, editar e validar uma película', () => {
+===== frontend/cypress/e2e/catalog/catalog-film-status.cy.ts =====
+describe('Status da Película - Happy Path', () => {
+it('deve alternar o status entre ativo e inativo', () => {
+===== frontend/cypress/e2e/catalog/catalog-film-validation.cy.ts =====
+describe('Cadastro de Película - Validações', () => {
+it('deve exibir mensagens de erro ao salvar o formulário com campos obrigatórios vazios', () => {
+===== frontend/cypress/e2e/catalog/catalog-glass.cy.ts =====
+describe('Cadastro de Vidro - Happy Path', () => {
+it('deve cadastrar um vidro e validar sua exibição no catálogo', () => {
+===== frontend/cypress/e2e/catalog/catalog-glass-details.cy.ts =====
+describe('Detalhes de Vidro - Happy Path', () => {
+it('deve cadastrar um vidro e validar seus detalhes', () => {
+===== frontend/cypress/e2e/catalog/catalog-glass-edit.cy.ts =====
+describe('Edição de Vidro - Happy Path', () => {
+it('deve cadastrar, editar e validar um vidro', () => {
+===== frontend/cypress/e2e/catalog/catalog-glass-status.cy.ts =====
+describe('Status do Vidro - Happy Path', () => {
+it('deve alternar o status entre ativo e inativo', () => {
+===== frontend/cypress/e2e/catalog/catalog-glass-status-filter.cy.ts =====
+describe('Filtro de Status do Catálogo - Vidro', () => {
+it('deve filtrar corretamente entre Todos, Ativos e Inativos', () => {
+===== frontend/cypress/e2e/catalog/catalog-glass-validation.cy.ts =====
+describe('Cadastro de Vidro - Validações', () => {
+it('deve exibir mensagens de erro ao salvar o formulário com campos obrigatórios vazios', () => {
+===== frontend/cypress/e2e/catalog/catalog-hardware.cy.ts =====
+describe('Cadastro de Ferragem - Happy Path', () => {
+it('deve cadastrar uma ferragem e validar sua exibição no catálogo', () => {
+===== frontend/cypress/e2e/catalog/catalog-hardware-details.cy.ts =====
+describe('Detalhes de Ferragem - Happy Path', () => {
+it('deve cadastrar uma ferragem e validar seus detalhes', () => {
+===== frontend/cypress/e2e/catalog/catalog-hardware-edit.cy.ts =====
+describe('Edição de Ferragem - Happy Path', () => {
+it('deve cadastrar, editar e validar uma ferragem', () => {
+===== frontend/cypress/e2e/catalog/catalog-hardware-status.cy.ts =====
+describe('Status da Ferragem - Happy Path', () => {
+it('deve alternar o status entre ativo e inativo', () => {
+===== frontend/cypress/e2e/catalog/catalog-hardware-validation.cy.ts =====
+describe('Cadastro de Ferragem - Validações', () => {
+it('deve exibir mensagens de erro ao salvar o formulário com campos obrigatórios vazios', () => {
+===== frontend/cypress/e2e/catalog/catalog-navigation.cy.ts =====
+describe('Catálogo de Materiais', () => {
+it('deve carregar a tela inicial corretamente', () => {
+it('deve selecionar Vidros e abrir o modal de Novo Material', () => {
+describe('Navegação do Catálogo - Abas', () => {
+it('deve alternar corretamente entre as quatro abas do catálogo', () => {
+===== frontend/cypress/e2e/catalog/catalog-profile.cy.ts =====
+describe('Cadastro de Perfil de Alumínio - Happy Path', () => {
+it('deve cadastrar um perfil e validar sua exibição no catálogo', () => {
+===== frontend/cypress/e2e/catalog/catalog-profile-details.cy.ts =====
+describe('Detalhes de Perfil de Alumínio - Happy Path', () => {
+it('deve cadastrar um perfil e validar seus detalhes', () => {
+===== frontend/cypress/e2e/catalog/catalog-profile-edit.cy.ts =====
+describe('Edição de Perfil de Alumínio - Happy Path', () => {
+it('deve cadastrar, editar e validar um perfil de alumínio', () => {
+===== frontend/cypress/e2e/catalog/catalog-profile-status.cy.ts =====
+describe('Status do Perfil de Alumínio - Happy Path', () => {
+it('deve alternar o status entre ativo e inativo', () => {
+===== frontend/cypress/e2e/catalog/catalog-profile-status-filter.cy.ts =====
+describe('Filtro de Status - Perfis de Alumínio', () => {
+it('deve filtrar corretamente entre Todos, Ativos e Inativos', () => {
+===== frontend/cypress/e2e/catalog/catalog-profile-validation.cy.ts =====
+describe('Cadastro de Perfil de Alumínio - Validações', () => {
+it('deve exibir mensagens de erro ao salvar o formulário com campos obrigatórios vazios', () => {
