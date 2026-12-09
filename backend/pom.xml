@@ -13,7 +13,7 @@
 
     <groupId>br.edu.ifpb</groupId>
     <artifactId>alumigest</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>AlumiGest Backend</name>
     <description>API REST e Motor de Precificação do Sistema AlumiGest (IFPB / Alumiportas)</description>
 

@@ -44,7 +44,7 @@ public class OpenApiConfig {
                 **Parceiro Social:** Alumiportas
 
                 **Instituição:** Instituto Federal da Paraíba (IFPB Campus Santa Rita)""")
-            .version("v0.1.0")
+            .version("v1.0.0")
             .contact(new Contact()
                 .name("Equipe de Engenharia AlumiGest (IFPB)")
                 .url("https://github.com/ADS-IFPB-SR/alumigest"))
