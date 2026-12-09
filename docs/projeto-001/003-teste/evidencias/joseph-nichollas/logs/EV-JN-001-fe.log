@@ -1,0 +1,37 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO FRONTEND (VITEST + V8 COVERAGE)
+================================================================================
+Arquivo de Log : EV-JN-001-fe.log
+Data/Hora Real : 2026-12-05 22:57:02 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Comando        : npx vitest run src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx --reporter=verbose --coverage
+Exit Code      : 0
+================================================================================
+
+ RUN  v5.0.0 C:/Users/nicho/Downloads/AlumiGest/frontend
+      Coverage enabled with v8
+
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve renderizar o label, placeholder e a contagem de famílias existentes 90ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve renderizar singular quando houver apenas 1 família 9ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve abrir o dropdown ao focar no input e exibir as famílias 22ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve filtrar famílias conforme a digitação e chamar onChange com maiúsculas 19ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve selecionar família ao clicar em um item da lista 16ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve exibir opção de nova família e selecionar ao clicar 38ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve selecionar a primeira opção com a tecla Enter 17ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve fechar dropdown com a tecla Escape 15ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve limpar o campo ao clicar no botão ✕ 14ms
+ ✓ src/__tests__/features/catalog/FamilyAutocompleteInput.test.tsx > FamilyAutocompleteInput Component [Joseph Nichollas] > deve fechar dropdown ao clicar fora do componente 16ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  22:57:31
+   Duration  9.84s (environment 54%, setup 35%, transform 5%, tests 3%, import 2%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   94.73 |       82 |    87.5 |   94.44 |                   
+ ...pleteInput.tsx |   94.73 |       82 |    87.5 |   94.44 | 126,156           
+-------------------|---------|----------|---------|---------|-------------------

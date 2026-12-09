@@ -1,0 +1,40 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-002)
+EV-JN-002 — Cálculo Paramétrico de Perfis de Alumínio (CT-JN-002)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.budgets.calculator.ProfileQuantityCalculatorTest — 10 testes aprovados (0 failures, 0 errors, 0,514s)
+  Suite: br.edu.ifpb.alumigest.budgets.calculator.ProfileQuantityCalculatorTest (tests=10, failures=0, errors=0, skipped=0, time=0,514s)
+    [PASS] testSwing1Leaf (0,324s)
+    [PASS] testSwing2Leaf (0,003s)
+    [PASS] testSliding1Leaf (0,005s)
+    [PASS] testSliding2Leaf (0,001s)
+    [PASS] testSliding3Leaf (0,003s)
+    [PASS] testSliding4Leaf (0,001s)
+    [PASS] testDrawerAndFixedPanel (0,002s)
+    [PASS] testMaxAr1Leaf (0,004s)
+    [PASS] testTemplateTypeFromAliases (0,002s)
+    [PASS] testMultipleUnitsQuantity (0,002s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-002: Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 0,514s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.budgets.calculator.ProfileQuantityCalculator |   86/86   (100,0%) |  12/12  (100,0%) |   5/5   (100,0%) |  3/3  (100,0%)
+br.edu.ifpb.alumigest.budgets.calculator.TemplateType      |  262/264  (99,2%) |  29/30  (96,7%) |  16/20  (80,0%) |  6/6  (100,0%)
+
+Status Final: APROVADO (0 falhas / 0 erros)

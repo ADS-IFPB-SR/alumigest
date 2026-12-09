@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { renderWithProviders } from '@/test/test-utils';
+import { getStoredToken, getStoredUser } from '@/features/auth/services/authStorage';
 
 describe('Sidebar Component - [US-16.2]', () => {
   it('deve renderizar o atalho Ordens de Serviço apontando para /ordens-servico', () => {
@@ -151,10 +153,127 @@ describe('Sidebar Component - [US-46.1]', () => {
   });
 });
 
+describe('Sidebar Component - [US-48.3] Logout Real', () => {
+  it('deve limpar credenciais, cache do QueryClient e redirecionar para /login ao clicar em Sair', () => {
+    const onClose = vi.fn();
+    const { queryClient } = renderWithProviders(
+      <Routes>
+        <Route path="/orcamentos" element={<Sidebar isOpen={true} onClose={onClose} />} />
+        <Route path="/login" element={<div data-testid="login-redirect-target">Tela de Login</div>} />
+      </Routes>,
+      { route: '/orcamentos', authenticated: true }
+    );
+
+    queryClient.setQueryData(['budgets'], [{ id: 'b-1' }]);
+    const clearSpy = vi.spyOn(queryClient, 'clear');
+
+    expect(getStoredToken()).toBe('test-jwt-token');
+    expect(getStoredUser()?.name).toBe('Operador AlumiGest');
+
+    fireEvent.click(screen.getByTestId('btn-logout'));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(clearSpy).toHaveBeenCalledTimes(1);
+    expect(getStoredToken()).toBeNull();
+    expect(getStoredUser()).toBeNull();
+    expect(screen.getByTestId('login-redirect-target')).toBeInTheDocument();
+  });
+
+  it('deve suportar clique em Sair fora do AuthProvider e manter aria-label quando recolhida', () => {
+    const onClose = vi.fn();
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Routes>
+          <Route path="/orcamentos" element={<Sidebar isOpen={true} onClose={onClose} isCollapsed={true} />} />
+          <Route path="/login" element={<div data-testid="login-fallback-target">Login</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const logoutBtn = screen.getByRole('button', { name: 'Sair' });
+    expect(screen.queryByRole('button', { name: /suporte/i })).not.toBeInTheDocument();
+    expect(logoutBtn).toHaveAttribute('title', 'Sair');
+
+    fireEvent.click(logoutBtn);
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('login-fallback-target')).toBeInTheDocument();
+  });
+});
+
+describe('Sidebar Component - [US-50.4] Higienização Release 1.0', () => {
+  it('não deve exibir menus não concluídos (Dashboard, Financeiro, Estoque) nem botão Suporte', () => {
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.queryByRole('link', { name: /dashboard/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /financeiro/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^estoque$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /suporte/i })).not.toBeInTheDocument();
+  });
+
+  it('deve renderizar os 8 itens da Release 1.0 e marcar Catálogo & Estoque ativo em / e /catalogo', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+
+    const expectedRoutes = [
+      ['/orcamentos', /orçamentos/i],
+      ['/ordens-servico', /ordens de serviço/i],
+      ['/producao', /produção \(kanban\)/i],
+      ['/catalogo', /catálogo & estoque/i],
+      ['/vendas/avulsa', /venda avulsa/i],
+      ['/produtos', /produtos/i],
+      ['/clientes', /clientes/i],
+      ['/configuracoes', /configurações/i],
+    ] as const;
+
+    expect(screen.getAllByRole('link')).toHaveLength(expectedRoutes.length);
+    for (const [href, label] of expectedRoutes) {
+      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+    }
+
+    expect(screen.getByRole('link', { name: /catálogo & estoque/i }).className).toContain('bg-primary');
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/catalogo']}>
+        <Sidebar isOpen={true} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('link', { name: /catálogo & estoque/i }).className).toContain('bg-primary');
+  });
+
+  it('deve acionar onToggleCollapse e fechar pelo backdrop mobile via clique ou teclado', () => {
+    const onClose = vi.fn();
+    const onToggleCollapse = vi.fn();
+
+    render(
+      <MemoryRouter initialEntries={['/orcamentos']}>
+        <Sidebar isOpen={true} onClose={onClose} onToggleCollapse={onToggleCollapse} />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByTestId('btn-toggle-sidebar'));
+    expect(onToggleCollapse).toHaveBeenCalledTimes(1);
+
+    const backdrop = screen.getByRole('button', { name: 'Fechar menu' });
+    fireEvent.click(backdrop);
+    fireEvent.keyDown(backdrop, { key: 'Enter' });
+    fireEvent.keyDown(backdrop, { key: ' ' });
+    expect(onClose).toHaveBeenCalledTimes(3);
+  });
+});
+
 describe('Sidebar Component - [US-22.4]', () => {
   it('deve unificar Catálogo e Estoque no atalho Catálogo & Estoque apontando para /catalogo', () => {
     render(
-      <MemoryRouter initialEntries={['/dashboard']}>
+      <MemoryRouter initialEntries={['/orcamentos']}>
         <Sidebar isOpen={true} onClose={vi.fn()} />
       </MemoryRouter>
     );

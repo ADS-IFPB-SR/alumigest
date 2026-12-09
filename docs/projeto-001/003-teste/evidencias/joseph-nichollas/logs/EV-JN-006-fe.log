@@ -1,0 +1,80 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO FRONTEND (VITEST + V8 COVERAGE)
+================================================================================
+Arquivo de Log : EV-JN-006-fe.log
+Data/Hora Real : 2026-12-05 22:58:14 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Comando        : npx vitest run src/__tests__/pages/ProductionKanbanPage.test.tsx src/__tests__/features/orders/useOrders.test.tsx src/__tests__/features/orders/services/ordersApi.test.ts --reporter=verbose --coverage
+Exit Code      : 0
+================================================================================
+
+ RUN  v5.0.0 C:/Users/nicho/Downloads/AlumiGest/frontend
+      Coverage enabled with v8
+
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > downloadLabelsPdf > deve baixar as etiquetas térmicas em PDF com sucesso 34ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > downloadLabelsPdf > deve desserializar erro HTTP 422 encapsulado em Blob com a mensagem de negócio do backend 33ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > downloadLabelsPdf > deve desserializar erro HTTP 422 mesmo se o Blob tiver MIME type vazio (BUG-485) 3ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > downloadLabelsPdf > deve baixar as etiquetas térmicas em PDF enviando customLeaves via POST 11ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > getLabelsBplb > deve obter bytes BPLB via GET quando não houver customLeaves 2ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > getLabelsBplb > deve obter bytes BPLB via POST quando houver customLeaves 2ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > downloadComprovantePdf > deve baixar o comprovante do pedido com sucesso 10ms
+ ✓ src/__tests__/features/orders/services/ordersApi.test.ts > ordersApi - PDF downloads & Blob error handling (BUG-485) > downloadComprovantePdf > deve desserializar erro HTTP 404 encapsulado em Blob com a mensagem do backend 11ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useOrder deve carregar pedido por id com sucesso 116ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useCancelOrder deve chamar ordersApi.cancelOrder e mutar status 62ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useOrders deve listar pedidos paginados 59ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useConvertBudget (US-13.3) > deve converter orçamento em pedido com sucesso quando budgetId é informado no hook 74ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useConvertBudget (US-13.3) > deve permitir converter passando budgetId no payload da mutação 62ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useConvertBudget (US-13.3) > deve exibir toast de erro com mensagem da API em caso de falha 61ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useDownloadComprovantePdf (US-16.1) > deve chamar ordersApi.downloadComprovantePdf e exibir toast de sucesso 55ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useDownloadComprovantePdf (US-16.1) > deve exibir toast de erro com mensagem da API quando o download falha 64ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useDownloadLabelsPdf (US-17.4) > deve chamar ordersApi.downloadLabelsPdf e exibir toast de sucesso 72ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useDownloadLabelsPdf (US-17.4) > deve repassar itemId quando fornecido na mutação 100ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useDownloadLabelsPdf (US-17.4) > deve exibir toast de erro com mensagem da API quando o download falha 80ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > useDownloadLabelsPdf (US-17.4) > deve exibir toast genérico de fallback quando o erro não possuir mensagem estruturada 127ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > Invalidação reativa de estoque (US-21.2) > useCancelOrder deve invalidar queries de estoque ao cancelar O.S. 127ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > Invalidação reativa de estoque (US-21.2) > useUpdateOrderStatus deve invalidar queries de estoque ao concluir O.S. (COMPLETED) 158ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > Invalidação reativa de estoque (US-21.2) > useConvertBudget deve invalidar queries de estoque ao aprovar e converter orçamento em O.S. 83ms
+ ✓ src/__tests__/features/orders/useOrders.test.tsx > useOrders hooks > Invalidação reativa de estoque (US-21.2) > useUpdateOrderStatus deve invalidar queries de estoque ao avançar O.S. para WAITING_PRODUCTION 60ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve renderizar o cabeçalho, breadcrumb, métricas gerenciais, filtros e o quadro kanban 179ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve filtrar ordens em tempo real pelo código da O.S. 249ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve filtrar ordens em tempo real pelo nome do cliente 106ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve filtrar ordens pelo prazo de entrega (LATE, CRITICAL, NORMAL) 145ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve filtrar ordens por etapa de produção 126ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve resetar os filtros ao clicar no botão "Limpar" 179ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve permitir limpar apenas a busca de texto pelo botão X do input 123ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve acionar refetchKanban ao clicar no botão Atualizar 58ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve acionar window.print ao clicar em "Imprimir Fichas PCP" 53ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve navegar para /orcamentos ao clicar em "+ Nova Ordem de Serviço" 48ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve navegar para a página de detalhes da O.S. ao clicar no botão de detalhes 53ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve exibir o estado de erro e permitir tentar novamente quando houver falha na API 41ms
+ ✓ src/__tests__/pages/ProductionKanbanPage.test.tsx > ProductionKanbanPage Component (US-18.5) > deve exibir a faixa de avisos fabris no topo do Kanban quando houver insumos em falta 83ms
+
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  22:58:28
+   Duration  12.19s (environment 41%, import 19%, setup 17%, tests 11%, transform 11%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    53.5 |    41.41 |   54.16 |   55.09 |                   
+ orders/hooks      |   85.41 |    39.13 |   94.73 |   91.11 |                   
+  useOrders.ts     |   85.41 |    39.13 |   94.73 |   91.11 | 29-32             
+ orders/services   |    43.1 |    30.76 |      35 |   44.64 |                   
+  ordersApi.ts     |    43.1 |    30.76 |      35 |   44.64 | ...15,266,295-319 
+ ...ion/components |   63.35 |    52.11 |   58.53 |   64.33 |                   
+  ...ctionCard.tsx |   44.11 |    45.45 |    37.5 |   44.11 | ...95-151,211-212 
+  ...nbanBoard.tsx |   48.27 |       40 |   43.75 |   48.21 | ...11-114,175-177 
+  ...anFilters.tsx |     100 |      100 |     100 |     100 |                   
+  ...anMetrics.tsx |     100 |    86.66 |     100 |     100 | 39,88             
+  ...ertBanner.tsx |   76.19 |    48.57 |   66.66 |      80 | ...30-144,229-231 
+ production/hooks  |       0 |        0 |       0 |       0 |                   
+  ...tionKanban.ts |       0 |        0 |       0 |       0 | 15-128            
+ ...ction/services |       0 |        0 |       0 |       0 |                   
+  productionApi.ts |       0 |        0 |       0 |       0 | 14-35             
+ production/utils  |   77.77 |    57.14 |      75 |   86.36 |                   
+  deadlineUtils.ts |   83.33 |       70 |     100 |   92.85 | 22                
+  kanbanUtils.ts   |   66.66 |    45.45 |   66.66 |      75 | 72,77             
+-------------------|---------|----------|---------|---------|-------------------

@@ -1,0 +1,87 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-009)
+EV-JN-009 — Venda Avulsa de Perfil de Alumínio (CT-JN-009, CT-JN-019..026)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.partsale.calculator.AluminumProfilePartCalculatorTest — 14 testes aprovados (0 failures, 0 errors, 0,040s)
+  Suite: br.edu.ifpb.alumigest.partsale.calculator.AluminumProfilePartCalculatorTest (tests=14, failures=0, errors=0, skipped=0, time=0,040s)
+    [PASS] deveLancarExcecaoQuandoPrecoUnitarioForInvalido (0,005s)
+    [PASS] deveAceitarBarraInteiraDe6000mm (0,001s)
+    [PASS] deveLancarExcecaoQuandoRequisicaoNula (0,001s)
+    [PASS] deveRegistrarCategoriaProfile (0,002s)
+    [PASS] deveTratarFatorDePerdaNuloComoZero (0,000s)
+    [PASS] deveLancarExcecaoQuandoQuantidadeForInvalida(int)[1] (0,002s)
+    [PASS] deveLancarExcecaoQuandoQuantidadeForInvalida(int)[2] (0,001s)
+    [PASS] deveLancarExcecaoQuandoQuantidadeForInvalida(int)[3] (0,001s)
+    [PASS] deveCalcularMetragemLinearComFatorDePerda (0,000s)
+    [PASS] deveLancarExcecaoQuandoComprimentoForZeroOuNegativo(int)[1] (0,003s)
+    [PASS] deveLancarExcecaoQuandoComprimentoForZeroOuNegativo(int)[2] (0,006s)
+    [PASS] deveLancarExcecaoQuandoComprimentoForZeroOuNegativo(int)[3] (0,001s)
+    [PASS] deveLancarExcecaoQuandoComprimentoExcederLimite6000mm (0,002s)
+    [PASS] deveCalcularMetragemLinearSimplesSemPerda (0,000s)
+
+>>> Classe: br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest — 4 testes aprovados (0 failures, 0 errors, 0,040s)
+  Suite: br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest$BoundaryAndBranchCoverage (tests=1, failures=0, errors=0, skipped=0, time=0,004s)
+    [PASS] shouldRejectNullCategory (0,001s)
+  Suite: br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactoryTest$EquivalencePartitioning (tests=3, failures=0, errors=0, skipped=0, time=0,036s)
+    [PASS] shouldResolveAluminumProfileCalculator (0,000s)
+    [PASS] shouldThrowWhenCalculatorNotRegistered (0,032s)
+    [PASS] shouldResolveHardwareCalculator (0,000s)
+
+>>> Classe: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest — 25 testes aprovados (0 failures, 0 errors, 1,876s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$CalculateItemEndpoint (tests=5, failures=0, errors=0, skipped=0, time=0,501s)
+    [PASS] deveRetornar200ECalculoCorretoParaPerfilDeAluminio (0,162s)
+    [PASS] shouldCalculateHardwareItemSuccessfully (0,101s)
+    [PASS] shouldReturn400ForInvalidCalculatePayloads(String)[1] (0,071s)
+    [PASS] shouldReturn400ForInvalidCalculatePayloads(String)[2] (0,047s)
+    [PASS] shouldReturn400ForInvalidCalculatePayloads(String)[3] (0,072s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$CreateEndpoint (tests=4, failures=0, errors=0, skipped=0, time=0,474s)
+    [PASS] shouldReturn400ForInvalidCreatePayloads(String)[1] (0,144s)
+    [PASS] shouldReturn400ForInvalidCreatePayloads(String)[2] (0,106s)
+    [PASS] shouldReturn400ForInvalidCreatePayloads(String)[3] (0,107s)
+    [PASS] shouldCreatePartSaleSuccessfully (0,108s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$ExportPdfEndpoints (tests=5, failures=0, errors=0, skipped=0, time=0,330s)
+    [PASS] shouldReturn422WhenExportPdfPreviewViolatesBusinessRule (0,089s)
+    [PASS] shouldExportPdfPreviewSuccessfully (0,074s)
+    [PASS] shouldReturn400WhenExportPdfPreviewHasEmptyItems (0,081s)
+    [PASS] shouldReturn404WhenExportingPdfForNonexistentSale (0,036s)
+    [PASS] shouldExportPdfSuccessfully (0,042s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$FindAllEndpoint (tests=2, failures=0, errors=0, skipped=0, time=0,143s)
+    [PASS] shouldReturnPageOfPartSalesWithoutFilters (0,081s)
+    [PASS] shouldReturnPageWithSearchAndStatusFilters (0,061s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$FindByIdEndpoint (tests=2, failures=0, errors=0, skipped=0, time=0,110s)
+    [PASS] shouldReturn404WhenPartSaleNotFound (0,047s)
+    [PASS] shouldReturn200WithPartSaleDetails (0,054s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$GetLabelsPdfEndpoint (tests=4, failures=0, errors=0, skipped=0, time=0,157s)
+    [PASS] shouldReturnLabelsPdfSuccessfully (0,065s)
+    [PASS] shouldReturn422WhenPartSaleCanceledForLabelsPdf (0,031s)
+    [PASS] shouldReturn404WhenPartSaleNotFoundForLabelsPdf (0,029s)
+    [PASS] shouldReturnLabelsPdfSuccessfullyWithItemId (0,026s)
+  Suite: br.edu.ifpb.alumigest.partsale.controller.PartSaleControllerTest$UpdateStatusEndpoint (tests=3, failures=0, errors=0, skipped=0, time=0,161s)
+    [PASS] shouldReturn400WhenStatusIsNull (0,050s)
+    [PASS] shouldReturn404WhenSaleToUpdateNotFound (0,038s)
+    [PASS] shouldUpdateStatusSuccessfully (0,068s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-009: Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 1,956s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.partsale.calculator.AluminumProfilePartCalculator |  123/123  (100,0%) |  25/25  (100,0%) |  16/20  (80,0%) |  4/4  (100,0%)
+br.edu.ifpb.alumigest.partsale.calculator.PartCalculatorFactory |   36/36   (100,0%) |  10/10  (100,0%) |   4/4   (100,0%) |  2/2  (100,0%)
+br.edu.ifpb.alumigest.partsale.controller.PartSaleController |  165/165  (100,0%) |  45/45  (100,0%) |   3/4   (75,0%) | 12/12 (100,0%)
+
+Status Final: APROVADO (0 falhas / 0 erros)

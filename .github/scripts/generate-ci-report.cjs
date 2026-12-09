@@ -662,6 +662,7 @@ module.exports = async function ({ github, context, core }) {
     if (e2eModules) {
       // Formato esperado: "budgets:success,catalog:success,orders:failure,customers:success,part-sales:success"
       const moduleNames = {
+        'auth': 'Autenticação JWT',
         'budgets': 'Orçamentos',
         'catalog': 'Catálogo',
         'orders': 'Pedidos & Produção',

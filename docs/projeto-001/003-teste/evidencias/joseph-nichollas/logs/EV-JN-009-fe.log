@@ -1,0 +1,73 @@
+================================================================================
+ALUMIGEST — EVIDÊNCIA REAL DE EXECUÇÃO FRONTEND (VITEST + V8 COVERAGE)
+================================================================================
+Arquivo de Log : EV-JN-009-fe.log
+Data/Hora Real : 2026-12-05 22:58:40 -03:00
+Branch / Commit: docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Diretório      : frontend/
+Comando        : npx vitest run src/__tests__/features/part-sales/PartSaleForm.test.tsx src/__tests__/features/part-sales/AluminumItemFields.test.tsx --reporter=verbose --coverage
+Exit Code      : 0
+================================================================================
+
+ RUN  v5.0.0 C:/Users/nicho/Downloads/AlumiGest/frontend
+      Coverage enabled with v8
+
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve renderizar o badge de identificação visual âmbar "Metro Linear (m)" 70ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve renderizar os campos de comprimento e quantidade, e NÃO conter campo de largura 14ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve chamar onLengthChange ao digitar novo comprimento em milímetros 19ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve chamar onQuantityChange ao alterar a quantidade de barras 11ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve exibir mensagem de validação quando o comprimento exceder 6000 mm (barra industrial) 9ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve exibir mensagem de validação quando o comprimento for zero ou negativo 5ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve renderizar o painel de metragem faturada calculada e subtotal em moeda BRL 56ms
+ ✓ src/__tests__/features/part-sales/AluminumItemFields.test.tsx > AluminumItemFields Component (US-46.2) > deve desabilitar os inputs quando a prop disabled for true 11ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve renderizar o cabeçalho, campos de perfil de alumínio e resumo inicial 269ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve adicionar um item de perfil de alumínio à tabela e atualizar o resumo financeiro 438ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve impedir inserção caso o material não seja selecionado (Critério 4) 221ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve permitir remover um item inserido e recalcular o resumo 265ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve abater o desconto informado do valor total da venda 176ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve permitir adicionar item de ferragem por unidade (US-46.1) 282ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve salvar a venda avulsa e exibir o código gerado enviando o materialId real 372ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > [Transição de Estados - Critério 5] deve resetar a seleção do material ao alternar a categoria principal 277ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve abrir e fechar os modais de exportação de PDF e etiquetas térmicas 509ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve exibir alerta visual de item pendente quando material é selecionado mas ainda não foi inserido na venda 112ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve exibir painel de cálculo em tempo real para item de ferragem (HARDWARE) 219ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve calcular 1 metro de alumínio a R$ 80,00 exatamente como R$ 80,00 (perda inclusa no preço) 408ms
+node.exe : stderr | src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & 
+US-46.5) > deve exibir toast de erro ao falhar no download de PDF prévio e reabilitar o botão
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | src/__...bilitar o botão:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Erro ao gerar/baixar PDF da venda avulsa: Error: Falha de rede
+    at C:/Users/nicho/Downloads/AlumiGest/frontend/src/__tests__/features/part-sales/PartSaleForm.test.tsx:371:69
+    at file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:1628:35
+    at file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:2783:26
+    at file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3319:20
+    at new Promise (<anonymous>)
+    at runWithCancel 
+(file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3314:10)
+    at file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3299:20
+    at new Promise (<anonymous>)
+    at runWithTimeout 
+(file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3257:10)
+    at file:///C:/Users/nicho/Downloads/AlumiGest/frontend/node_modules/vitest/dist/chunks/run.CQOUYP-x.js:3876:64
+
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve exibir erro específico se usuário tentar salvar a venda com material configurado sem clicar em inserir 160ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve exibir toast de erro ao falhar no download de PDF prévio e reabilitar o botão 276ms
+ ✓ src/__tests__/features/part-sales/PartSaleForm.test.tsx > PartSaleForm Component (US-46.2 & US-46.5) > deve chamar partSaleApi.downloadPdf com id e código quando a venda já tiver sido salva 424ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  22:58:49
+   Duration  12.86s (environment 31%, tests 26%, setup 23%, import 12%, transform 6%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   66.98 |    62.13 |   70.58 |   69.33 |                   
+ ...ItemFields.tsx |   94.44 |    80.95 |     100 |   94.44 | 27                
+ PartSaleForm.tsx  |   65.31 |    59.45 |   68.25 |   67.65 | ...7-718,807,1063 
+-------------------|---------|----------|---------|---------|-------------------

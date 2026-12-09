@@ -6,6 +6,81 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ---
 
+## [1.0.0] - 2026-12-09 — Release Oficial de Produção (Baseline B-ALG-v1.0.0-S10-01)
+
+Primeira versão oficial de produção do **AlumiGest ERP**, consolidando as 10 Sprints de engenharia para o parceiro social **Alumiportas** (Santa Rita - PB) no contexto do **IFPB Campus Santa Rita**, fechando o versionamento SemVer `1.0.0` (Backend, Frontend, OpenAPI e endpoint `/api/v1/health`) e sincronizando a ancestralidade `main` (`96b02ef6`).
+
+### ✨ Adicionado (Added)
+- **Autenticação JWT de Operador Único (US-48 / Issue #610 / PRs #623, #626, #627, #636):**
+  - Migration Flyway `V28__create_users_schema.sql` com usuário operador e credenciais protegidas via BCrypt.
+  - Spring Security 6 stateless com emissão e validação de tokens JWT HS256 (expiração de 8h), restrição do contrato OpenAPI/Swagger em perfil `prod` (`OPENAPI_PUBLIC_ACCESS=false`) e proteção global de rotas da API.
+  - Interface de login (`LoginPage`) em Material Design 3 (Light/Dark) sem auto-cadastro público, guarda `ProtectedRoute` e fluxo de logout no frontend.
+- **Alteração de Senha da Conta Autenticada (US-49 / Issue #611 / PRs #630, #634, #637):**
+  - Endpoint `PUT /api/v1/auth/password` com validação de senha atual, verificação de limite de 72 bytes UTF-8 do BCrypt e invalidação de tokens emitidos anteriormente à troca.
+  - Seção de Segurança da Conta em `/configuracoes` com feedback reativo de validação sem perda de sessão em respostas `400`/`422`.
+- **Configurações Institucionais e Identidade Dinâmica em PDFs (US-50 / Issue #612 / PRs #625, #628, #631, #635, #638):**
+  - Migration Flyway `V29__create_company_settings_schema.sql` em modelo singleton persistindo razão social, nome fantasia, CNPJ, telefone, e-mail, endereço e rodapé institucional.
+  - Tela `/configuracoes` com pré-visualização de cabeçalho A4 e logotipo oficial (`logo-alumiportas.png`), além de higienização da Sidebar e Topbar.
+  - Injeção dinâmica dos dados da empresa nos 5 geradores PDF/térmicos (Orçamento Comercial, Ficha Técnica de Oficina, Comprovante de O.S., Recibo de Venda Avulsa e Etiqueta Térmica).
+- **Dossiê de Evidências Reais (PR #639):**
+  - Consolidação das evidências `EV-JN-001` a `EV-JN-012` em `develop`.
+
+### 🔄 Modificado (Changed)
+- **Versionamento SemVer `1.0.0`:** Atualização sincronizada da versão de release em `backend/pom.xml`, `HealthController` (`/api/v1/health`), `OpenApiConfig` (`v1.0.0`), `frontend/package.json` e `frontend/package-lock.json`.
+
+### 🧪 Pirâmide de Testes e Qualidade (`B-ALG-v1.0.0-S10-01`)
+- **Backend:** `1.437` testes unitários e de integração aprovados (JUnit 5 / JaCoCo / Checkstyle / SonarQube).
+- **Frontend:** `1.252` testes automatizados aprovados (Vitest / V8 / Oxlint / SonarQube).
+- **End-to-End:** `6` suítes Cypress E2E (`Autenticação JWT`, `Orçamentos`, `Catálogo & Estoque`, `Pedidos & Produção`, `Clientes Hub 360°`, `Venda Avulsa`).
+
+---
+
+## [0.9.0] - 2026-12-03 — Baseline Sprint 09: Estoque Make-to-Order & Kardex (PR #632)
+
+### ✨ Adicionado (Added)
+- **Reserva e Baixa Make-to-Order de Estoque (US-21 / PR #608):**
+  - Migrations Flyway `V26__create_stock_schema.sql` e `V27__add_supplier_and_provision_stock_items.sql`.
+  - Motor de reserva automática de insumos na conversão de O.S., baixa física na conclusão, estorno em cancelamentos, bloqueio de saldo negativo (`RN-03`) e registro de entradas manuais/perdas.
+- **Posição de Estoque & Auditoria Kardex (US-22 / PRs #601, #603, #605, #607, #622, #624):**
+  - Saldos e badges de alerta no catálogo (`StockAlertBadge`), gaveta de auditoria Kardex imutável (`KardexDrawer`), entrada de compras com auto-provisionamento e avisos de estoque no Kanban de Produção.
+
+---
+
+## [0.8.0] - 2026-11-21 — Baseline Sprint 08: Venda Avulsa de Partes & Central 360° do Cliente (PR #570)
+
+### ✨ Adicionado (Added)
+- **Módulo de Venda Avulsa de Partes (US-46 / PRs #538, #542, #543, #549, #561, #564, #565):**
+  - Migrations Flyway `V23__create_part_sales_schema.sql` e `V24__seed_default_walk_in_client.sql` com cliente balcão padrão.
+  - Venda direta de ferragens por unidade, perfis de alumínio por metro linear, vidros e películas, com emissão de recibo PDF e etiquetas térmicas.
+- **Central 360° do Cliente (US-47 / PRs #545, #552, #553, #559, #560, #563, #567):**
+  - Hub unificado do cliente com KPIs, gestão de orçamentos, detalhamento de O.S., edição cadastral, impressão de ficha técnica A4 e etiquetas térmicas.
+
+---
+
+## [0.7.0] - 2026-10-27 — Baseline Sprint 07: Etiquetas Térmicas & Kanban de Produção (PR #535)
+
+### ✨ Adicionado (Added)
+- **Emissão de Etiquetas Térmicas de Identificação (US-17 / PRs #494, #495, #497, #506, #509, #541):**
+  - Geração de etiquetas térmicas `100×60mm` (Elgin L42 / BPLB) com numeração sequencial por folha/peça, filtros de impressão e bloqueio para ordens canceladas.
+- **Painel Kanban de Produção Fabril (US-18 / PRs #505, #507, #512, #520, #521, #523, #539, #540, #544):**
+  - Quadro Kanban interativo com transição de estágios de produção (Migration `V25__set_default_order_status_created.sql`), métricas operacionais, drag-and-drop e avanço rápido em dispositivos móveis.
+
+---
+
+## [0.6.0] - 2026-10-13 — Baseline Sprint 06: Ordens de Serviço, Snapshot Imutável & Comprovante PDF (PR #460)
+
+### ✨ Adicionado (Added)
+- **Conversão de Orçamento em Ordem de Serviço (US-13):**
+  - Migrations Flyway `V19__create_orders_schema.sql`, `V20__migrate_order_codes_ped_to_os.sql` e `V22__add_valor_mao_de_obra_to_orders.sql` consolidando o ciclo de O.S. (`OS-*`).
+- **Snapshot Imutável de Esquadrias e Custos (US-14):**
+  - Congelamento integral de especificações técnicas, componentes e preços na conversão da O.S., garantindo blindagem contra reajustes posteriores no catálogo.
+- **Cancelamento Controlado e Reconversão (US-15):**
+  - Fluxo de cancelamento de O.S. com rastreabilidade de status e possibilidade de reconversão de orçamento aprovado (Migration `V21__allow_reconversion_after_cancelled_order.sql`).
+- **Emissão de Comprovante de O.S. em PDF (US-16):**
+  - Geração de comprovante formal de Ordem de Serviço em PDF A4 integrado à interface de listagem e detalhamento.
+
+---
+
 ## [0.5.0] - 2026-09-28 — Baseline Sprint 05: Orçamentos em PDF Comercial e Técnico de Oficina (B-ALG-v0.5.0-S05-01)
 
 ### ✨ Entregas Concluídas na Sprint 05

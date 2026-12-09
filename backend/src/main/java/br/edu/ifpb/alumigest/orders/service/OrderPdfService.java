@@ -1,7 +1,8 @@
 package br.edu.ifpb.alumigest.orders.service;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
 import br.edu.ifpb.alumigest.common.exception.BusinessException;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.domain.Order;
 import br.edu.ifpb.alumigest.orders.domain.OrderItem;
 import br.edu.ifpb.alumigest.orders.service.pdf.OrderPdfPageEvent;
@@ -11,7 +12,6 @@ import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
 import com.lowagie.text.FontFactory;
-import com.lowagie.text.Image;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
@@ -28,7 +28,6 @@ import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.net.URL;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -67,10 +66,17 @@ public class OrderPdfService {
 
     private static final String NAO_INFORMADO = "Não informado";
 
-    private final CompanyProperties companyProps;
+    private final CompanySettingsQueryPort companySettingsQueryPort;
 
-    public OrderPdfService(CompanyProperties companyProps) {
-        this.companyProps = companyProps;
+    /**
+     * Constrói o serviço injetando a porta de consulta dos dados institucionais.
+     *
+     * @param companySettingsQueryPort porta de consulta de branding da empresa
+     */
+    public OrderPdfService(CompanySettingsQueryPort companySettingsQueryPort) {
+        this.companySettingsQueryPort = Objects.requireNonNull(
+                companySettingsQueryPort,
+                "A porta de consulta de configurações da empresa não pode ser nula.");
     }
 
     /**
@@ -81,18 +87,22 @@ public class OrderPdfService {
      * @return array de bytes contendo o arquivo PDF válido
      */
     public byte[] gerarComprovante(Order order) {
-        Objects.requireNonNull(order, "O pedido não pode ser nulo para geração do comprovante PDF.");
+        Objects.requireNonNull(
+                order, "O pedido não pode ser nulo para geração do comprovante PDF.");
+        CompanyBranding branding = OrderPdfPageEvent.resolveSafeBranding(companySettingsQueryPort);
 
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             try (Document document = new Document(PageSize.A4, 36, 36, 54, 54)) {
                 PdfWriter writer = PdfWriter.getInstance(document, outputStream);
                 String nomeCliente = order.getClienteNome() != null ? order.getClienteNome() : "";
                 OrderPdfPageEvent pageEvent = new OrderPdfPageEvent(
-                        order.getCodigo(), nomeCliente, companyProps.getRazaoSocial());
+                        order.getCodigo(),
+                        nomeCliente,
+                        OrderPdfPageEvent.resolveCompanyLegalName(branding));
                 writer.setPageEvent(pageEvent);
                 document.open();
 
-                adicionarCabecalho(document, order);
+                adicionarCabecalho(document, order, branding);
                 document.add(espacamento(8f));
 
                 adicionarDadosPedido(document, order);
@@ -111,7 +121,7 @@ public class OrderPdfService {
                     adicionarCondicoesComerciais(document, order);
                 }
 
-                adicionarBlocoAssinaturas(document);
+                adicionarBlocoAssinaturas(document, branding);
             }
             return outputStream.toByteArray();
 
@@ -125,7 +135,8 @@ public class OrderPdfService {
     // Seção: Cabeçalho institucional
     // =========================================================================
 
-    private void adicionarCabecalho(Document document, Order order) throws DocumentException {
+    private void adicionarCabecalho(
+            Document document, Order order, CompanyBranding branding) throws DocumentException {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
 
@@ -133,20 +144,8 @@ public class OrderPdfService {
         PdfPCell cellLogo = new PdfPCell();
         cellLogo.setBorder(Rectangle.NO_BORDER);
         cellLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
-
-        URL logoUrl = getClass().getResource("/static/logo-alumiportas.png");
-        if (logoUrl != null) {
-            try {
-                Image logo = Image.getInstance(logoUrl);
-                logo.scaleToFit(120, 50);
-                cellLogo.addElement(logo);
-            } catch (Exception e) {
-                log.warn("Falha ao carregar logo ({}), utilizando razão social como fallback", e.getMessage());
-                cellLogo.addElement(new Paragraph(companyProps.getRazaoSocial(), FONTE_TITULO));
-            }
-        } else {
-            cellLogo.addElement(new Paragraph(companyProps.getRazaoSocial(), FONTE_TITULO));
-        }
+        OrderPdfPageEvent.populateLogoCell(
+                cellLogo, getClass(), branding, FONTE_TITULO, log);
         table.addCell(cellLogo);
 
         // Célula título do documento (direita)
@@ -170,15 +169,8 @@ public class OrderPdfService {
         PdfPCell cellDadosEmpresa = new PdfPCell();
         cellDadosEmpresa.setBorder(Rectangle.NO_BORDER);
         cellDadosEmpresa.setPaddingTop(respiroSuperior);
-
-        String cnpjIe = "CNPJ: " + companyProps.getCnpj();
-        if (companyProps.getInscricaoEstadual() != null && !companyProps.getInscricaoEstadual().isBlank()) {
-            cnpjIe += " - IE: " + companyProps.getInscricaoEstadual();
-        }
-        cellDadosEmpresa.addElement(new Phrase(cnpjIe + "\n", FONTE_DADOS_EMPRESA));
-        cellDadosEmpresa.addElement(new Phrase(companyProps.getEndereco() + "\n", FONTE_DADOS_EMPRESA));
-        cellDadosEmpresa.addElement(new Phrase(companyProps.getCidadeUf() + "\n", FONTE_DADOS_EMPRESA));
-        cellDadosEmpresa.addElement(new Phrase("Fone: " + companyProps.getTelefone() + "\n", FONTE_DADOS_EMPRESA));
+        OrderPdfPageEvent.populateCompanyDetailsCell(
+                cellDadosEmpresa, branding, FONTE_NEGRITO, FONTE_DADOS_EMPRESA);
         table.addCell(cellDadosEmpresa);
 
         PdfPCell cellMetadados = new PdfPCell();
@@ -528,7 +520,8 @@ public class OrderPdfService {
     // Seção: Assinaturas Formais (Cenário 2 da US-16)
     // =========================================================================
 
-    private void adicionarBlocoAssinaturas(Document document) throws DocumentException {
+    private void adicionarBlocoAssinaturas(
+            Document document, CompanyBranding branding) throws DocumentException {
         document.add(espacamento(25f));
 
         PdfPTable table = new PdfPTable(3);
@@ -567,7 +560,8 @@ public class OrderPdfService {
         cellEmpresa.setPaddingTop(6f);
         cellEmpresa.setHorizontalAlignment(Element.ALIGN_CENTER);
 
-        Paragraph pNomeEmpresa = new Paragraph(companyProps.getRazaoSocial(), FONTE_NEGRITO);
+        Paragraph pNomeEmpresa = new Paragraph(
+                OrderPdfPageEvent.resolveSignatureCompanyName(branding), FONTE_NEGRITO);
         pNomeEmpresa.setAlignment(Element.ALIGN_CENTER);
         cellEmpresa.addElement(pNomeEmpresa);
 

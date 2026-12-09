@@ -175,12 +175,12 @@ export const ProductionKanbanBoard: React.FC<ProductionKanbanBoardProps> = ({
             onDragOver={(e) => handleDragOver(e, column.id)}
             onDragLeave={handleDragLeave}
             onDrop={(e) => handleDrop(e, column.id)}
-            className={`bg-surface-container rounded-2xl border border-outline-variant p-3.5 sm:p-4 flex flex-col min-h-0 shadow-xs transition-all duration-200 ${
+            className={`bg-surface-container rounded-2xl border border-outline-variant p-3 flex flex-col min-h-0 shadow-xs transition-all duration-200 ${
               isTarget ? 'bg-primary-container/20 ring-2 ring-primary border-dashed border-primary' : ''
             }`}
           >
             {/* Cabeçalho da Coluna com Fundo Contrastante e Bordas Visíveis */}
-            <header className="flex-none flex items-center justify-between pb-3 border-b border-outline-variant mb-3">
+            <header className="flex-none flex items-center justify-between pb-2.5 border-b border-outline-variant mb-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className={`w-3.5 h-3.5 rounded-full shrink-0 shadow-2xs ${dotColor}`}></span>
                 <div className="min-w-0">

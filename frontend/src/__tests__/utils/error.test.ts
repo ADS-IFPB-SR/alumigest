@@ -83,5 +83,39 @@ describe('parseApiError Utility', () => {
       expect(parseApiError(null, 'Erro customizado')).toBe('Erro customizado');
       expect(parseApiError(undefined)).toBe('Ocorreu um erro na requisição');
     });
+
+    it('Regra 9: AxiosError com validationErrors (GlobalExceptionHandler) deve agregar todas as mensagens únicas', () => {
+      const axiosError = new AxiosError('Bad Request');
+      axiosError.response = {
+        status: 400,
+        data: {
+          message: 'Erro de validação nos campos informados',
+          validationErrors: [
+            { field: 'companyName', message: 'A razão social deve ter entre 2 e 150 caracteres' },
+            { field: 'cnpj', message: 'CNPJ inválido' },
+            { field: 'cnpj', message: 'CNPJ inválido' },
+            { field: 'email', message: '   ' },
+          ],
+        },
+      } as AxiosResponse;
+
+      expect(parseApiError(axiosError)).toBe(
+        'A razão social deve ter entre 2 e 150 caracteres; CNPJ inválido'
+      );
+    });
+
+    it('Regra 10: AxiosError com validationErrors vazio ou objeto axios-like deve fazer fallback para message', () => {
+      const axiosLikeError = {
+        response: {
+          status: 400,
+          data: {
+            message: 'Erro de validação nos campos informados',
+            validationErrors: [],
+          },
+        },
+      };
+
+      expect(parseApiError(axiosLikeError)).toBe('Erro de validação nos campos informados');
+    });
   });
 });

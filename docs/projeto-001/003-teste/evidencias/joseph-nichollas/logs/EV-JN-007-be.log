@@ -1,0 +1,53 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-007)
+EV-JN-007 — Central 360° do Cliente Backend (CT-JN-007)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.clients.service.ClientHubServiceTest — 7 testes aprovados (0 failures, 0 errors, 0,562s)
+  Suite: br.edu.ifpb.alumigest.clients.service.ClientHubServiceTest (tests=7, failures=0, errors=0, skipped=0, time=0,562s)
+    [PASS] getClientBudgets_ShouldReturnPageOfBudgets (0,502s)
+    [PASS] getClientBudgets_ShouldThrowException_WhenClientNotFound (0,015s)
+    [PASS] getClientDashboard_ShouldReturnZeroKpis_WhenNoOrdersOrBudgets (0,011s)
+    [PASS] getClientDashboard_ShouldReturnDashboardWithAggregatedKpis (0,005s)
+    [PASS] getClientDashboard_ShouldThrowException_WhenClientNotFound (0,005s)
+    [PASS] getClientOrders_ShouldThrowException_WhenClientNotFound (0,006s)
+    [PASS] getClientOrders_ShouldReturnOrdersWithItems (0,008s)
+
+>>> Classe: br.edu.ifpb.alumigest.clients.controller.ClientHubControllerTest — 6 testes aprovados (0 failures, 0 errors, 0,357s)
+  Suite: br.edu.ifpb.alumigest.clients.controller.ClientHubControllerTest (tests=6, failures=0, errors=0, skipped=0, time=0,357s)
+    [PASS] getBudgets_ShouldReturn200_WhenClientExists (0,172s)
+    [PASS] getDashboard_ShouldReturn404_WhenClientNotFound (0,046s)
+    [PASS] getDashboard_ShouldSupportV1ClientsRoute (0,029s)
+    [PASS] getOrders_ShouldReturn404_WhenClientNotFound (0,025s)
+    [PASS] getDashboard_ShouldReturn200_WhenClientExists (0,035s)
+    [PASS] getOrders_ShouldReturn200_WithOrdersAndItems (0,041s)
+
+>>> Classe: br.edu.ifpb.alumigest.clients.controller.ClientHubControllerIntegrationTest — 4 testes aprovados (0 failures, 0 errors, 0,717s)
+  Suite: br.edu.ifpb.alumigest.clients.controller.ClientHubControllerIntegrationTest (tests=4, failures=0, errors=0, skipped=0, time=0,717s)
+    [PASS] shouldReturn404WhenClientNotFound (0,054s)
+    [PASS] shouldReturnClientOrdersWithItemsAndMeasures (0,162s)
+    [PASS] shouldReturnPaginatedBudgets (0,078s)
+    [PASS] shouldReturnDashboardWithAggregatedKpis (0,111s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-007: Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 1,636s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.clients.service.ClientHubService     |  209/215  (97,2%) |  63/63  (100,0%) |   8/14  (57,1%) |  9/9  (100,0%)
+br.edu.ifpb.alumigest.clients.controller.ClientHubController |   31/31   (100,0%) |   9/9   (100,0%) |   0/0   (  N/A) |  4/4  (100,0%)
+
+Status Final: APROVADO (0 falhas / 0 erros)

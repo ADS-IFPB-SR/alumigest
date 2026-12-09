@@ -1,6 +1,7 @@
 package br.edu.ifpb.alumigest.orders.service;
 
-import br.edu.ifpb.alumigest.budgets.config.CompanyProperties;
+import br.edu.ifpb.alumigest.common.port.CompanyBranding;
+import br.edu.ifpb.alumigest.common.port.CompanySettingsQueryPort;
 import br.edu.ifpb.alumigest.orders.domain.ApprovalChannel;
 import br.edu.ifpb.alumigest.orders.domain.Order;
 import br.edu.ifpb.alumigest.orders.domain.OrderItem;
@@ -19,27 +20,37 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
  * Testes unitários para {@link OrderPdfService}.
- * US-16.1 — Comprovante de Pedido de Venda em PDF (#364).
+ * US-16.1 — Comprovante de Pedido de Venda em PDF (#364) e US-50.3 — Cabeçalho Dinâmico (#620).
  */
-@DisplayName("OrderPdfService - Testes de Geração do Comprovante PDF [US-16.1]")
+@DisplayName("OrderPdfService - Testes de Geração do Comprovante PDF [US-16.1 / US-50.3]")
 class OrderPdfServiceTest {
 
     private OrderPdfService orderPdfService;
-    private CompanyProperties companyProps;
+    private CompanySettingsQueryPort companySettingsQueryPort;
+    private CompanyBranding defaultBranding;
 
     @BeforeEach
     void setUp() {
-        companyProps = new CompanyProperties();
-        companyProps.setRazaoSocial("Alumiportas LTDA");
-        companyProps.setCnpj("00.000.000/0001-99");
-        companyProps.setInscricaoEstadual("12345678-9");
-        companyProps.setTelefone("(83) 98888-7777");
-        companyProps.setEndereco("Rua das Esquadrias, 100 - Distrito Industrial");
-        companyProps.setCidadeUf("Sousa - PB");
-        orderPdfService = new OrderPdfService(companyProps);
+        companySettingsQueryPort = mock(CompanySettingsQueryPort.class);
+        defaultBranding = new CompanyBranding(
+                "Alumiportas LTDA",
+                "Alumiportas Esquadrias",
+                "00.000.000/0001-99",
+                "12345678-9",
+                "(83) 98888-7777",
+                "contato@alumiportas.com.br",
+                "58800-000",
+                "Rua das Esquadrias, 100 - Distrito Industrial",
+                "Sousa - PB");
+        when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(defaultBranding);
+        orderPdfService = new OrderPdfService(companySettingsQueryPort);
     }
 
     private Order criarPedidoPadrao() {
@@ -223,7 +234,7 @@ class OrderPdfServiceTest {
                         .contains("Confirmo as medidas e especificações acima");
                 assertThat(streamsConteudo)
                         .as("Deve conter a identificação da empresa para assinatura")
-                        .contains(companyProps.getRazaoSocial());
+                        .contains(defaultBranding.companyName());
                 assertThat(streamsConteudo)
                         .as("Deve conter o cargo do responsável pela empresa")
                         .contains("Vendedor / Responsável Técnico");
@@ -412,6 +423,151 @@ class OrderPdfServiceTest {
     }
 
     // =========================================================================
+    // 4. Cabeçalho institucional dinâmico (US-50.3)
+    // =========================================================================
+
+    @Nested
+    @DisplayName("4. Cabeçalho institucional dinâmico via CompanySettingsQueryPort [US-50.3]")
+    class CabecalhoInstitucionalDinamico {
+
+        @Test
+        @DisplayName("Partição de Equivalência: Deve refletir atualização dinâmica de CompanyBranding preservando snapshot comercial")
+        void deveRefletirAtualizacaoDinamicaDeBrandingPreservandoSnapshotDoPedido() throws IOException {
+            Order order = criarPedidoPadrao();
+
+            byte[] primeiroPdf = orderPdfService.gerarComprovante(order);
+            try (PdfReader reader = new PdfReader(primeiroPdf)) {
+                String textoPrimeiroPdf = extrairStreamsDeTexto(reader);
+                assertThat(textoPrimeiroPdf)
+                        .contains("Alumiportas LTDA")
+                        .contains("Alumiportas Esquadrias")
+                        .contains("00.000.000/0001-99")
+                        .contains("12345678-9")
+                        .contains("58800-000")
+                        .contains("contato@alumiportas.com.br");
+            }
+
+            CompanyBranding brandingAtualizado = new CompanyBranding(
+                    "Vidraçaria Nova Era LTDA",
+                    "Nova Era Alumínios",
+                    "12.345.678/0001-90",
+                    "ISENTO",
+                    "(83) 99999-1234",
+                    "comercial@novaera.com.br",
+                    "58000-100",
+                    "Av. Epitácio Pessoa, 200 - Tambauzinho",
+                    "João Pessoa - PB");
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(brandingAtualizado);
+
+            byte[] segundoPdf = orderPdfService.gerarComprovante(order);
+            try (PdfReader reader = new PdfReader(segundoPdf)) {
+                String textoSegundoPdf = extrairStreamsDeTexto(reader);
+                assertThat(textoSegundoPdf)
+                        .contains("Vidraçaria Nova Era LTDA")
+                        .contains("Nova Era Alumínios")
+                        .contains("12.345.678/0001-90")
+                        .contains("IE: ISENTO")
+                        .contains("(83) 99999-1234")
+                        .contains("comercial@novaera.com.br")
+                        .contains("CEP 58000-100")
+                        .contains("Av. Epitácio Pessoa, 200 - Tambauzinho")
+                        .contains("João Pessoa - PB")
+                        .contains("PED-2026-0001")
+                        .contains("Porta de Correr Alumínio 2 Folhas")
+                        .doesNotContain("Alumiportas LTDA")
+                        .doesNotContain("00.000.000/0001-99");
+            }
+
+            verify(companySettingsQueryPort, times(2)).getEffectiveBranding();
+        }
+
+        @Test
+        @DisplayName("Tabela de Decisão: Deve omitir campos opcionais nulos ou em branco sem renderizar 'null' no PDF")
+        void deveOmitirCamposOpcionaisNulosOuEmBrancoSemRenderizarNull() throws IOException {
+            CompanyBranding brandingSemOpcionais = new CompanyBranding(
+                    "Esquadrias Essenciais LTDA",
+                    null,
+                    "11.111.111/0001-11",
+                    "   ",
+                    "(83) 3521-1111",
+                    "",
+                    null,
+                    "Rua Projetada, 10",
+                    "Patos - PB");
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(brandingSemOpcionais);
+
+            byte[] pdfBytes = orderPdfService.gerarComprovante(criarPedidoPadrao());
+
+            assertThat(pdfBytes).isNotEmpty();
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                String texto = extrairStreamsDeTexto(reader);
+                assertThat(texto)
+                        .contains("Esquadrias Essenciais LTDA")
+                        .contains("CNPJ: 11.111.111/0001-11")
+                        .contains("Rua Projetada, 10")
+                        .contains("Patos - PB")
+                        .contains("Fone: (83) 3521-1111")
+                        .doesNotContain("null")
+                        .doesNotContain("IE:")
+                        .doesNotContain("CEP")
+                        .doesNotContain("E-mail:");
+            }
+        }
+
+        @Test
+        @DisplayName("Análise de Valor Limite: Deve suportar campos institucionais ausentes em documento multi-página sem falhar")
+        void deveSuportarCamposInstitucionaisAusentesEmDocumentoMultiPagina() throws IOException {
+            CompanyBranding brandingVazio = new CompanyBranding(
+                    null, " ", null, null, null, null, null, null, null);
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(brandingVazio);
+
+            Order order = criarPedidoPadrao();
+            for (int i = 2; i <= 15; i++) {
+                order.addItem(OrderItem.builder()
+                        .id(UUID.randomUUID())
+                        .descricao("Janela de Correr Linha Suprema #" + i)
+                        .larguraMm(1500)
+                        .alturaMm(1200)
+                        .quantidade(1)
+                        .valorUnitario(new BigDecimal("1000.00"))
+                        .valorTotal(new BigDecimal("1000.00"))
+                        .ordem(i)
+                        .build());
+            }
+
+            byte[] pdfBytes = orderPdfService.gerarComprovante(order);
+
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                assertThat(reader.getNumberOfPages()).isGreaterThan(1);
+                String texto = extrairStreamsDeTexto(reader);
+                assertThat(texto)
+                        .contains("Comprovante Oficial de Venda")
+                        .doesNotContain("null");
+            }
+        }
+
+        @Test
+        @DisplayName("Análise de Valor Limite: Deve aplicar fallback seguro quando getEffectiveBranding retornar nulo")
+        void deveAplicarFallbackSeguroQuandoGetEffectiveBrandingRetornarNulo() throws IOException {
+            when(companySettingsQueryPort.getEffectiveBranding()).thenReturn(null);
+
+            byte[] pdfBytes = orderPdfService.gerarComprovante(criarPedidoPadrao());
+
+            assertThat(pdfBytes).isNotEmpty();
+            try (PdfReader reader = new PdfReader(pdfBytes)) {
+                String texto = extrairStreamsDeTexto(reader);
+                assertThat(texto)
+                        .contains("PED-2026-0001")
+                        .contains("Comprovante Oficial de Venda")
+                        .contains("Empresa")
+                        .doesNotContain("null")
+                        .doesNotContain("CNPJ:")
+                        .doesNotContain("Fone:");
+            }
+        }
+    }
+
+    // =========================================================================
     // Utilitário de extração de texto do PDF (padrão BudgetPdfServiceTest)
     // =========================================================================
 
@@ -428,7 +584,7 @@ class OrderPdfServiceTest {
             if (pageBytes != null) {
                 String raw = new String(pageBytes, StandardCharsets.ISO_8859_1);
                 // Normaliza escapes de PDF literals para possibilitar asserts naturais
-                String normalizado = raw.replace("\\(", "(").replace("\\)", "")
+                String normalizado = raw.replace("\\(", "(").replace("\\)", ")")
                         .replace("\\341", "á").replace("\\351", "é").replace("\\355", "í")
                         .replace("\\363", "ó").replace("\\372", "ú").replace("\\343", "ã")
                         .replace("\\365", "õ").replace("\\347", "ç").replace("\\301", "Á")

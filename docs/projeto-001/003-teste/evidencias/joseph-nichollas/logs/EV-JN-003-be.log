@@ -1,0 +1,42 @@
+================================================================================
+ALUMIGEST — LOG DE EVIDÊNCIA DE TESTES BACKEND (EV-JN-003)
+EV-JN-003 — Motor de Precificação e Regressão #335/#333/#372 (CT-JN-003 / DF-JN-004)
+================================================================================
+Data/Hora Execução : 2026-12-05 22:56:02 -03:00 a 2026-12-05 22:58:29 -03:00
+Branch / Baseline  : docs/evidencias-testes-jn (origin/develop @ adbe6ac0)
+Ambiente           : Windows 11 | Maven 3.9.8 | Spring Boot 3.4.2 | JUnit 5 | JaCoCo 0.8.13 | Checkstyle 3.6.0
+Comando Executado  : .\mvnw.cmd checkstyle:check test -Dtest="ProductControllerTest,MaterialControllerTest,MaterialRepositoryTest,MaterialGroupRepositoryTest,ProfileQuantityCalculatorTest,BudgetPricingServiceTest,TechnicalMachiningResolverTest,BudgetPdfDrawingHelperTest,BudgetControllerIntegrationTest,OrderControllerTest,ClientHubServiceTest,ClientHubControllerTest,ClientHubControllerIntegrationTest,AluminumProfilePartCalculatorTest,PartCalculatorFactoryTest,PartSaleControllerTest,StockControllerTest,StockMovementRequestDTOTest,StockDomainTest" jacoco:report
+Resultado Global   : BUILD SUCCESS (Tests run: 305, Failures: 0, Errors: 0, Skipped: 0, Time: 02:15 min)
+
+--------------------------------------------------------------------------------
+EXECUÇÃO JUNIT 5 / SUREFIRE (XMLs REAIS EM backend/target/surefire-reports/)
+--------------------------------------------------------------------------------
+
+>>> Classe: br.edu.ifpb.alumigest.budgets.service.BudgetPricingServiceTest — 13 testes aprovados (0 failures, 0 errors, 1,086s)
+  Suite: br.edu.ifpb.alumigest.budgets.service.BudgetPricingServiceTest (tests=13, failures=0, errors=0, skipped=0, time=1,086s)
+    [PASS] calculatePricing_Success_With15PercentDiscount (0,849s)
+    [PASS] calculatePricing_Success_WithZeroQuantityHardware (0,005s)
+    [PASS] calculatePricing_ThrowsException_WhenMaterialNotFound (0,006s)
+    [PASS] calculatePricing_ShouldMultiplyMaterialsByItemQuantity (0,016s)
+    [PASS] calculatePricing_Success_WithoutHardware (0,018s)
+    [PASS] calculatePricing_Success_WithoutDiscount (0,006s)
+    [PASS] calculatePricing_ThrowsException_WhenDiscountExceeds100 (0,008s)
+    [PASS] calculatePricing_ShouldSumLaborCostPerLine_WithMultipleItems (0,007s)
+    [PASS] calculatePricing_ShouldNotEmbedLaborCostInItemSubtotal_Issue333Scenario (0,007s)
+    [PASS] calculatePricing_ShouldTreatNullLaborCostAsZero (0,015s)
+    [PASS] calculatePricing_ShouldAddLaborCostOncePerLine_RegardlessOfQuantity(int)[1] (0,030s)
+    [PASS] calculatePricing_ShouldAddLaborCostOncePerLine_RegardlessOfQuantity(int)[2] (0,005s)
+    [PASS] calculatePricing_ShouldAddLaborCostOncePerLine_RegardlessOfQuantity(int)[3] (0,007s)
+
+--------------------------------------------------------------------------------
+RESUMO EV-JN-003: Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Sum Time: 1,086s
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+COBERTURA DE CÓDIGO — JACOCO 0.8.13 (backend/target/site/jacoco/jacoco.csv)
+--------------------------------------------------------------------------------
+Classe (Produção)                                          | Instruções       | Linhas          | Branches        | Métodos       
+--------------------------------------------------------------------------------------------------------------------------------
+br.edu.ifpb.alumigest.budgets.service.BudgetPricingService |  158/165  (95,8%) |  32/33  (97,0%) |  12/16  (75,0%) |  3/3  (100,0%)
+
+Status Final: APROVADO (0 falhas / 0 erros)
