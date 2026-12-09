@@ -52,7 +52,7 @@ A **Sprint 06** marcou a validação e homologação do início da **Release 2 (
 
 ## 3. 🐛 BUGs Identificados e Corrigidos na Sprint 06 (Catálogo RBD)
 
-Durante a fase de testes e homologação da US-14 e US-16, foram identificados e corrigidos 4 defeitos registrados no catálogo oficial [RBD](../RBD-Registro_de_Bugs_e_Defeitos.md):
+Durante a fase de testes e homologação da US-13, US-14, US-15 e US-16, foram identificados e corrigidos 6 defeitos registrados no catálogo oficial [RBD](../RBD-Registro_de_Bugs_e_Defeitos.md) (além de [`BUG-035`](../RBD-Registro_de_Bugs_e_Defeitos.md#bug-035) e [`BUG-036`](../RBD-Registro_de_Bugs_e_Defeitos.md#bug-036) tratados no mesmo PR #414):
 
 | BUG ID | Issue | Descrição Resumida | Severidade | Status | Resolução |
 |:---:|:---:|:---|:---:|:---:|:---|
@@ -60,6 +60,8 @@ Durante a fase de testes e homologação da US-14 e US-16, foram identificados e
 | **BUG-025** | [#422](https://github.com/ADS-IFPB-SR/alumigest/issues/422) | Extrator de puxadores falhava por divergência de chave (`model` vs `handleType`) | 🔴 Alta | ✅ Corrigido | Suporte a `handleType` e mapeamento de dimensões nominais (`ccc44e5`) |
 | **BUG-026** | [#433](https://github.com/ADS-IFPB-SR/alumigest/issues/433) | Inversão de precedência no snapshot e omissão de `slidingMode` | 🔴 Alta | ✅ Corrigido | Precedência `options` $\rightarrow$ `item.templateConfig` $\rightarrow$ `product` e suporte a `slidingMode` (`4e4788c`) |
 | **BUG-027** | [#421](https://github.com/ADS-IFPB-SR/alumigest/issues/421) | Duplicação do índice ordinal `# 1` na tabela de itens do pedido | 🟡 Média | ✅ Corrigido | Ajuste na avaliação booleana de base 0 no frontend (`c3b47e0`) |
+| **[BUG-034](../RBD-Registro_de_Bugs_e_Defeitos.md#bug-034)** | [#408](https://github.com/ADS-IFPB-SR/alumigest/issues/408) | Condição de corrida em `OrderCodeGenerator` sob conversões simultâneas (`CT-IJ-006`) | 🔴 Alta | ✅ Corrigido | Sincronização + `@Retryable` (`PR #414`, `00ef6b41`/`ee629f0a`) e `OrderCodeGeneratorConcurrencyIntegrationTest.java` (10 threads) |
+| **[BUG-046](../RBD-Registro_de_Bugs_e_Defeitos.md#bug-046)** | [#441](https://github.com/ADS-IFPB-SR/alumigest/issues/441) | Fechamento prematuro de `CancelOrderModal` via `Escape`/backdrop durante `isSubmitting=true` (`CT-IJ-008`) | 🟡 Média | ✅ Corrigido | Guarda `isSubmitting` em `CancelOrderModal.tsx` (`PR #467`, `86e75d01`) e `CancelOrderModal.test.tsx` (`12/12`) |
 
 ---
 
@@ -70,6 +72,8 @@ Durante a fase de testes e homologação da US-14 e US-16, foram identificados e
 - **Segurança & SAST:** Zero vulnerabilidades ou brechas OWASP identificadas.
 - **Testes de Integração:** Suite `OrderControllerIntegrationTest` executando com banco H2 em memória, validando respostas HTTP, headers, downloads binários e cenários de conflito 409.
 - **Testes E2E (Cypress):** Fluxo completo de conversão, listagem, inspeção de itens com lock de preços e download do comprovante PDF homologado com sucesso.
+- **Rastreabilidade de Concorrência (`CT-IJ-006`):** `OrderCodeGeneratorConcurrencyIntegrationTest.java` validado com 10 threads simultâneas em H2 (`BUG-034` / `#408`) — evidências em [`ev-ij-05-backend-maven-exec.png`](../evidencias-italo/ev-ij-05-backend-maven-exec.png), [`ev-ij-02-jacoco-orders-service.png`](../evidencias-italo/ev-ij-02-jacoco-orders-service.png) e [`ev-ij-backend-italo.log`](../evidencias-italo/ev-ij-backend-italo.log).
+- **Rastreabilidade de Cancelamento (`CT-IJ-008`):** `CancelOrderModal.test.tsx` (`12/12` Vitest, BVA `9/10` caracteres no modal e regressão `BUG-046` / `#441`) em conjunto com `OrderTest.java` (BVA `1000/1001` caracteres no backend) — evidências em [`ev-ij-06-frontend-vitest-exec.png`](../evidencias-italo/ev-ij-06-frontend-vitest-exec.png) e [`ev-ij-vitest-italo.log`](../evidencias-italo/ev-ij-vitest-italo.log).
 
 ---
 

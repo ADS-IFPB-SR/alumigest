@@ -33,7 +33,7 @@ A **Sprint 07** consolidou e homologou a **Release 2 (Gestão Fabril & Produçã
    - Cálculo automático e reativo de urgência de prazos (SLA) nos cards (`OrderProductionCard.tsx`).
    - Barra superior de métricas e KPIs fabris (`ProductionKanbanMetrics.tsx`).
    - Filtros instantâneos por cliente, código da O.S. e período de entrega na `ProductionKanbanPage.tsx`.
-   - Suíte Cypress E2E automatizada cobrindo 7 cenários completos de esteira fabril (`us18_painel_kanban_producao.cy.ts` — Issue [#458](https://github.com/ADS-IFPB-SR/alumigest/issues/458)).
+   - Suíte Cypress E2E automatizada cobrindo 8 cenários completos de esteira fabril (`us18_painel_kanban_producao.cy.ts` — Issue [#458](https://github.com/ADS-IFPB-SR/alumigest/issues/458); reexecução 04/12/2026 em `00:17`, `CT-IJ-042`).
 
 ---
 
@@ -70,8 +70,8 @@ Os cenários foram especificados formalmente no [`TEA-Testes_de_Aceitacao_Sprint
 
 ---
 
-### 3.2 Módulo US-18: Painel Kanban de Produção (`us18_painel_kanban_producao.cy.ts`)
-* **PR Associado:** [#458](https://github.com/ADS-IFPB-SR/alumigest/pull/458) | **Commit de Consolidação:** `76d8ceb2`
+### 3.2 Módulo US-18: Painel Kanban de Produção (`us18_painel_kanban_producao.cy.ts` — `CT-IJ-042`)
+* **PR Associado:** [#458](https://github.com/ADS-IFPB-SR/alumigest/pull/458) | **Commit de Consolidação:** `76d8ceb2` (atualizado para 8 cenários em `c69c443c` / `a4e5b8d0`; reexecução 04/12/2026 em `00:17` em [`ev-ij-11-cypress-us18-kanban-producao.png`](../evidencias-italo/ev-ij-11-cypress-us18-kanban-producao.png), [`ev-ij-07-cypress-e2e-summary.png`](../evidencias-italo/ev-ij-07-cypress-e2e-summary.png) e [`ev-ij-cypress-mock.log`](../evidencias-italo/ev-ij-cypress-mock.log))
 * **Estratégia:** E2E com `cy.intercept`, mocking de esteira fabril e teste de resiliência com rollback otimista.
 
 | # | Título do Cenário E2E | Asserções Principais Validadas | Duração | Status |
@@ -83,6 +83,7 @@ Os cenários foram especificados formalmente no [`TEA-Testes_de_Aceitacao_Sprint
 | 5 | **Transição de Etapa via Drag-and-Drop com Otimismo e Chamada de API** | Arrasto de card entre colunas; movimentação otimista imediata na UI; chamada `PATCH /api/orders/{id}/production-status` disparada com payload correto e toast de sucesso. | ~2.1s | 🟢 Aprovado |
 | 6 | **Resiliência e Rollback Otimista em Caso de Falha de Rede** | Simulação de HTTP 500 no endpoint PATCH; captura de erro pelo React Query; reversão instantânea (rollback) do card para a coluna de origem e toast de erro amigável. | ~1.6s | 🟢 Aprovado |
 | 7 | **Ações da Página (Impressão PCP e Nova Ordem de Serviço)** | Disparo de impressão técnica da esteira fabril e navegação pelo botão de atalho para conversão de novas ordens de serviço. | ~1.1s | 🟢 Aprovado |
+| 8 | **Drag-and-drop de pedido na mesma coluna (`no-op` / Bug #498)** | Soltar card na mesma coluna não dispara requisição `PATCH` desnecessária nem exibe erro (confirmado na suíte `8/8` em `00:17`, `CT-IJ-042`). | ~1.2s | 🟢 Aprovado |
 
 ---
 
@@ -101,6 +102,7 @@ Durante os ciclos de teste e homologação da Sprint 07, foram tratados e corrig
 | **#501** | Badge de 'Atrasado' era renderizado para pedidos com status `COMPLETED` cujo prazo expirou | 🟡 Média | Frontend / Card | ✅ Corrigido com condicional desconsiderando SLA após conclusão |
 | **#524** | Duplicidade de item Kanban na barra lateral (Sidebar) com rota legada `/kanban` | 🟢 Baixa | Frontend / Menu | 🟡 Aberto pelo PO (priorizado para Sprint 08) |
 | **#525** | Painel Kanban sem rolagem vertical (scroll), ocultando ordens de serviço inferiores nas colunas | 🟡 Média | Frontend / Layout | 🟡 Aberto pelo PO (priorizado para Sprint 08) |
+| **[BUG-047](../RBD-Registro_de_Bugs_e_Defeitos.md#bug-047) / #503** | Parâmetro `status` multivalorado incompatível no filtro do Painel Kanban de Produção (`CT-IJ-042` / `DF-IJ-006`) | 🔴 Alta | Frontend / Kanban | ✅ Corrigido (`PR #521`, `f11b8284`; evidências em [`ev-ij-11-cypress-us18-kanban-producao.png`](../evidencias-italo/ev-ij-11-cypress-us18-kanban-producao.png) e [`ev-ij-cypress-mock.log`](../evidencias-italo/ev-ij-cypress-mock.log)) |
 
 ---
 

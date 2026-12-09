@@ -4,8 +4,8 @@
 |---|---|
 | **Projeto** | AlumiGest — Sistema de Gestão para Vidraçaria e Esquadrias |
 | **Documento** | Registro Unificado de Bugs, Defeitos e Hotfixes (RBD) |
-| **Versão** | 2.9.0 (Catálogo consolidado até BUG-045, incluindo defeitos da Sprint 08 — US-46 e US-47) |
-| **Data de Atualização** | 18/11/2026 |
+| **Versão** | 2.10.0 (Catálogo consolidado até BUG-047, incluindo BUG-046 e BUG-047 alinhados aos casos CT-IJ-\*) |
+| **Data de Atualização** | 09/12/2026 |
 | **Responsável QA / SM** | Equipe de Engenharia e QA AlumiGest |
 | **Branch** | `planejamento` (Baseline `release/v0.8.0`) |
 | **Padrão de Template** | Baseado em [`.github/ISSUE_TEMPLATE/bug_report.md`](../../../.github/ISSUE_TEMPLATE/bug_report.md) |
@@ -73,6 +73,8 @@ Seguindo a governança do **Plano de Gerência de Configuração (PGC)** e do **
 | **[BUG-043](#bug-043)** | Poluição Visual e Redundância de Preço no Seletor de Materiais do Catálogo | Frontend / UI | 🟢 Baixa | Sprint 08 | ✅ Resolvido | US-46.5 / Issue #551 |
 | **[BUG-044](#bug-044)** | Falha de Isolamento em Testes E2E com Resíduos de Vendas Avulsas no PostgreSQL | Backend / Testes | 🟡 Média | Sprint 08 | ✅ Resolvido | `TestCleanupController` / Issue #555 |
 | **[BUG-045](#bug-045)** | `NullPointerException` em O.S. sem Orçamento Vinculado no Hub 360° | Backend / Testes | 🟡 Média | Sprint 08 | ✅ Resolvido | US-47.5 / Issue #556 |
+| **[BUG-046](#bug-046)** | Fechamento Prematuro de `CancelOrderModal` via `Escape` e Backdrop durante Submissão (`isSubmitting=true`) | Frontend / Orders | 🟡 Média | Sprint 06 | ✅ Resolvido | Issue #441 / PR #467 (`86e75d01`) |
+| **[BUG-047](#bug-047)** | Parâmetro `status` Multivalorado Incompatível no Filtro do Painel Kanban de Produção | Frontend / Kanban | 🔴 Alta | Sprint 07 | ✅ Resolvido | Issue #503 / PR #521 (`f11b8284`) |
 
 ---
 
@@ -1413,6 +1415,56 @@ Consultas e agregações do Hub 360° devem operar sem NPE e retornar status HTT
 **Causa Raiz Técnica & Solução:**
 * **Causa Raiz:** Setup de teste e manipulação de O.S. sem associação válida de `orcamentoId` e inconsistência com `OffsetDateTime`.
 * **Solução:** Ajustada a suíte de integração com `orcamentoId` obrigatório e tratamento seguro de datas em `OffsetDateTime`.
+
+---
+
+### BUG-046
+#### [BUG] Fechamento Prematuro de `CancelOrderModal` via `Escape` e Backdrop durante Submissão (`isSubmitting=true`)
+
+**Descrição do Problema:**
+Durante o cancelamento de uma Ordem de Serviço (`US-15.1`), o modal `CancelOrderModal` permitia que o usuário fechasse e resetasse o formulário via tecla `Escape`, clique no backdrop ou botão `"X"` enquanto a requisição assíncrona de cancelamento estava em andamento (`isSubmitting=true`), além de manter o `textarea` habilitado para edição concorrente.
+
+**Passos para Reproduzir:**
+1. Acessar `/ordens-servico/:id` e abrir o `CancelOrderModal` (`CT-IJ-008`).
+2. Preencher uma justificativa válida ($\ge 10$ caracteres) e clicar em `Confirmar Cancelamento` (`isSubmitting=true`).
+3. Pressionar a tecla `Escape`, clicar no backdrop escurecido ou clicar no botão `"X"` antes da resposta do servidor.
+
+**Comportamento Esperado:**
+Enquanto `isSubmitting=true`, a tecla `Escape`, o clique no backdrop e o botão `"X"` devem ser bloqueados, `textarea` e botões devem permanecer desabilitados e `onClose` não deve ser invocado, preservando o texto digitado.
+
+**Contexto / Ambiente:**
+- **Módulos Afetados:** `frontend/src/features/orders/components/CancelOrderModal.tsx` e `frontend/src/__tests__/features/orders/CancelOrderModal.test.tsx`.
+- **Severidade:** 🟡 Média | **Sprint:** 06 | **Status:** ✅ Resolvido.
+- **Detecção / Correção:** Issue #441 / PR #467 / Commit `86e75d01` (`CT-IJ-008` / `DF-IJ-004`).
+
+**Causa Raiz Técnica & Solução:**
+* **Causa Raiz:** O listener `handleKey` da tecla `Escape` e o `handleClose` não checavam `isSubmitting`, e os botões de backdrop/`"X"` bem como o `textarea` não recebiam `disabled={isSubmitting}`.
+* **Solução:** Adicionada guarda `if (isSubmitting) return;` em `handleClose` (`useCallback`), aplicado `disabled={isSubmitting}` no backdrop, no botão `"X"` e no `textarea`, e criada a suíte `CancelOrderModal.test.tsx` (`12/12` testes aprovados; BVA `9/10` caracteres no modal e `1000/1001` no backend em `OrderTest.java`). Evidências em [`ev-ij-06-frontend-vitest-exec.png`](./evidencias-italo/ev-ij-06-frontend-vitest-exec.png) e [`ev-ij-vitest-italo.log`](./evidencias-italo/ev-ij-vitest-italo.log).
+
+---
+
+### BUG-047
+#### [BUG] Parâmetro `status` Multivalorado Incompatível no Filtro do Painel Kanban de Produção
+
+**Descrição do Problema:**
+A camada de serviço do Painel Kanban (`productionApi.getProductionOrders`) enviava o parâmetro de query `status: 'WAITING_PRODUCTION,IN_PRODUCTION,COMPLETED'` separado por vírgula para `GET /orders`, formato multivalorado incompatível com o endpoint do backend, comprometendo a listagem e a consistência da ordenação no painel de produção (`/producao`).
+
+**Passos para Reproduzir:**
+1. Acessar `/producao` (`CT-IJ-042`).
+2. Inspecionar a requisição `GET /orders` disparada por `productionApi.getProductionOrders()`.
+3. Observar o envio do parâmetro `status=WAITING_PRODUCTION,IN_PRODUCTION,COMPLETED` além de `size=100` e `sort=createdAt,desc`.
+
+**Comportamento Esperado:**
+A consulta ao endpoint `/orders` deve enviar apenas os parâmetros compatíveis (`size: 100`, `sort: 'createdAt,desc'`) sem `status` multivalorado, ordenando pelos pedidos mais recentes e retornando array vazio seguro caso `response.data?.content` seja indefinido.
+
+**Contexto / Ambiente:**
+- **Módulos Afetados:** `frontend/src/features/production/services/productionApi.ts`, `frontend/src/__tests__/features/production/productionApi.test.ts` e `frontend/cypress/e2e/orders/us18_painel_kanban_producao.cy.ts`.
+- **Severidade:** 🔴 Alta | **Sprint:** 07 | **Status:** ✅ Resolvido.
+- **Detecção / Correção:** Issue #503 / PR #521 / Commit `f11b8284` (complementado por PR #520 / Issue #504 em `OrderProductionCard.test.tsx`; `CT-IJ-042` / `DF-IJ-006`).
+
+**Causa Raiz Técnica & Solução:**
+* **Causa Raiz:** Envio de string concatenada com múltiplos valores no parâmetro `status` em `productionApi.getProductionOrders()`, incompatível com o contrato de filtragem simples do backend.
+* **Solução:** Removido o parâmetro `status` multivalorado mantendo `size: 100` e `sort: 'createdAt,desc'` com fallback seguro em `productionApi.ts`, validado em `productionApi.test.ts` e revalidado pelos `8/8` cenários E2E de `us18_painel_kanban_producao.cy.ts` (`00:17`). Evidências em [`ev-ij-11-cypress-us18-kanban-producao.png`](./evidencias-italo/ev-ij-11-cypress-us18-kanban-producao.png), [`ev-ij-07-cypress-e2e-summary.png`](./evidencias-italo/ev-ij-07-cypress-e2e-summary.png) e [`ev-ij-cypress-mock.log`](./evidencias-italo/ev-ij-cypress-mock.log).
 
 ---
 
